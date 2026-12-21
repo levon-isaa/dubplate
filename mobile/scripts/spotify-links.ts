@@ -1,8 +1,10 @@
 // Finds Death Bell's releases and tracks on Spotify and saves their ids in src/catalog/spotify.json, so ID and
 // release pages can say "Listen on Spotify". Runs on this Mac with the Spotify app's keys in ../keys/
 // (spotify-client-id.txt, spotify-client-secret.txt); the keys never go into the app.
-// A release counts only when the Spotify album's label says Death Bell, or its title and artist match and the
-// track count is close. Tracks are matched by title, then by track number. Run it again after make-catalog.ts.
+// A release counts only when the Spotify album's label says Death Bell (Spotify brought the label field back in
+// December 2026; title, artist and track count alone matched 2 other labels' albums). Tracks are matched by their
+// full title first (versions in brackets count), then by title without brackets, then by track number, each Spotify
+// track once. Run it again after make-catalog.ts.
 // Run from mobile/: node --import ./scripts/ts-hook.mjs scripts/spotify-links.ts
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -32,7 +34,17 @@ const token = ((await tok.json()) as { access_token: string }).access_token;
 async function get(path: string): Promise<any> {
   for (let attempt = 0; ; attempt++) {
     const r = await fetch(`https://api.spotify.com/v1${path}`, { headers: { Authorization: `Bearer ${token}` } });
-    if (r.status === 429 && attempt < 6) { await sleep(1000 * Number(r.headers.get('retry-after') ?? 2)); continue; }
+    if (r.status === 429) {
+      // Personal apps have a daily quota across all of the account's apps (each album in /albums?ids= counts once);
+      // a full run uses about half of it. Stop then, and keep the last spotify.json.
+      const body = (await r.json().catch(() => ({}))) as any;
+      const wait = Number(r.headers.get('retry-after') ?? 2);
+      if (body?.error?.reason === 'QUOTA_EXCEEDED' || wait > 60) {
+        console.log(`\nSpotify's daily quota is used up; try again in about ${Math.ceil(wait / 3600)} h. spotify.json was not changed.`);
+        process.exit(1);
+      }
+      if (attempt < 5) { await sleep(1000 * wait); continue; }
+    }
     if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
     return r.json();
   }
@@ -42,6 +54,8 @@ async function get(path: string): Promise<any> {
 const norm = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[øØ]/g, 'o').replace(/^_/, '').toLowerCase();
 const bare = (x: string) => norm(x).replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(/\b(ep|lp|e\.p\.)\b/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
 const words = (x: string) => new Set(bare(x).split(' ').filter(Boolean));
+// The whole title, version included: "Message (Heavy mix)" and "Message - Heavy mix" are the same.
+const full = (x: string) => norm(x).replace(/[^a-z0-9]+/g, ' ').trim();
 const close = (a: string, b: string) => {
   if (bare(a) === bare(b)) return true;
   const A = words(a), B = words(b);
@@ -59,23 +73,19 @@ for (const [ri, r] of M.releases.entries()) {
   const cands = (res.albums?.items ?? []).filter((a: any) => a && close(a.name, r.t));
   let pick: any = null;
   if (cands.length) {
-    const full = await get(`/albums?ids=${cands.slice(0, 20).map((a: any) => a.id).join(',')}`);
-    for (const a of full.albums ?? []) {
-      if (!a) continue;
-      const label = /death\s*bell/i.test(a.label ?? '');
-      const artistOk = various || a.artists.some((x: any) => close(x.name, r.a) || bare(r.a).includes(bare(x.name)));
-      const countOk = Math.abs(a.total_tracks - mine.length) <= 1;
-      if (label || (artistOk && countOk)) { pick = a; if (label) break; }
-    }
+    const albums = await get(`/albums?ids=${cands.slice(0, 20).map((a: any) => a.id).join(',')}`);
+    pick = (albums.albums ?? []).find((a: any) => a && /death\s*bell/i.test(a.label ?? '')) ?? null;
   }
   if (!pick) { process.stdout.write(`\r${ri + 1}/${M.releases.length} releases, ${found} found`); continue; }
   found++;
   out.releases[r.u] = pick.id;
   const items: any[] = pick.tracks?.items ?? [];
-  for (const t of mine) {
-    const m = items.find((x) => close(x.name, t.t)) ?? (items.length === mine.length ? items.find((x) => x.track_number === t.n) : undefined);
-    if (m) { out.tracks[t.id] = m.id; tracksFound++; }
-  }
+  const used = new Set<string>();
+  const free = (f: (x: any) => boolean) => items.find((x) => !used.has(x.id) && f(x));
+  const take = (t: (typeof mine)[number], m: any) => { used.add(m.id); out.tracks[t.id] = m.id; tracksFound++; };
+  const left = mine.filter((t) => { const m = free((x) => full(x.name) === full(t.t)); if (m) take(t, m); return !m; });
+  const last = left.filter((t) => { const m = free((x) => close(x.name, t.t)); if (m) take(t, m); return !m; });
+  if (items.length === mine.length) for (const t of last) { const m = free((x) => x.track_number === t.n); if (m) take(t, m); }
   process.stdout.write(`\r${ri + 1}/${M.releases.length} releases, ${found} found`);
   await sleep(150);
 }

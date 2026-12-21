@@ -30,7 +30,7 @@ The rule for numbers is "real where possible". Your own scans, uploads, release 
 - **Navigation:** each tab keeps its own pages, so switching tabs and back returns you where you were. Tapping the tab you are on goes to its top. Opening a page that is already open goes back to it instead of stacking a copy.
 - The demo tracks now all belong to Förm on Death Bell Records, so no real third-party artist is shown with made-up tracks. Real uploads replace them. They stay as the unreleased and secret examples.
 - **Released catalog:** all of Death Bell Records' released music on Bandcamp (105 releases, 493 tracks, about 47 hours) is fingerprinted and ships with the app, without the audio. A scan of a released track matches as OUT NOW with its real title, artist, cover and release, and "Listen on Bandcamp". The label page shows the releases as covers, each with its own page (tracks and a Bandcamp link), and artist pages list their released tracks, remixes included. Scan counts for these tracks start at zero and come only from real scans. Uploading a track that is already out is refused. The synthetic demo tracks stay as the unreleased and secret examples.
-- **Shazam and Spotify** (Dec 2026): when Dubplate's own engine finds nothing, a scan asks Shazam through Apple's ShazamKit. A Shazam match shows as OUT NOW with its cover, "Find it on Spotify", "Open in Apple Music" and "Open in Shazam". Released tracks and releases from the label's catalog get "Find it on Spotify" (a search by artist and title, no key needed), or "Listen on Spotify" if `scripts/spotify-links.ts` ever runs. ShazamKit needs a paid Apple Developer account; with the free Apple ID every Shazam request is refused and the scan ends as no match, as before. See "Shazam and Spotify" below.
+- **Shazam and Spotify** (Dec 2026): when Dubplate's own engine finds nothing, a scan asks Shazam through Apple's ShazamKit. A Shazam match shows as OUT NOW with its cover, "Find it on Spotify", "Open in Apple Music" and "Open in Shazam". Released tracks and releases from the label's catalog get "Listen on Spotify" when they are on Spotify (90 of 105 releases, 433 of 493 tracks, from `scripts/spotify-links.ts`), else "Find it on Spotify" (a search by artist and title). ShazamKit needs a paid Apple Developer account; with the free Apple ID every Shazam request is refused and the scan ends as no match, as before. See "Shazam and Spotify" below.
 
 **Design:** dark and glassy (Dec 2026).
 
@@ -212,8 +212,10 @@ A scan asks Dubplate's own engine first (the vault and the label's catalog). Onl
 
 Spotify's API cannot recognize audio, it only searches by name.
 
-- Without any key (what the app does now, Dec 2026): every released track and release page has "Find it on Spotify". It opens a Spotify search for the artist and title, in the Spotify app when it is installed (`spotify:search:`), else on Spotify's web page. Spotify's mobile web page drops the search words, so without the app it opens an empty search; on a computer the same link finds the right track first (checked with Tøtal - Controlled Damage).
-- Direct "Listen on Spotify" links need a Spotify app's keys. Since February 2026 those keys only work when the Spotify account that made them has Premium (`developer.spotify.com/documentation/web-api/concepts/access-tiers`). Spotify also removed the album's label and the several-albums lookup (`/albums?ids=`), which `scripts/spotify-links.ts` uses, so it needs a rework before it runs: one album at a time, and confirm a release is Death Bell's another way (Deezer and Apple Music both carry the label's releases, with its name; the UPC can tie them to Spotify). Not done (owner's choice, Dec 2026: no Spotify account).
+- Without a link (15 releases that are not on Spotify under the label, and Shazam matches): "Find it on Spotify". It opens a Spotify search for the artist and title, in the Spotify app when it is installed (`spotify:search:`), else on Spotify's web page. Spotify's mobile web page drops the search words, so without the app it opens an empty search; on a computer the same link finds the right track first (checked with Tøtal - Controlled Damage).
+- Direct "Listen on Spotify" links (Dec 21 2026) come from a Spotify app's keys. A Personal-tier app works only when the Spotify account that made it has Premium (`developer.spotify.com/personal/documentation/web-api/concepts/access-tiers`). Spotify removed the album's label and the several-albums lookup (`/albums?ids=`) in February 2026 and brought both back for Personal apps in December 2026.
+- Personal apps share a daily quota across all of the account's apps, and each album in `/albums?ids=` counts once. A full run uses about half of it. On a quota error the script stops and leaves `spotify.json` as it was; try again the next day.
+- The dashboard's "Spotify Soloist API Key" is for Spotify's headless player, not for this.
 
 The lookup runs on the Mac, never in the app, and no key goes into the app:
 
@@ -233,7 +235,8 @@ pbpaste > keys/spotify-client-secret.txt
 node --import ./scripts/ts-hook.mjs scripts/spotify-links.ts
 ```
 
-- A release counts as found when the Spotify album's label says Death Bell, or when its title and artist match and it has about the same number of tracks. Tracks match by title, then by track number.
+- A release counts as found only when the Spotify album's label says Death Bell. Matching by title, artist and track count alone picked 2 other labels' albums (a gqom remix of "rise again", Rezident's "Definition"). Tracks match by full title first, so versions in brackets stay apart, then by title without brackets, then by track number; each Spotify track once.
+- Last run (Dec 21 2026): 90 of 105 releases, 433 of 493 tracks. Spotify spells some titles differently ("Part thee", "Shadow001"); one is a placeholder ("name35" for Sandro - Point Blank, matched by its place on DBRVA009).
 - The ids go into `src/catalog/spotify.json`. ID pages of released tracks and release pages then show "Listen on Spotify". Run it again after `make-catalog.ts`.
 
 ## Checks
@@ -352,5 +355,5 @@ The `scripts/` folder is left out of the app's type-check (`tsconfig.json`), bec
 - The released catalog was fingerprinted from Bandcamp's public 128 kbps streams. The label's masters would do a little better. New releases need `make-catalog.ts` run again and a new app build; a real backend would keep the catalog on a server.
 - In a loud room with a pitched track (the "club" test) about a quarter of scans find the track, three times more than before but still low.
 - The fingerprint engine is our own. In the lab bake-off (Dec 2026, `../reports/Bake-off results.md`) it found 69% of the clips, Panako 49%, and Panako found nothing in any reverb. ACRCloud is not tested yet. CDJ key lock at +/-8% (tempo changed, key kept) was our weakest case, 30-48% found; with the key-lock search (Dec 2026) it is 92-95%, and 80% of all clips are found.
-- Shazam answers only with a paid Apple Developer account (see "Shazam and Spotify"). Direct Spotify links for the catalog are not done (Dec 2026): Spotify's API now needs a Premium account, and `scripts/spotify-links.ts` needs a rework for Spotify's February 2026 changes. Catalog pages and Shazam matches link to a Spotify search instead.
+- Shazam answers only with a paid Apple Developer account (see "Shazam and Spotify"). Direct Spotify links cover 90 of 105 releases (Dec 21 2026); the rest and Shazam matches link to a Spotify search.
 - With a free Apple ID, the iPhone install lasts 7 days. TestFlight or the App Store need a paid Apple Developer account.
