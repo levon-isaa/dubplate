@@ -1,0 +1,2235 @@
+{
+ "refs": [
+  {
+   "id": 4117865602,
+   "name": "SIAN - ZRUC",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/reload-ep-dbr092/01 ZRUC DBR092.mp3"
+  },
+  {
+   "id": 1241603030,
+   "name": "SAIN - EGO ERA",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/reload-ep-dbr092/02 SAIN - EGO ERA DBR092.mp3"
+  },
+  {
+   "id": 2723647735,
+   "name": "SIAN - RELOAD",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/reload-ep-dbr092/03 RELOAD DBR092.mp3"
+  },
+  {
+   "id": 3979143971,
+   "name": "SIAN - AWAKE",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/reload-ep-dbr092/04 AWAKE DBR092.mp3"
+  },
+  {
+   "id": 4151409819,
+   "name": "Tøtal - Consumed",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/controlled-damage-ep-dbr091/01 Consumed DBR091.mp3"
+  },
+  {
+   "id": 1809605898,
+   "name": "Tøtal - Controlled Damage",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/controlled-damage-ep-dbr091/02 Controlled Damage DBR091.mp3"
+  },
+  {
+   "id": 1290339255,
+   "name": "Tøtal - Hidden Frequency",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/controlled-damage-ep-dbr091/03 Hidden Frequency DBR091.mp3"
+  },
+  {
+   "id": 4062704303,
+   "name": "Tøtal - Line",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/controlled-damage-ep-dbr091/04 Line DBR091.mp3"
+  },
+  {
+   "id": 3912791617,
+   "name": "Tøtal - Unbecoming",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/controlled-damage-ep-dbr091/05 Unbecoming DBR091.mp3"
+  },
+  {
+   "id": 2224442900,
+   "name": "Tøtal - Trace",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/controlled-damage-ep-dbr091/06 Trace DBR091.mp3"
+  },
+  {
+   "id": 431354042,
+   "name": "Dave Alyan - Truth The Acid",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hidden-process-ep/01 Truth The Acid.mp3"
+  },
+  {
+   "id": 585234047,
+   "name": "Dave Alyan - Enter The Basement",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hidden-process-ep/02 Enter The Basement.mp3"
+  },
+  {
+   "id": 3336235909,
+   "name": "Dave Alyan - We Never Certain",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hidden-process-ep/04 We Never Certain.mp3"
+  },
+  {
+   "id": 47431627,
+   "name": "SUNBURN - 5 am call",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/enthropy-ep/01 5 am call.mp3"
+  },
+  {
+   "id": 2365248691,
+   "name": "SUNBURN - Poetry inside",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/enthropy-ep/04 Poetry inside.mp3"
+  },
+  {
+   "id": 301398019,
+   "name": "MOHG - Ghost Call",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/oath-ep/01 Ghost Call.mp3"
+  },
+  {
+   "id": 149502152,
+   "name": "MOHG - Ascent",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/oath-ep/02 Ascent.mp3"
+  },
+  {
+   "id": 1145875241,
+   "name": "MOHG - Dreams",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/oath-ep/03 Dreams.mp3"
+  },
+  {
+   "id": 4012145698,
+   "name": "MOHG - Crystal Tear",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/oath-ep/04 Crystal Tear.mp3"
+  },
+  {
+   "id": 2417681027,
+   "name": "Not By Me - Repetition",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/eyes-closed/02 Repetition.mp3"
+  },
+  {
+   "id": 3748102177,
+   "name": "Not By Me - The Greatest Thing",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/eyes-closed/03 The Greatest Thing.mp3"
+  },
+  {
+   "id": 1212015020,
+   "name": "Not By Me - Feeling Sexy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/eyes-closed/04 Feeling Sexy.mp3"
+  },
+  {
+   "id": 1668803601,
+   "name": "Arte Muradyan - Heat Chamber",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/01 Arte Muradyan - Heat Chamber DBRVA009.mp3"
+  },
+  {
+   "id": 3930224917,
+   "name": "Tøtal - Night city",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/02 Tøtal - Night city DBRVA009.mp3"
+  },
+  {
+   "id": 645605638,
+   "name": "D A L L - Run",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/04 D A L L - Run DBRVA009.mp3"
+  },
+  {
+   "id": 3455974064,
+   "name": "Oculus - City Of The Night",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/05 Oculus - City Of The Night DBRVA009.mp3"
+  },
+  {
+   "id": 2518715639,
+   "name": "Noog - Femoral",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/07 Noog - Femoral DBRVA009.mp3"
+  },
+  {
+   "id": 4054341695,
+   "name": "Surface Division - Analyzer",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/09 Surface Division - Analyzer DBRVA009.mp3"
+  },
+  {
+   "id": 3193288464,
+   "name": "Grafenauer - Check Check",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/10 Grafenauer - Check Check DBRVA009.mp3"
+  },
+  {
+   "id": 2365127521,
+   "name": "Electronic-Child - Funkmaster Flex",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/11 Electronic-Child - Funkmaster Flex DBRVA009.mp3"
+  },
+  {
+   "id": 2775280076,
+   "name": "Mercibor - We're the rhydo",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/12 Mercibor - Were the rhydo DBRVA009.mp3"
+  },
+  {
+   "id": 2771546336,
+   "name": "Chama - Dntd",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/13 Chama - Dntd DBRVA009.mp3"
+  },
+  {
+   "id": 4046776675,
+   "name": "Sandro - Point Blank",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/14 Sandro - Point Blank DBRVA009.mp3"
+  },
+  {
+   "id": 633746269,
+   "name": "RUMANU - CUARTO OSCURO",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/15 RUMANU - CUARTO OSCURO DBRVA009.mp3"
+  },
+  {
+   "id": 1197908262,
+   "name": "ONETIME - Hydraulic swing",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/17 ONETIME - Hydraulic swing DBRVA009.mp3"
+  },
+  {
+   "id": 4252264617,
+   "name": "Bernie - Ecstacy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/19 Bernie - Ecstacy DBRVA009.mp3"
+  },
+  {
+   "id": 2273754968,
+   "name": "Nilya - Negate",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/20 Nilya - Negate DBRVA009.mp3"
+  },
+  {
+   "id": 623483682,
+   "name": "VLAN - Inner Vision",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/21 VLAN - Inner Vision DBRVA009.mp3"
+  },
+  {
+   "id": 3562372352,
+   "name": "Bil.al.ien - Alien doesn't wonder",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/22 Bilalien - Alien doesnt wonder DBRVA009.mp3"
+  },
+  {
+   "id": 3271557753,
+   "name": "Screwss - Icarus",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/23 Screwss - Icarus DBRVA009.mp3"
+  },
+  {
+   "id": 206235652,
+   "name": "VIK B - EKUM",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva009/24 VIK B - EKUM DBRVA009.mp3"
+  },
+  {
+   "id": 1421917525,
+   "name": "Gioele Menoni - Distant",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/single-force-ep/01 Distant.mp3"
+  },
+  {
+   "id": 13329056,
+   "name": "Gioele Menoni - Lone Wolf",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/single-force-ep/02 Lone Wolf.mp3"
+  },
+  {
+   "id": 1415887364,
+   "name": "Gioele Menoni - Single Force",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/single-force-ep/03 Single Force.mp3"
+  },
+  {
+   "id": 238302622,
+   "name": "Tøtal - Love",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/control-ep/02 Love.mp3"
+  },
+  {
+   "id": 3180832452,
+   "name": "Tøtal - Hate",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/control-ep/03 Hate.mp3"
+  },
+  {
+   "id": 2516537887,
+   "name": "Tøtal - Lightweight V2",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/control-ep/04 Lightweight V2.mp3"
+  },
+  {
+   "id": 2825608746,
+   "name": "Tøtal - Lightweight (Lucinee Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/control-ep/05 Lightweight Lucinee Remix.mp3"
+  },
+  {
+   "id": 1713223032,
+   "name": "Tøtal - Soundslap (feat. Förm)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/control-ep/07 Soundslap feat Förm.mp3"
+  },
+  {
+   "id": 2343266263,
+   "name": "Tøtal - Fairy tale (feat. Keshabyan)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/control-ep/08 Fairy tale feat Keshabyan.mp3"
+  },
+  {
+   "id": 245566119,
+   "name": "Screwss - Alone",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/alone-ep/01 Alone.mp3"
+  },
+  {
+   "id": 41225202,
+   "name": "Screwss - First Serve",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/alone-ep/02 First Serve.mp3"
+  },
+  {
+   "id": 3579541408,
+   "name": "Screwss - Hide And Seek",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/alone-ep/03 Hide And Seek.mp3"
+  },
+  {
+   "id": 1348746821,
+   "name": "Screwss - Unending Despair",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/alone-ep/04 Unending Despair.mp3"
+  },
+  {
+   "id": 3192955199,
+   "name": "aft6r - Gruv Me Up",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/gruv-me-up-ep/01 Gruv Me Up.mp3"
+  },
+  {
+   "id": 1058668648,
+   "name": "aft6r - Ollie North",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/gruv-me-up-ep/02 Ollie North.mp3"
+  },
+  {
+   "id": 638105082,
+   "name": "aft6r - Midwest Call",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/gruv-me-up-ep/03 Midwest Call.mp3"
+  },
+  {
+   "id": 1698612307,
+   "name": "aft6r - Aetheric Modulation",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/gruv-me-up-ep/04 Aetheric Modulation.mp3"
+  },
+  {
+   "id": 3527813569,
+   "name": "Synthr - Hyperline",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cosmic-interpretation-ep/01 Hyperline.mp3"
+  },
+  {
+   "id": 3236344907,
+   "name": "Synthr - Zero Gravity",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cosmic-interpretation-ep/03 Zero Gravity.mp3"
+  },
+  {
+   "id": 1328099516,
+   "name": "Arte Muradyan - Jewel",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-ep/01 Jewel.mp3"
+  },
+  {
+   "id": 2789068557,
+   "name": "Arte Muradyan - Limbo Mutations",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-ep/02 Limbo Mutations.mp3"
+  },
+  {
+   "id": 1079842767,
+   "name": "Arte Muradyan - Ripple",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-ep/03 Ripple.mp3"
+  },
+  {
+   "id": 3591765852,
+   "name": "Arte Muradyan - Take It",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-ep/04 Take It.mp3"
+  },
+  {
+   "id": 2144624983,
+   "name": "Sid Porwal - Command",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/super-dank-ep/01 Command.mp3"
+  },
+  {
+   "id": 4236521952,
+   "name": "Sid Porwal - Super Dank",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/super-dank-ep/02 Super Dank.mp3"
+  },
+  {
+   "id": 1831982342,
+   "name": "Sid Porwal - The sound",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/super-dank-ep/03 The sound.mp3"
+  },
+  {
+   "id": 1387558223,
+   "name": "Sid Porwal - Trinity",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/super-dank-ep/04 Trinity.mp3"
+  },
+  {
+   "id": 915603419,
+   "name": "Tøtal - Time",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/time-ep/01 Time.mp3"
+  },
+  {
+   "id": 3837078956,
+   "name": "Tøtal - Carrier",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/time-ep/02 Carrier.mp3"
+  },
+  {
+   "id": 2089301289,
+   "name": "Tøtal - SMD",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/time-ep/03 SMD.mp3"
+  },
+  {
+   "id": 390479299,
+   "name": "Tøtal - Lightweight",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/time-ep/04 Lightweight.mp3"
+  },
+  {
+   "id": 2179122441,
+   "name": "NOOG - Corrupted Stasis",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/traumatic-ep/01 Corrupted Stasis.mp3"
+  },
+  {
+   "id": 5181650,
+   "name": "NOOG - Derelict",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/traumatic-ep/02 Derelict.mp3"
+  },
+  {
+   "id": 1750395278,
+   "name": "NOOG - Traumatic Impact",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/traumatic-ep/04 Traumatic Impact.mp3"
+  },
+  {
+   "id": 909242096,
+   "name": "Fakign - Blue",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/fakign-still-life-ep-dbr077/01 Blue.mp3"
+  },
+  {
+   "id": 92576514,
+   "name": "Fakign - No air",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/fakign-still-life-ep-dbr077/03 No air.mp3"
+  },
+  {
+   "id": 1390886513,
+   "name": "Fakign - Nonchalant",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/fakign-still-life-ep-dbr077/04 Nonchalant.mp3"
+  },
+  {
+   "id": 540632209,
+   "name": "Fakign - Desolate time",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/fakign-still-life-ep-dbr077/05 Desolate time.mp3"
+  },
+  {
+   "id": 132518615,
+   "name": "KamavoSian - Eigenphase",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/01 KamavoSian - Eigenphase.mp3"
+  },
+  {
+   "id": 847906792,
+   "name": "Tøtal - What's on your mind",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/02 Tøtal - Whats on your mind.mp3"
+  },
+  {
+   "id": 4248402032,
+   "name": "Arte Muradyan - Overload",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/03 Arte Muradyan - Overload.mp3"
+  },
+  {
+   "id": 3773429414,
+   "name": "BREAKER BREAKER - Check the expiary date",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/04 BREAKER BREAKER - Check the expiary date.mp3"
+  },
+  {
+   "id": 559218981,
+   "name": "Dave Alyan - Groove From 97",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/06 Dave Alyan - Groove From 97.mp3"
+  },
+  {
+   "id": 3840044226,
+   "name": "Pøl - Wavelenghth",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/07 Pøl - Wavelenghth.mp3"
+  },
+  {
+   "id": 3905304990,
+   "name": "SLKTR - Work in Progress",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/08 SLKTR - Work in Progress.mp3"
+  },
+  {
+   "id": 2786697132,
+   "name": "Surface Division - Voidcall",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/10 Surface Division - Voidcall.mp3"
+  },
+  {
+   "id": 4203706023,
+   "name": "Soām - Rattlesnake",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/11 Soām - Rattlesnake.mp3"
+  },
+  {
+   "id": 3268885671,
+   "name": "SKENN - Echo",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/12 SKENN - Echo.mp3"
+  },
+  {
+   "id": 1266494635,
+   "name": "PE JORA $$$ - Gums Bleed",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/13 PE JORA  - Gums Bleed.mp3"
+  },
+  {
+   "id": 1395127444,
+   "name": "Förm - Hamakarg",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/14 Form - Hamakarg.mp3"
+  },
+  {
+   "id": 1477045974,
+   "name": "Ivan Emanuel - The Doppler Effect",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/16 Ivan Emanuel - The Doppler Effect.mp3"
+  },
+  {
+   "id": 3526353597,
+   "name": "Electronic Child - Signs",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/19 Electronic Child - Signs.mp3"
+  },
+  {
+   "id": 1507199520,
+   "name": "Observer, RUL3 - Dissonant Shapes",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/20 Observer RUL3 - Dissonant Shapes.mp3"
+  },
+  {
+   "id": 3080853407,
+   "name": "Dr Squirdle - Fractal",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/21 Dr Squirdle - Fractal.mp3"
+  },
+  {
+   "id": 4145242567,
+   "name": "Sunspot - Yog-Sothoth",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/22 Sunspot - Yog-Sothoth.mp3"
+  },
+  {
+   "id": 4241436517,
+   "name": "ØTMANN - Storm",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/23 ØTMANN - Storm.mp3"
+  },
+  {
+   "id": 1826209552,
+   "name": "Xandra - Into the unkn0wn",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva008/24 Xandra - Into the unkn0wn.mp3"
+  },
+  {
+   "id": 3292382352,
+   "name": "Arte Muradyan - Nowhere",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/friction-ep/01 Nowhere.mp3"
+  },
+  {
+   "id": 3972695276,
+   "name": "Arte Muradyan - Bliss",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/friction-ep/04 Bliss.mp3"
+  },
+  {
+   "id": 1417524571,
+   "name": "Nicko Shuo - Whims",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/iteritas-ep/01 Whims.mp3"
+  },
+  {
+   "id": 2807675175,
+   "name": "Nicko Shuo - Purple Pain",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/iteritas-ep/02 Purple Pain.mp3"
+  },
+  {
+   "id": 3625873252,
+   "name": "Nicko Shuo - Iteritas",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/iteritas-ep/03 Iteritas.mp3"
+  },
+  {
+   "id": 416134964,
+   "name": "Nicko Shuo - Domnad",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/iteritas-ep/04 Domnad.mp3"
+  },
+  {
+   "id": 3345609895,
+   "name": "Niklass - When Night Falls",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/when-night-falls-ep/01 When Night Falls.mp3"
+  },
+  {
+   "id": 1051190888,
+   "name": "Niklass - Kaxmört",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/when-night-falls-ep/02 Kaxmört.mp3"
+  },
+  {
+   "id": 4260080523,
+   "name": "Niklass - Ruff Edge",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/when-night-falls-ep/03 Ruff Edge.mp3"
+  },
+  {
+   "id": 3763920537,
+   "name": "Niklass, Gursten - Drunken Driver",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/when-night-falls-ep/04 Niklass Gursten - Drunken Driver.mp3"
+  },
+  {
+   "id": 29183339,
+   "name": "Tøtal - Flux",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/01 Flux.mp3"
+  },
+  {
+   "id": 1103320067,
+   "name": "Tøtal - Take Them Down",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/02 Take Them Down.mp3"
+  },
+  {
+   "id": 1731555440,
+   "name": "Tøtal - Drift",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/03 Drift.mp3"
+  },
+  {
+   "id": 3391596523,
+   "name": "Tøtal - Signal",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/04 Signal.mp3"
+  },
+  {
+   "id": 795551765,
+   "name": "Tøtal - GET 2 ME",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/05 GET 2 ME.mp3"
+  },
+  {
+   "id": 316878615,
+   "name": "Tøtal - You Got",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/06 You Got.mp3"
+  },
+  {
+   "id": 4182753859,
+   "name": "Tøtal - Das",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/07 Das.mp3"
+  },
+  {
+   "id": 960832942,
+   "name": "Tøtal - Shifted Reality",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/08 Shifted Reality.mp3"
+  },
+  {
+   "id": 2676862881,
+   "name": "Tøtal - Ari gnaq",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/09 Ari gnaq.mp3"
+  },
+  {
+   "id": 741660765,
+   "name": "Tøtal - Neon Lights",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/10 Neon Lights.mp3"
+  },
+  {
+   "id": 2117752059,
+   "name": "Tøtal - Samurai",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/11 Samurai.mp3"
+  },
+  {
+   "id": 2598022939,
+   "name": "Tøtal - Who Am I Without You",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/signal-lp/12 Who Am I Without You.mp3"
+  },
+  {
+   "id": 1972557191,
+   "name": "BREAKER BREAKER - SUNRISE",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/untapped-sensors-ep/01 SUNRISE.mp3"
+  },
+  {
+   "id": 2269375497,
+   "name": "BREAKER BREAKER - SIDE WAYS FLIGHT",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/untapped-sensors-ep/02 SIDE WAYS FLIGHT.mp3"
+  },
+  {
+   "id": 951478181,
+   "name": "BREAKER BREAKER - SHOUT OUT TO NOBODY",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/untapped-sensors-ep/03 SHOUT OUT TO NOBODY.mp3"
+  },
+  {
+   "id": 2591899067,
+   "name": "BREAKER BREAKER - BEST SERVED COLD",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/untapped-sensors-ep/04 BEST SERVED COLD.mp3"
+  },
+  {
+   "id": 94139592,
+   "name": "Tøtal, KamavoSian - TWINZ (Deep Cover)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/twinz-deep-cover/01 Tøtal KamavoSian - TWINZ Deep Cover.mp3"
+  },
+  {
+   "id": 2586382232,
+   "name": "Oculus - Uncomfort Zone",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/revelations-ii/02 Uncomfort Zone.mp3"
+  },
+  {
+   "id": 429760238,
+   "name": "Oculus - Law of Causality",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/revelations-ii/03 Law of Causality.mp3"
+  },
+  {
+   "id": 1785094574,
+   "name": "Oculus - Blur Into You",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/revelations-ii/04 Blur Into You.mp3"
+  },
+  {
+   "id": 2573969627,
+   "name": "Tøtal - Vox 909",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/01 Tøtal - Vox 909.mp3"
+  },
+  {
+   "id": 3071842961,
+   "name": "Akuntsu - Too much hot sauce",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/02 Akuntsu - Too much hot sauce.mp3"
+  },
+  {
+   "id": 747298033,
+   "name": "Burner - Immortal",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/03 Burner - Immortal.mp3"
+  },
+  {
+   "id": 4022579971,
+   "name": "Arte Muradyan - Broken Voices",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/04 Arte Muradyan - Broken Voices.mp3"
+  },
+  {
+   "id": 1247101580,
+   "name": "Anodyne - Dystopnian Flora",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/05 Anodyne - Dystopnian Flora.mp3"
+  },
+  {
+   "id": 823401117,
+   "name": "Dave Alyan - Let's Groove Again",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/06 Dave Alyan - Lets Groove Again.mp3"
+  },
+  {
+   "id": 347448340,
+   "name": "Nicko Shuo - Obligated",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/09 Nicko Shuo - Obligated.mp3"
+  },
+  {
+   "id": 2138636914,
+   "name": "PARADISE777 - No Final Scene",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/10 PARADISE777 - No Final Scene.mp3"
+  },
+  {
+   "id": 2333520505,
+   "name": "Areg V - Okona",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/11 Areg V - Okona.mp3"
+  },
+  {
+   "id": 950864490,
+   "name": "QV - La Laguna Encantada",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/12 QV - La Laguna Encantada.mp3"
+  },
+  {
+   "id": 1274589799,
+   "name": "Ninezerø - Tru",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva007/13 Ninezerø - Tru.mp3"
+  },
+  {
+   "id": 2902286794,
+   "name": "Ninezerø - Dystopia",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/01 Ninezerø - Dystopia.mp3"
+  },
+  {
+   "id": 1613309505,
+   "name": "GCOD - DOOMSCROLLER",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/02 GCOD - DOOMSCROLLER.mp3"
+  },
+  {
+   "id": 2751250645,
+   "name": "Tøtal - Pulsar",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/03 Tøtal - Pulsar.mp3"
+  },
+  {
+   "id": 3587265919,
+   "name": "PE JORA $$$ - Viennale",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/04 PE JORA  - Viennale.mp3"
+  },
+  {
+   "id": 3657225812,
+   "name": "Oculus - Folding",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/05 Oculus - Folding.mp3"
+  },
+  {
+   "id": 3520859330,
+   "name": "Daniel Ö - Night Paradox",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/06 Daniel Ö - Night Paradox.mp3"
+  },
+  {
+   "id": 1672489273,
+   "name": "Breaker - La verdadera caja",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/07 Breaker - La verdadera caja.mp3"
+  },
+  {
+   "id": 1174342942,
+   "name": "Mamwadi - Hyperfocus",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/08 Mamwadi - Hyperfocus.mp3"
+  },
+  {
+   "id": 1210645798,
+   "name": "Havik - Sinoid",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/09 Havik - Sinoid.mp3"
+  },
+  {
+   "id": 2535711855,
+   "name": "Pleasures - Manticore",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/10 Pleasures - Manticore.mp3"
+  },
+  {
+   "id": 2198583579,
+   "name": "Zimer - Oasis",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/11 Zimer - Oasis.mp3"
+  },
+  {
+   "id": 317979325,
+   "name": "Tunga - Impermanence",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/12 Tunga - Impermanence.mp3"
+  },
+  {
+   "id": 3561661782,
+   "name": "Hopdop - mssrnd",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/13 Hopdop - mssrnd.mp3"
+  },
+  {
+   "id": 3924012061,
+   "name": "ALLFIVE - Love Language",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva006/15 ALLFIVE - Love Language.mp3"
+  },
+  {
+   "id": 2794317567,
+   "name": "Tøtal - Qez",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/qez-ep-dbr070/01 Qez.mp3"
+  },
+  {
+   "id": 2845200109,
+   "name": "Tøtal - Without tactics",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/qez-ep-dbr070/02 Without tactics.mp3"
+  },
+  {
+   "id": 170236220,
+   "name": "Tøtal - Nothing",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/qez-ep-dbr070/03 Nothing.mp3"
+  },
+  {
+   "id": 2895593786,
+   "name": "Nozli - Path Distruction",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/end-it-all-ep-dbr069/01 Path Distruction.mp3"
+  },
+  {
+   "id": 1329735190,
+   "name": "Nozli - End It All",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/end-it-all-ep-dbr069/02 End It All.mp3"
+  },
+  {
+   "id": 240969414,
+   "name": "Nozli - Lehibud",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/end-it-all-ep-dbr069/03 Lehibud.mp3"
+  },
+  {
+   "id": 390532622,
+   "name": "Akuntsu - Cousin",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/chances-taken-dbr068/01 Cousin.mp3"
+  },
+  {
+   "id": 1032846852,
+   "name": "Akuntsu - You miss 100% of the shots you don’t take",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/chances-taken-dbr068/02 You miss 100 of the shots you dont take.mp3"
+  },
+  {
+   "id": 3229779134,
+   "name": "Akuntsu - Tchu Tcha Tcha",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/chances-taken-dbr068/03 Tchu Tcha Tcha.mp3"
+  },
+  {
+   "id": 2900989943,
+   "name": "Objectør - Escaton",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/01 Objectør - Escaton.mp3"
+  },
+  {
+   "id": 3632033903,
+   "name": "art.ic - Black Sundress",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/02 artic - Black Sundress.mp3"
+  },
+  {
+   "id": 1684386765,
+   "name": "Vasen - Torsion Field",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/03 Vasen - Torsion Field.mp3"
+  },
+  {
+   "id": 377181349,
+   "name": "Tøtal - Du es",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/04 Tøtal - Du es.mp3"
+  },
+  {
+   "id": 2513201343,
+   "name": "NØVEK - Conviccion",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/05 NØVEK - Conviccion.mp3"
+  },
+  {
+   "id": 4204734525,
+   "name": "Akuntsu - Humanize me",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/06 Akuntsu - Humanize me.mp3"
+  },
+  {
+   "id": 1949290670,
+   "name": "Radar - Code Rhythm Storm",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/07 Radar - Code Rhythm Storm.mp3"
+  },
+  {
+   "id": 3098320965,
+   "name": "Dj Smithee - The Calling",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/08 Dj Smithee - The Calling.mp3"
+  },
+  {
+   "id": 1897619923,
+   "name": "Pøl - dont look back",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/09 Pøl - dont look back.mp3"
+  },
+  {
+   "id": 1282717814,
+   "name": "Utopian - SINTETIC SONAR",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/10 Utopian - SINTETIC SONAR.mp3"
+  },
+  {
+   "id": 382432651,
+   "name": "Veiga - Peste",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/12 Veiga - Peste.mp3"
+  },
+  {
+   "id": 691939083,
+   "name": "DUALDISK - Veyn",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/13 DUALDISK - Veyn.mp3"
+  },
+  {
+   "id": 3082135755,
+   "name": "LOCATE - Azig",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/14 LOCATE - Azig.mp3"
+  },
+  {
+   "id": 111207516,
+   "name": "Dave Alyan - Get Alright",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/15 Dave Alyan - Get Alright.mp3"
+  },
+  {
+   "id": 2677259752,
+   "name": "Arte Muradyan - Factory",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/16 Arte Muradyan - Factory.mp3"
+  },
+  {
+   "id": 310214230,
+   "name": "Dirty Youth - Hypochondria",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/17 Dirty Youth - Hypochondria.mp3"
+  },
+  {
+   "id": 674250812,
+   "name": "Ninezerø - LSD",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/18 Ninezerø - LSD.mp3"
+  },
+  {
+   "id": 2560240188,
+   "name": "Spaaax - Spectral Analysis",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dbrva005/19 Spaaax - Spectral Analysis.mp3"
+  },
+  {
+   "id": 4021673158,
+   "name": "KamavoSian - CRAVING CHAPTER 2",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dreamside-ep-subcore001/01 CRAVING CHAPTER 2 Subcore001.mp3"
+  },
+  {
+   "id": 2478261328,
+   "name": "KamavoSian - INSIGHT",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dreamside-ep-subcore001/03 INSIGHT Subcore001.mp3"
+  },
+  {
+   "id": 534144686,
+   "name": "ninezerø - Zero",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/zero-ep/01 Zero.mp3"
+  },
+  {
+   "id": 3043877125,
+   "name": "ninezerø - One",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/zero-ep/03 One.mp3"
+  },
+  {
+   "id": 2796367518,
+   "name": "Tøtal - Not Touch",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/believe-in-me-destruction-ep-dbr066/01 Not Touch.mp3"
+  },
+  {
+   "id": 3289303172,
+   "name": "Tøtal - Believe in me Destruction",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/believe-in-me-destruction-ep-dbr066/02 Believe in me Destruction.mp3"
+  },
+  {
+   "id": 3296648379,
+   "name": "Tøtal - Substance",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/believe-in-me-destruction-ep-dbr066/03 Substance.mp3"
+  },
+  {
+   "id": 1392876840,
+   "name": "Tøtal - Invulnerable",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/believe-in-me-destruction-ep-dbr066/04 Invulnerable.mp3"
+  },
+  {
+   "id": 2456992416,
+   "name": "Breaker - No Hay Mas",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/echoes-of-the-aether-ep/01 No Hay Mas.mp3"
+  },
+  {
+   "id": 2421941158,
+   "name": "Breaker - Yo Solo Quiero La Luz",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/echoes-of-the-aether-ep/02 Yo Solo Quiero La Luz.mp3"
+  },
+  {
+   "id": 3907916093,
+   "name": "Breaker - Que Haqueka",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/echoes-of-the-aether-ep/03 Que Haqueka.mp3"
+  },
+  {
+   "id": 1728483232,
+   "name": "Tøtal, Keshabyan - Rhythm of your heart",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/rhythm-of-your-heart-ep/01 Rhythm of your heart DBR064.mp3"
+  },
+  {
+   "id": 3563785242,
+   "name": "Tøtal, Keshabyan - Escape",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/rhythm-of-your-heart-ep/02 Escape DBR064.mp3"
+  },
+  {
+   "id": 3154656868,
+   "name": "Tøtal, Keshabyan - Don’t let go",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/rhythm-of-your-heart-ep/03 Dont let go DBR064.mp3"
+  },
+  {
+   "id": 1972286776,
+   "name": "Dave Alyan - This Moment",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/give-me-some-ep-dbr063/01 This Moment.mp3"
+  },
+  {
+   "id": 2842051903,
+   "name": "Dave Alyan - Give Me Some",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/give-me-some-ep-dbr063/02 Give Me Some.mp3"
+  },
+  {
+   "id": 1104252203,
+   "name": "Tøtal - Snake",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/snake-ep-dbr062/01 Snake DBR062.mp3"
+  },
+  {
+   "id": 1283453529,
+   "name": "Tøtal - Because Of You",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/snake-ep-dbr062/02 Because Of You DBR062.mp3"
+  },
+  {
+   "id": 2054266833,
+   "name": "Tøtal - Minchev",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/snake-ep-dbr062/04 Minchev DBR062.mp3"
+  },
+  {
+   "id": 4073773770,
+   "name": "Tøtal - Tow Truck",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/snake-ep-dbr062/05 Tow Truck DBR062.mp3"
+  },
+  {
+   "id": 2981414100,
+   "name": "Tøtal - Zero Degrees",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/snake-ep-dbr062/06 Zero Degrees DBR062.mp3"
+  },
+  {
+   "id": 2582954200,
+   "name": "ALLFIVE - Might Be Some",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/might-be-some-ep-dbr061/01 Might Be Some DBR061.mp3"
+  },
+  {
+   "id": 2667145347,
+   "name": "ALLFIVE - Stressed Out",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/might-be-some-ep-dbr061/02 Stressed Out DBR061.mp3"
+  },
+  {
+   "id": 2684048911,
+   "name": "ALLFIVE - Torrent",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/might-be-some-ep-dbr061/03 Torrent DBR061.mp3"
+  },
+  {
+   "id": 577383119,
+   "name": "Dave Alyan - Decoder",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/02 Dave Alyan - Decoder DBRVA004.mp3"
+  },
+  {
+   "id": 2525451869,
+   "name": "Breaker - Deeply Though",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/03 Breaker - Deeply Though DBRVA004.mp3"
+  },
+  {
+   "id": 2957286802,
+   "name": "Dawn Razor & Confluence - Stranger Two Gather Now",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/04 Dawn Razor  Confluence - Stranger Two Gather Now DBRVA004.mp3"
+  },
+  {
+   "id": 2633043849,
+   "name": "Stefano Memia - DEV",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/05 Stefano Memia - DEV DBRVA004.mp3"
+  },
+  {
+   "id": 1269128651,
+   "name": "KamavoSian - The Dusk",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/06 KamavoSian - The Dusk DBRVA004.mp3"
+  },
+  {
+   "id": 353127715,
+   "name": "Forest People - Daat",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/07 Forest People - Daat DBRVA004.mp3"
+  },
+  {
+   "id": 2350447836,
+   "name": "Sardaryans - Roof",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/08 Sardaryans - Roof DBRVA004.mp3"
+  },
+  {
+   "id": 3166053104,
+   "name": "JohannesK - Who Bent The Key",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/09 JohannesK - Who Bent The Key DBRVA004.mp3"
+  },
+  {
+   "id": 2068472060,
+   "name": "Dj Smithee - Ally",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/10 Dj Smithee - Ally DBRVA004.mp3"
+  },
+  {
+   "id": 3536482928,
+   "name": "MTRZ - Spiritual Mass",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/11 MTRZ - Spiritual Mass DBRVA004.mp3"
+  },
+  {
+   "id": 3049913801,
+   "name": "Pøl - Inverted Thoughts",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/various-artists-through-the-loophole-vol-2-dbrva004/12 Pøl - Inverted Thoughts DBRVA004.mp3"
+  },
+  {
+   "id": 2743729605,
+   "name": "Tøtal - Kill",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/kill-ep/01 Kill.mp3"
+  },
+  {
+   "id": 2545594186,
+   "name": "Tøtal - Resurrection",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/kill-ep/02 Resurrection.mp3"
+  },
+  {
+   "id": 3792581215,
+   "name": "Tøtal - War",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/kill-ep/03 War.mp3"
+  },
+  {
+   "id": 290856650,
+   "name": "Talantosis - Trismegistos",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/trismegistos-ep/01 Trismegistos.mp3"
+  },
+  {
+   "id": 3518472190,
+   "name": "Talantosis - Ephyra",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/trismegistos-ep/02 Ephyra.mp3"
+  },
+  {
+   "id": 880386909,
+   "name": "Talantosis - Trismegistos (BDSM Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/trismegistos-ep/03 Trismegistos BDSM Remix.mp3"
+  },
+  {
+   "id": 1235161294,
+   "name": "Tøtal - Pursuit",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pursuit-ep-dbr058/01 Pursuit DBR058.mp3"
+  },
+  {
+   "id": 2897246772,
+   "name": "Tøtal - 911",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pursuit-ep-dbr058/02 911 DBR058.mp3"
+  },
+  {
+   "id": 784776034,
+   "name": "Tøtal - Impulse",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pursuit-ep-dbr058/03 Impulse DBR058.mp3"
+  },
+  {
+   "id": 3002276237,
+   "name": "Dave Alyan - Rise Again",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/rise-again-ep-dbr057/01 Dave Alyan - Rise Again.mp3"
+  },
+  {
+   "id": 1669338396,
+   "name": "Dave Alyan - Rise Again (Tøtal Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/rise-again-ep-dbr057/02 Dave Alyan - Rise Again Tøtal Remix.mp3"
+  },
+  {
+   "id": 2596866772,
+   "name": "Tøtal - Pure Substance",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pure-substance-ep/01 Pure Substance.mp3"
+  },
+  {
+   "id": 4043518990,
+   "name": "Tøtal - Energy Storm",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pure-substance-ep/03 Energy Storm.mp3"
+  },
+  {
+   "id": 3451612020,
+   "name": "Tøtal - Bang The Drums",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pure-substance-ep/04 Bang The Drums.mp3"
+  },
+  {
+   "id": 3556107721,
+   "name": "Tøtal - Reckless",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pure-substance-ep/05 Reckless.mp3"
+  },
+  {
+   "id": 1198718589,
+   "name": "Tøtal - 07/04",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pure-substance-ep/06 0704.mp3"
+  },
+  {
+   "id": 2233399706,
+   "name": "Scornia - Dysfunct",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pitch-control-ep-dbr055/01 Dysfunct.mp3"
+  },
+  {
+   "id": 4152534939,
+   "name": "Scornia - Pitch Control",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pitch-control-ep-dbr055/02 Pitch Control.mp3"
+  },
+  {
+   "id": 335278718,
+   "name": "Scornia - Schwingspirale",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pitch-control-ep-dbr055/03 Schwingspirale.mp3"
+  },
+  {
+   "id": 1542623167,
+   "name": "Scornia - Sour",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pitch-control-ep-dbr055/04 Sour.mp3"
+  },
+  {
+   "id": 2876454513,
+   "name": "Obscur - Invisible Enemy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/collective-behaviour-ep/01 Invisible Enemy.mp3"
+  },
+  {
+   "id": 1024159618,
+   "name": "Obscur - Collective Behaviour",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/collective-behaviour-ep/02 Collective Behaviour.mp3"
+  },
+  {
+   "id": 974870345,
+   "name": "Obscur - Who Goes There",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/collective-behaviour-ep/03 Who Goes There.mp3"
+  },
+  {
+   "id": 309278882,
+   "name": "Tøtal - Synthetic Function",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/synthetic-function-ep/01 Synthetic Function.mp3"
+  },
+  {
+   "id": 3965503953,
+   "name": "Tøtal - Pure And Faithful",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/synthetic-function-ep/02 Pure And Faithful.mp3"
+  },
+  {
+   "id": 401242822,
+   "name": "Tøtal - Don't You Dare",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/synthetic-function-ep/03 Dont You Dare.mp3"
+  },
+  {
+   "id": 293590575,
+   "name": "Alberto Tolo - Tool N5",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/persuasive-conversation-dbrva003/01 Alberto Tolo - Tool N5.mp3"
+  },
+  {
+   "id": 1888002768,
+   "name": "T_st - Heartbots",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/persuasive-conversation-dbrva003/02 T_st - Heartbots.mp3"
+  },
+  {
+   "id": 2133711388,
+   "name": "Tøtal - Mtucyan mech",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/persuasive-conversation-dbrva003/03 Tøtal - Mtucyan mech.mp3"
+  },
+  {
+   "id": 3570939357,
+   "name": "Erased Roots - Low vibes",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/persuasive-conversation-dbrva003/04 Erased Roots - Low vibes.mp3"
+  },
+  {
+   "id": 2238984215,
+   "name": "KamavoSian - Born in 1994",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/persuasive-conversation-dbrva003/05 KamavoSian - Born in 1994.mp3"
+  },
+  {
+   "id": 4270813119,
+   "name": "Pøl - Chacha ciao",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/persuasive-conversation-dbrva003/06 Pøl - Chacha ciao.mp3"
+  },
+  {
+   "id": 4146460407,
+   "name": "Cullen Enslin - Complex Systems",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/complex-systems-ep/01 Complex Systems.mp3"
+  },
+  {
+   "id": 3224682592,
+   "name": "Cullen Enslin - Infux",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/complex-systems-ep/02 Infux.mp3"
+  },
+  {
+   "id": 498974283,
+   "name": "Cullen Enslin - Intersect",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/complex-systems-ep/03 Intersect.mp3"
+  },
+  {
+   "id": 472242091,
+   "name": "R 417 - Mindflow",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/coma-ep-dbr051/01 Mindflow.mp3"
+  },
+  {
+   "id": 1733054144,
+   "name": "R 417 - My Plague",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/coma-ep-dbr051/02 My Plague.mp3"
+  },
+  {
+   "id": 3154354893,
+   "name": "R 417 - Music for masturbation",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/coma-ep-dbr051/03 Music for masturbation.mp3"
+  },
+  {
+   "id": 1770560130,
+   "name": "Erased Roots - Afterglow",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/on-the-run-ep-dbr050/01 Afterglow DBR050.mp3"
+  },
+  {
+   "id": 592698856,
+   "name": "Erased Roots - Collision",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/on-the-run-ep-dbr050/02 Collision DBR050.mp3"
+  },
+  {
+   "id": 1438242088,
+   "name": "Erased Roots - Lambda",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/on-the-run-ep-dbr050/03 Lambda DBR050.mp3"
+  },
+  {
+   "id": 3003731922,
+   "name": "Erased Roots - Chain Reaction",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/on-the-run-ep-dbr050/04 Chain Reaction DBR050.mp3"
+  },
+  {
+   "id": 3953879803,
+   "name": "Kevin Ferhati - Cloaking",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cloaking-ep/01 Cloaking.mp3"
+  },
+  {
+   "id": 150592382,
+   "name": "Kevin Ferhati - Transducer",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cloaking-ep/02 Transducer.mp3"
+  },
+  {
+   "id": 2272739257,
+   "name": "Kevin Ferhati - Quiddity",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cloaking-ep/03 Quiddity.mp3"
+  },
+  {
+   "id": 3932912630,
+   "name": "Oscar Sanchez - Bombus",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/chaac-ep/01 Bombus.mp3"
+  },
+  {
+   "id": 876877914,
+   "name": "Oscar Sanchez - Chaac",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/chaac-ep/02 Chaac.mp3"
+  },
+  {
+   "id": 1775942889,
+   "name": "Oscar Sanchez - Strix",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/chaac-ep/03 Strix.mp3"
+  },
+  {
+   "id": 638931052,
+   "name": "Anejath - Droid Mechanics",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/droid-mechanics-ep/01 Anejath  - Droid Mechanics.mp3"
+  },
+  {
+   "id": 1401363413,
+   "name": "Anejath - Tensile Tubes",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/droid-mechanics-ep/02 Anejath  - Tensile Tubes.mp3"
+  },
+  {
+   "id": 71258278,
+   "name": "Anejath - Kernel Panic",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/droid-mechanics-ep/03 Anejath  - Kernel Panic.mp3"
+  },
+  {
+   "id": 2767176433,
+   "name": "Black Mirror Park - Abandoned",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-second-coming-ep/01 Abandoned.mp3"
+  },
+  {
+   "id": 1959561841,
+   "name": "Black Mirror Park - Fever Dream",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-second-coming-ep/02 Fever Dream.mp3"
+  },
+  {
+   "id": 2286436725,
+   "name": "Black Mirror Park - In Fact",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-second-coming-ep/03 In Fact.mp3"
+  },
+  {
+   "id": 3782504950,
+   "name": "Tøtal - Infuse Yourself",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/infuse-yourself-ep/01 Infuse Yourself.mp3"
+  },
+  {
+   "id": 860100969,
+   "name": "Tøtal - Infuse Yourself (KamavoSian Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/infuse-yourself-ep/02 Infuse Yourself KamavoSian Remix.mp3"
+  },
+  {
+   "id": 23922738,
+   "name": "Tøtal - Infuse Yourself (Egotot Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/infuse-yourself-ep/03 Infuse Yourself Egotot Remix.mp3"
+  },
+  {
+   "id": 3749098419,
+   "name": "Alberto Tolo - Arpeggi & Discordia",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/discordia-ep/01 Arpeggi  Discordia.mp3"
+  },
+  {
+   "id": 916273544,
+   "name": "Alberto Tolo - Discordia",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/discordia-ep/02 Discordia.mp3"
+  },
+  {
+   "id": 2791379,
+   "name": "Alberto Tolo - Those days are gone",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/discordia-ep/03 Those days are gone.mp3"
+  },
+  {
+   "id": 3676065970,
+   "name": "JohannesK - R27s",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/definition/01 JohannesK - R27s.mp3"
+  },
+  {
+   "id": 530989878,
+   "name": "Tøtal - Get Into The Moment",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/definition/02 Tøtal - Get Into The Moment.mp3"
+  },
+  {
+   "id": 1288976173,
+   "name": "Duncan Macdonald - Endless",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/definition/03 Duncan Macdonald - Endless.mp3"
+  },
+  {
+   "id": 2903849062,
+   "name": "KamavoSian - G44",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/definition/04 KamavoSian - G44.mp3"
+  },
+  {
+   "id": 2864549945,
+   "name": "Dave Alyan - Obscure",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dave-alyan-obscure-ep/01 Dave Alyan - Obscure.mp3"
+  },
+  {
+   "id": 2262085799,
+   "name": "Dave Alyan - Obscure (J.Blofeld Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dave-alyan-obscure-ep/02 Dave Alyan - Obscure JBlofeld Remix.mp3"
+  },
+  {
+   "id": 1102990577,
+   "name": "Tøtal - Germination",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/processes-ep/01 Germination.mp3"
+  },
+  {
+   "id": 20893414,
+   "name": "Tøtal - Again",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/processes-ep/02 Again.mp3"
+  },
+  {
+   "id": 1410709692,
+   "name": "Tøtal - Processes",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/processes-ep/03 Processes.mp3"
+  },
+  {
+   "id": 2895654679,
+   "name": "Pøl - Just",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/02 Pøl - Just.mp3"
+  },
+  {
+   "id": 3805488496,
+   "name": "Pøl - Robocop",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/03 Pøl - Robocop.mp3"
+  },
+  {
+   "id": 2845897524,
+   "name": "Pøl - Undisputed",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/04 Pøl - Undisputed.mp3"
+  },
+  {
+   "id": 3996917370,
+   "name": "Hedström & Pflug - Malinconia",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/05 Hedström  Pflug - Malinconia.mp3"
+  },
+  {
+   "id": 1212824925,
+   "name": "Hedström & Pflug - Sumpf",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/06 Hedström  Pflug - Sumpf.mp3"
+  },
+  {
+   "id": 1203246440,
+   "name": "Hedström & Pflug - Sehnsucht",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/07 Hedström  Pflug - Sehnsucht.mp3"
+  },
+  {
+   "id": 3128896230,
+   "name": "Hedström & Pflug - Reflection",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/defense-mechanism/08 Hedström  Pflug - Reflection.mp3"
+  },
+  {
+   "id": 2397583891,
+   "name": "Dave Alyan - Vision",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/vision-ep/01 Vision.mp3"
+  },
+  {
+   "id": 2722403651,
+   "name": "Dave Alyan - Zone Rouge",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/vision-ep/02 Zone Rouge.mp3"
+  },
+  {
+   "id": 3651005439,
+   "name": "Dave Alyan, Marco Kallas - Universe",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/vision-ep/03 Dave Alyan Marco Kallas - Universe.mp3"
+  },
+  {
+   "id": 529622313,
+   "name": "Tøtal - Emptyness",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/01 Tøtal - Emptyness.mp3"
+  },
+  {
+   "id": 4184891083,
+   "name": "Förm - Unhuman Success",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/03 Förm - Unhuman Success.mp3"
+  },
+  {
+   "id": 3264495144,
+   "name": "Alarico - Shook Ones",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/04 Alarico - Shook Ones.mp3"
+  },
+  {
+   "id": 1246305011,
+   "name": "Egotot - In Circles",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/05 Egotot - In Circles.mp3"
+  },
+  {
+   "id": 2035425497,
+   "name": "GAUTHIER - Sex, coffee and cigarettes",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/06 GAUTHIER - Sex coffee and cigarettes.mp3"
+  },
+  {
+   "id": 1274093511,
+   "name": "Ket Robinson - Diving",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/07 Ket Robinson - Diving.mp3"
+  },
+  {
+   "id": 1437673989,
+   "name": "Pøl - Anvertch Mtnshagh",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/08 Pøl - Anvertch Mtnshagh.mp3"
+  },
+  {
+   "id": 720604665,
+   "name": "Stallo - Ambienocid",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/10 Stallo - Ambienocid.mp3"
+  },
+  {
+   "id": 2329852625,
+   "name": "Vanya Koreya - Werevolf",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/through-the-loophole/11 Vanya Koreya - Werevolf.mp3"
+  },
+  {
+   "id": 77734811,
+   "name": "Tøtal - Looking Glass",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/merger-ep/02 Looking Glass.mp3"
+  },
+  {
+   "id": 1754205052,
+   "name": "Tøtal - Simulated World",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/merger-ep/03 Simulated World.mp3"
+  },
+  {
+   "id": 211570594,
+   "name": "Tøtal - Psychic Energy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/merger-ep/04 Psychic Energy.mp3"
+  },
+  {
+   "id": 3018391179,
+   "name": "Tøtal - If Not Now When?",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/merger-ep/05 If Not Now When.mp3"
+  },
+  {
+   "id": 1047310485,
+   "name": "KamavoSian, Tøtal - Message (Tøtal Remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/merger-ep/06 KamavoSian Tøtal - Message Tøtal Remix.mp3"
+  },
+  {
+   "id": 2499761964,
+   "name": "KamavoSian - Message (Remaster)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/message-ep/01 Message Remaster.mp3"
+  },
+  {
+   "id": 2288176321,
+   "name": "KamavoSian - Message (Heavy mix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/message-ep/02 Message Heavy mix.mp3"
+  },
+  {
+   "id": 3410363568,
+   "name": "Qwëzall - Edmonia Legacy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/lost-remnants-ep/01 Edmonia Legacy.mp3"
+  },
+  {
+   "id": 139571865,
+   "name": "Qwëzall - Mufled With Lies",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/lost-remnants-ep/02 Mufled With Lies.mp3"
+  },
+  {
+   "id": 564391773,
+   "name": "Qwëzall - Soul Collector",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/lost-remnants-ep/03 Soul Collector.mp3"
+  },
+  {
+   "id": 1838797601,
+   "name": "Tøtal, Förm - Nas ne dagoniat",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/basisone/02 Tøtal _förm - Nas ne dagoniat.mp3"
+  },
+  {
+   "id": 2961198900,
+   "name": "Distorted Anima - 000000",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/binary-system-ep/01 000000.mp3"
+  },
+  {
+   "id": 1080455013,
+   "name": "Distorted Anima - 010101",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/binary-system-ep/02 010101.mp3"
+  },
+  {
+   "id": 2590288723,
+   "name": "Distorted Anima - 101010",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/binary-system-ep/03 101010.mp3"
+  },
+  {
+   "id": 2726140780,
+   "name": "Distorted Anima - 111111",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/binary-system-ep/04 111111.mp3"
+  },
+  {
+   "id": 4042050098,
+   "name": "Förm - Multibeast",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/evol-anin-ep/02 Multibeast.mp3"
+  },
+  {
+   "id": 384290357,
+   "name": "Förm - Chromium",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/evol-anin-ep/03 Chromium.mp3"
+  },
+  {
+   "id": 1319147031,
+   "name": "KamavoSian - Sign of light",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/sign-of-light-ep/01 Sign of light.mp3"
+  },
+  {
+   "id": 3361994278,
+   "name": "KamavoSian - Obscure (heavy mix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/sign-of-light-ep/02 Obscure heavy mix.mp3"
+  },
+  {
+   "id": 2203491766,
+   "name": "KamavoSian, Trial-trip - Through time and memories",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/sign-of-light-ep/04 KamavoSian Trial-trip - Through time and memories.mp3"
+  },
+  {
+   "id": 3643235301,
+   "name": "KamavoSian - Way back to you",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/sign-of-light-ep/05 Way back to you.mp3"
+  },
+  {
+   "id": 883900178,
+   "name": "Tøtal - Pressure",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pressure-ep/01 Pressure.mp3"
+  },
+  {
+   "id": 1343735493,
+   "name": "Tøtal - Nil",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pressure-ep/02 Nil.mp3"
+  },
+  {
+   "id": 3899946224,
+   "name": "Tøtal - Intermediate World",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/pressure-ep/03 Intermediate World.mp3"
+  },
+  {
+   "id": 2156719913,
+   "name": "Egotot - Float",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hypnotic-therapy-ep/01 Float.mp3"
+  },
+  {
+   "id": 2232132000,
+   "name": "Egotot - Where Am I",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hypnotic-therapy-ep/02 Where Am I.mp3"
+  },
+  {
+   "id": 3689037483,
+   "name": "Egotot - Cant Explain",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hypnotic-therapy-ep/03 Cant Explain.mp3"
+  },
+  {
+   "id": 1777260255,
+   "name": "Egotot - Death Bell",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hypnotic-therapy-ep/04 Death Bell.mp3"
+  },
+  {
+   "id": 2362716919,
+   "name": "KamavoSian - I was cold beside you",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/i-was-cold-beside-you-ep/01 I was cold beside you.mp3"
+  },
+  {
+   "id": 2562225627,
+   "name": "KamavoSian - I was cold beside you (Lucinee remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/i-was-cold-beside-you-ep/02 I was cold beside you Lucinee remix.mp3"
+  },
+  {
+   "id": 3316905365,
+   "name": "KamavoSian - I was cold beside you (Matrheim remix)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/i-was-cold-beside-you-ep/03 I was cold beside you Matrheim remix.mp3"
+  },
+  {
+   "id": 1259199233,
+   "name": "Space (GR) - Linear Molten",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/linear-molten-ep/01 Linear Molten.mp3"
+  },
+  {
+   "id": 2955375465,
+   "name": "Space (GR) - Pattern Mar One",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/linear-molten-ep/02 Pattern Mar One.mp3"
+  },
+  {
+   "id": 3255147918,
+   "name": "Space (GR) - Pattern Mar Two",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/linear-molten-ep/03 Pattern Mar Two.mp3"
+  },
+  {
+   "id": 1484768145,
+   "name": "Space (GR) - Venom",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/linear-molten-ep/04 Venom.mp3"
+  },
+  {
+   "id": 519012673,
+   "name": "Space (GR) - Zero 2",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/linear-molten-ep/05 Zero 2.mp3"
+  },
+  {
+   "id": 2528934905,
+   "name": "Ruke Lidchard - Atmophob",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cosmic-dust-ep/01 Atmophob.mp3"
+  },
+  {
+   "id": 545339344,
+   "name": "Ruke Lidchard - Dronoktus",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cosmic-dust-ep/02 Dronoktus.mp3"
+  },
+  {
+   "id": 4264431129,
+   "name": "Ruke Lidchard - Legacy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cosmic-dust-ep/03 Legacy.mp3"
+  },
+  {
+   "id": 2634641037,
+   "name": "Ruke Lidchard - Philantroph",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/cosmic-dust-ep/04 Philantroph.mp3"
+  },
+  {
+   "id": 1095921326,
+   "name": "Förm - Floral Acidity",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/head-of-hydrus-ep/01 Floral Acidity.mp3"
+  },
+  {
+   "id": 921339483,
+   "name": "Förm - Polar Vortex",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/head-of-hydrus-ep/02 Polar Vortex.mp3"
+  },
+  {
+   "id": 458751571,
+   "name": "Förm - Laws of Motion",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/head-of-hydrus-ep/03 Laws of Motion.mp3"
+  },
+  {
+   "id": 3181671748,
+   "name": "Tøtal - Temper",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/mist-ep/01 Temper.mp3"
+  },
+  {
+   "id": 1584782936,
+   "name": "Tøtal - Restraint",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/mist-ep/02 Restraint.mp3"
+  },
+  {
+   "id": 2439761608,
+   "name": "Tøtal - Frame of mind",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/mist-ep/03 Frame of mind.mp3"
+  },
+  {
+   "id": 293838783,
+   "name": "KamavoSian - Mental agony",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/inner-oppression-ep/01 KamavoSian - Mental agony.mp3"
+  },
+  {
+   "id": 2880880032,
+   "name": "KamavoSian, Tøtal - Inner oppression",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/inner-oppression-ep/02 Inner oppression.mp3"
+  },
+  {
+   "id": 2645862269,
+   "name": "KamavoSian - Artefact from her spirit",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/inner-oppression-ep/03 KamavoSian - Artefact from her spirit.mp3"
+  },
+  {
+   "id": 3055503715,
+   "name": "Trial-Trip - Stp 0.1",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/before-the-event-ep/01 Stp 01.mp3"
+  },
+  {
+   "id": 2674732594,
+   "name": "Trial-Trip - Stp 0.3",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/before-the-event-ep/03 Stp 03.mp3"
+  },
+  {
+   "id": 1110738830,
+   "name": "Trial-Trip - Stp 0.4",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/before-the-event-ep/04 Stp 04.mp3"
+  },
+  {
+   "id": 943869591,
+   "name": "Trial-Trip - Stp 0.5",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/before-the-event-ep/05 Stp 05.mp3"
+  },
+  {
+   "id": 1752074823,
+   "name": "Trial-Trip - Stp 0.6",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/before-the-event-ep/06 Stp 06.mp3"
+  },
+  {
+   "id": 1515360457,
+   "name": "Förm - PLSR 38",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dark-redux-ep/01 PLSR 38.mp3"
+  },
+  {
+   "id": 1617429366,
+   "name": "Förm - Instant Void II",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dark-redux-ep/02 Instant Void II.mp3"
+  },
+  {
+   "id": 1350707094,
+   "name": "Tøtal - Apart 001",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/apart-ep/01 Apart 001.mp3"
+  },
+  {
+   "id": 1456775416,
+   "name": "Tøtal - Apart 002",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/apart-ep/02 Apart 002.mp3"
+  },
+  {
+   "id": 2960556991,
+   "name": "Tøtal - Apart 003",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/apart-ep/03 Apart 003.mp3"
+  },
+  {
+   "id": 1229391199,
+   "name": "KamavoSian - Craving (intro)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/craving-ep/01 Craving intro.mp3"
+  },
+  {
+   "id": 2935479792,
+   "name": "KamavoSian - Her loved word is solitude",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/craving-ep/02 Her loved word is solitude.mp3"
+  },
+  {
+   "id": 4136684990,
+   "name": "KamavoSian, Tøtal - Sentiment of chaos",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/craving-ep/03 KamavoSian Tøtal - Sentiment of chaos.mp3"
+  },
+  {
+   "id": 1334479165,
+   "name": "Tøtal - Ripple Effects",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-effects-ep/01 Ripple Effects.mp3"
+  },
+  {
+   "id": 3484752672,
+   "name": "Tøtal - Splitting",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-effects-ep/02 Splitting.mp3"
+  },
+  {
+   "id": 3070256061,
+   "name": "Tøtal - The Age of Revolt",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ripple-effects-ep/03 The Age of Revolt.mp3"
+  },
+  {
+   "id": 3652022607,
+   "name": "Chihiro Hikari - Active",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/back-home-ep/01 Active.mp3"
+  },
+  {
+   "id": 2761752876,
+   "name": "Chihiro Hikari - Back Home",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/back-home-ep/02 Back Home.mp3"
+  },
+  {
+   "id": 662885126,
+   "name": "Chihiro Hikari - Six2Six",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/back-home-ep/03 Six2Six.mp3"
+  },
+  {
+   "id": 1601768406,
+   "name": "Tøtal - Call me",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/01 Call me.mp3"
+  },
+  {
+   "id": 2614447668,
+   "name": "Tøtal - Parallelism",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/03 Parallelism.mp3"
+  },
+  {
+   "id": 3206024188,
+   "name": "Tøtal - Lllusion",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/04 Lllusion.mp3"
+  },
+  {
+   "id": 3864891511,
+   "name": "Tøtal - Falling",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/05 Falling.mp3"
+  },
+  {
+   "id": 3544157263,
+   "name": "Tøtal - Traffic",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/06 Traffic.mp3"
+  },
+  {
+   "id": 898715664,
+   "name": "Tøtal - Will be here",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/07 Will be here.mp3"
+  },
+  {
+   "id": 1114670114,
+   "name": "Tøtal, KamavoSian - Ether Amp",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/08 Tøtal KamavoSian - Ether Amp.mp3"
+  },
+  {
+   "id": 2233317946,
+   "name": "Tøtal - Over",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/09 Over.mp3"
+  },
+  {
+   "id": 2122554864,
+   "name": "Tøtal - Continuity",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/arrival-lp/10 Continuity.mp3"
+  },
+  {
+   "id": 1978518067,
+   "name": "KamavoSian - Silence (intro)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/silence-ep/01 Silence intro.mp3"
+  },
+  {
+   "id": 2794227292,
+   "name": "KamavoSian - Pierce the pain",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/silence-ep/02 Pierce the pain.mp3"
+  },
+  {
+   "id": 770560409,
+   "name": "KamavoSian - cease to live",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/silence-ep/03 cease to live.mp3"
+  },
+  {
+   "id": 2835170553,
+   "name": "Andis - Dancing with snake",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dancing-ep/01 Dancing with snake.mp3"
+  },
+  {
+   "id": 373725593,
+   "name": "Andis - Dancing with crazy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dancing-ep/02 Dancing with crazy.mp3"
+  },
+  {
+   "id": 4150142260,
+   "name": "Andis - Dancing at sunset",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dancing-ep/03 Dancing at sunset.mp3"
+  },
+  {
+   "id": 2909518880,
+   "name": "Andis - Dancing with high voltage",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dancing-ep/04 Dancing with high voltage.mp3"
+  },
+  {
+   "id": 1199799485,
+   "name": "Andis - Dancing with J.M",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dancing-ep/05 Dancing with JM.mp3"
+  },
+  {
+   "id": 846462533,
+   "name": "Andis - Dancing in haze",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/dancing-ep/06 Dancing in haze.mp3"
+  },
+  {
+   "id": 1765097691,
+   "name": "Unart8 - Paradise",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/paradise-ep/01 Paradise.mp3"
+  },
+  {
+   "id": 762989225,
+   "name": "Unart8 - Wave Energy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/paradise-ep/02 Wave Energy.mp3"
+  },
+  {
+   "id": 3642987124,
+   "name": "Unart8 - Archangel",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/paradise-ep/03 Archangel.mp3"
+  },
+  {
+   "id": 1100218950,
+   "name": "Unart8 - Bell Clock",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/paradise-ep/04 Bell Clock.mp3"
+  },
+  {
+   "id": 1370560347,
+   "name": "Unart8 - The Religious Sphere",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/paradise-ep/05 The Religious Sphere.mp3"
+  },
+  {
+   "id": 395122056,
+   "name": "Tøtal - NGC 2207",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ngc-2207-ep/01 NGC 2207 DBR015.mp3"
+  },
+  {
+   "id": 4046350293,
+   "name": "Tøtal - NGC 4676",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ngc-2207-ep/02 NGC 4676 DBR015.mp3"
+  },
+  {
+   "id": 87386555,
+   "name": "Tøtal - BX442",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ngc-2207-ep/03 BX442 DBR015.mp3"
+  },
+  {
+   "id": 831994792,
+   "name": "Gurbo - Frecuency Modulated Dreams",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/a-voice-from-somewhere-ep/01 Frecuency Modulated Dreams.mp3"
+  },
+  {
+   "id": 1302271312,
+   "name": "Gurbo - Metallic Lead",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/a-voice-from-somewhere-ep/02 Metallic Lead.mp3"
+  },
+  {
+   "id": 3444253008,
+   "name": "Gurbo - A Voice From Somewhere",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/a-voice-from-somewhere-ep/03 A Voice From Somewhere.mp3"
+  },
+  {
+   "id": 616675539,
+   "name": "Wacky Kid - Prelude",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-story-of-the-dark-instincts-ep/01 Wacky Kid - Prelude.mp3"
+  },
+  {
+   "id": 1211705625,
+   "name": "Wacky Kid - Part one",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-story-of-the-dark-instincts-ep/02 Wacky Kid - Part one.mp3"
+  },
+  {
+   "id": 1542365091,
+   "name": "Wacky Kid - Part two",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-story-of-the-dark-instincts-ep/03 Wacky Kid - Part two.mp3"
+  },
+  {
+   "id": 1777408249,
+   "name": "Wacky Kid - Part three",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-story-of-the-dark-instincts-ep/04 Wacky Kid -  Part three.mp3"
+  },
+  {
+   "id": 1143217500,
+   "name": "Wacky Kid - The end",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/the-story-of-the-dark-instincts-ep/05 Wacky Kid - The end.mp3"
+  },
+  {
+   "id": 857960816,
+   "name": "Thomas Vunel - 052250",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-book-no-1/01 Thomas Vunel - Thomas Vunel - 052250.mp3"
+  },
+  {
+   "id": 251063112,
+   "name": "Thomas Vunel - 547745",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-book-no-1/02 Thomas Vunel - Thomas Vunel - 547745.mp3"
+  },
+  {
+   "id": 523900586,
+   "name": "Thomas Vunel - 396693",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-book-no-1/03 Thomas Vunel - Thomas Vunel - 396693.mp3"
+  },
+  {
+   "id": 1163728474,
+   "name": "Nick - Bomcawooy",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/bashmashcashwash-ep/01 NICK - Bomcawooy.mp3"
+  },
+  {
+   "id": 191597016,
+   "name": "Nick - Ocean Banocean",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/bashmashcashwash-ep/02 NICK - Ocean Banocean.mp3"
+  },
+  {
+   "id": 958927610,
+   "name": "Nick - Triggitic - Triggitac",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/bashmashcashwash-ep/03 NICK - Triggitic - Triggitac.mp3"
+  },
+  {
+   "id": 557211662,
+   "name": "Tøtal - Shadow 001",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/unknown-shadow-ep/01 Tøtal - Shadow 001.mp3"
+  },
+  {
+   "id": 1951761137,
+   "name": "Tøtal - Shadow 002",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/unknown-shadow-ep/02 Tøtal - Shadow 002.mp3"
+  },
+  {
+   "id": 3499890981,
+   "name": "Tøtal - Shadow 003",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/unknown-shadow-ep/03 Tøtal - Shadow 003.mp3"
+  },
+  {
+   "id": 483930386,
+   "name": "Tøtal - Shadow 004",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/unknown-shadow-ep/04 Tøtal - Shadow 004.mp3"
+  },
+  {
+   "id": 2671139359,
+   "name": "Tøtal - Pave",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/warp-ep/01 Tøtal - Tøtal - Pave.mp3"
+  },
+  {
+   "id": 3270173839,
+   "name": "Tøtal - Violate",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/warp-ep/03 Tøtal - Tøtal - Violate.mp3"
+  },
+  {
+   "id": 2713160275,
+   "name": "KamavoSian - final check (INTRO)",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-obscure/01 KamavoSian - final check INTRO.mp3"
+  },
+  {
+   "id": 3514132972,
+   "name": "KamavoSian - first contact",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-obscure/02 KamavoSian - first contact.mp3"
+  },
+  {
+   "id": 2835816634,
+   "name": "Wacky Kid - SAINT 001",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/saint-ep/01 Wacky Kid - SAINT 001.mp3"
+  },
+  {
+   "id": 1733151459,
+   "name": "Wacky Kid - SAINT 002",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/saint-ep/02 Wacky Kid - SAINT 002.mp3"
+  },
+  {
+   "id": 634906260,
+   "name": "Wacky Kid - SAINT 003",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/saint-ep/03 Wacky Kid - SAINT 003.mp3"
+  },
+  {
+   "id": 1852573948,
+   "name": "Wacky Kid - SAINT 004",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/saint-ep/04 Wacky Kid - SAINT 004.mp3"
+  },
+  {
+   "id": 907214173,
+   "name": "Rebecca Delle Piane - Cage For The Broken-Intro",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/three-shelters-for-the-broken-ep/01 Rebecca Delle Piane - Cage For The Broken-Intro.mp3"
+  },
+  {
+   "id": 2329743385,
+   "name": "Rebecca Delle Piane - Anit Levan",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/three-shelters-for-the-broken-ep/03 Rebecca Delle Piane - Anit Levan.mp3"
+  },
+  {
+   "id": 1828575025,
+   "name": "Dystopic L. - Four Horsemen",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/self-determination-ep/01 Dystopic L - Four Horsemen.mp3"
+  },
+  {
+   "id": 1942938509,
+   "name": "Dystopic L. - Self-Determination",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/self-determination-ep/02 Dystopic L - Self-Determination.mp3"
+  },
+  {
+   "id": 126459766,
+   "name": "Tøtal - Tøtal-457",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/546-ep/01 Tøtal-457.mp3"
+  },
+  {
+   "id": 1996767944,
+   "name": "Rebecca Delle Piane - FAR FROM ME STEMS",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-7/01 Rebecca Delle Piane - FAR FROM ME STEMS DBR005.mp3"
+  },
+  {
+   "id": 1597947525,
+   "name": "Rebecca Delle Piane - VIRGO STEMS",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/ep-7/02 Rebecca Delle Piane - VIRGO STEMS.mp3"
+  },
+  {
+   "id": 679793172,
+   "name": "KamavoSian - Hate",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hate-ep/01 KamavoSian - Hate.mp3"
+  },
+  {
+   "id": 3516380752,
+   "name": "KamavoSian - Message",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hate-ep/02 KamavoSian - Message.mp3"
+  },
+  {
+   "id": 1041255656,
+   "name": "KamavoSian - Akim",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/hate-ep/03 Akim.mp3"
+  },
+  {
+   "id": 1711298908,
+   "name": "Tøtal - back space",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/back-space-ep/01 Tøtal - back space.mp3"
+  },
+  {
+   "id": 3863017332,
+   "name": "Tøtal - black space",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/back-space-ep/02 Tøtal - black space.mp3"
+  },
+  {
+   "id": 3724070878,
+   "name": "Tøtal - back",
+   "file": "/Users/levonkostandyan/Desktop/DubPlate/catalog-audio/back-space-ep/03 Tøtal - back.mp3"
+  }
+ ],
+ "leftOut": [
+  138142664,
+  3000431398,
+  3817189341,
+  2689052433,
+  71872508,
+  62545732,
+  744583678,
+  3592581085,
+  3148317900,
+  2849547185,
+  2103985572,
+  3971730995,
+  2400880399,
+  3241128299,
+  4258479605,
+  3119158462,
+  2727296650,
+  3870065092,
+  436246711,
+  3942339803,
+  542855441,
+  493700138,
+  510316664,
+  2591183867,
+  728795022,
+  2157991254,
+  556538357,
+  1124598944,
+  4255269421,
+  3580927434,
+  1905079328,
+  3794544198,
+  3432574437,
+  2838626316,
+  4167909775,
+  3347541903,
+  105037551,
+  4254559116,
+  3397744697,
+  504095508,
+  1066772601,
+  1312265933,
+  2776196963,
+  2910565185,
+  3350205491,
+  2876359954,
+  2401868305,
+  2328118411,
+  3191931913
+ ]
+}

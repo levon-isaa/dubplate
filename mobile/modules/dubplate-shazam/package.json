@@ -1,0 +1,9 @@
+{
+  "name": "dubplate-shazam",
+  "version": "1.0.0",
+  "description": "Matches scan audio against Shazam's catalog with ShazamKit (released music outside Dubplate's catalogs).",
+  "license": "UNLICENSED",
+  "author": "Dubplate",
+  "homepage": "https://dubplate.am",
+  "main": "index.ts"
+}

@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "Dubplate",
+    "slug": "dubplate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0a0a0b",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "am.dubplate.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0b0b0c",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Dubplate listens for up to 12 seconds to identify the track. The audio stays on your phone and is deleted right after; only a fingerprint is kept.",
+          "enableBackgroundPlayback": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Dubplate uses your location to show the techno nights near you. It stays on your phone.",
+          "isIosBackgroundLocationEnabled": false
+        }
+      ],
+      "./plugins/withoutPush",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 110,
+          "resizeMode": "contain",
+          "backgroundColor": "#0a0a0b"
+        }
+      ],
+      "expo-asset"
+    ]
+  }
+}

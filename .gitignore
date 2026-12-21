@@ -1,0 +1,16 @@
+# Downloaded Bandcamp audio (other artists' music, 2.6 GB): stays on this Mac only
+/catalog-audio/
+
+# Key files (Spotify, ACRCloud): never online
+/keys/
+/bakeoff/acrcloud-token.txt
+
+# Bake-off test clips cut from the catalog audio, and Panako's cache
+/bakeoff/clips/
+/bakeoff/panako/
+
+# Claude Code's local settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store
