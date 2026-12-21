@@ -187,3 +187,66 @@ export function retime(pk: Int32Array, tempo: number): Int32Array {
   }
   return out;
 }
+
+// The pairs a clip played at another speed makes once the speed is undone: the same pairs as
+// landmarks(stretch(pk, f)) (key lock off) or landmarks(retime(pk, f)) (key lock on). Undoing the speed puts a peak
+// between two frames or two bins, and rounding it picks one; the track's own peak may sit in the other. So where a
+// value lands within tol of halfway, the hash with the other one is made too. tol 0: just the rounded hashes.
+export function scaledLandmarks(pk: Int32Array, f: number, lock: boolean, fan: number = FP.queryFan, tol = 0): Uint32Array {
+  const { maxDt, maxDf, lo } = FP;
+  const n0 = pk.length >> 1;
+  const T = new Float64Array(n0), F = new Float64Array(n0);
+  let n = 0;
+  for (let i = 0; i < n0; i++) {
+    const fr = lock ? pk[i * 2 + 1] : (pk[i * 2 + 1] + lo) / f - lo;
+    const r = Math.round(fr);
+    if (r < 0 || r >= BINS) continue;
+    T[n] = pk[i * 2] * f;
+    F[n] = fr;
+    n++;
+  }
+  // The value rounding did not pick, when x is within tol of halfway; else -1.
+  const other = (x: number) => {
+    const r = Math.round(x), d = x - r;
+    return tol > 0 && Math.abs(d) >= 0.5 - tol ? (d > 0 ? r + 1 : r - 1) : -1;
+  };
+  let out = new Uint32Array(Math.max(16, n * fan * 4));
+  let m = 0;
+  const push = (h: number, t: number) => {
+    if (m + 2 > out.length) { const b = new Uint32Array(out.length * 2); b.set(out); out = b; }
+    out[m++] = h;
+    out[m++] = t;
+  };
+  const fs1 = [0, 0], fs2 = [0, 0], dts = [0, 0];
+  for (let i = 0; i < n; i++) {
+    const t1 = Math.round(T[i]), f1 = Math.round(F[i]);
+    let k1 = 1;
+    fs1[0] = f1;
+    const o1 = other(F[i]);
+    if (o1 >= 0 && o1 < BINS) fs1[k1++] = o1;
+    let made = 0;
+    for (let j = i + 1; j < n && made < fan; j++) {
+      const dt = Math.round(T[j]) - t1;
+      if (dt > maxDt) break;
+      if (dt < 1) continue;
+      const f2 = Math.round(F[j]);
+      if (f2 - f1 < -maxDf || f2 - f1 > maxDf) continue;
+      made++;
+      let k2 = 1, kd = 1;
+      fs2[0] = f2;
+      dts[0] = dt;
+      const o2 = other(F[j]);
+      if (o2 >= 0 && o2 < BINS) fs2[k2++] = o2;
+      const od = other(T[j] - T[i]);
+      if (od >= 1 && od <= maxDt && od !== dt) dts[kd++] = od;
+      for (let a = 0; a < k1; a++) {
+        for (let b = 0; b < k2; b++) {
+          const df = fs2[b] - fs1[a];
+          if (df < -maxDf || df > maxDf) continue;
+          for (let c = 0; c < kd; c++) push(((fs1[a] << 13) | ((df + maxDf) << 6) | dts[c]) >>> 0, t1);
+        }
+      }
+    }
+  }
+  return out.slice(0, m);
+}

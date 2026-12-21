@@ -80,6 +80,9 @@ rmSync(tmp, { recursive: true, force: true });
 console.log('');
 
 const bin = buildCatalog(inIndex);
+if (process.env.NTOL) MATCH.neighborTol = Number(process.env.NTOL); // try a neighbor-hash setting
+if (process.env.PEXTRA) MATCH.pitchExtra = Number(process.env.PEXTRA);
+if (process.env.NCOARSE) MATCH.neighborCoarse = process.env.NCOARSE === '1';
 const vault = new VaultIndex();
 vault.attach(new CatalogIndex(bin));
 const RULES = ['plain', 'strict', 'judge', 'judge+'] as const;

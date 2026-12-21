@@ -13,6 +13,8 @@ import { readInfo, AudioFormatError } from '../src/engine/decode';
 import { SR, concat, decodeBytes, to8k, rms, noise, addNoise, phone, room, clipped, speed, tempo } from './club';
 import { analyze, fingerprint, FP } from '../src/engine/fingerprint';
 import { VaultIndex, MATCH, type Match } from '../src/engine/matcher';
+if (process.env.NTOL) MATCH.neighborTol = Number(process.env.NTOL); // try a neighbor-hash setting
+if (process.env.PEXTRA) MATCH.pitchExtra = Number(process.env.PEXTRA);
 
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');

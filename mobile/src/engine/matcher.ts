@@ -1,4 +1,4 @@
-import { FP, SECONDS_PER_FRAME, landmarks, retime, stretch } from './fingerprint';
+import { FP, SECONDS_PER_FRAME, landmarks, scaledLandmarks } from './fingerprint';
 
 // Matching: hash -> every (track, time) where that hash occurs, in one or more indexes (sources).
 // A query matches a track when many of its hashes agree on one time offset into that track.
@@ -27,6 +27,14 @@ export const MATCH = {
   // Past 12 s with no candidate waiting (only a lead), take only a sure match, not two weaker tries that agree:
   // more tries are more chances for a track of the same label to agree twice by chance.
   lateStrict: true,
+  // Pitch and key-lock searches also make the neighbor hash where undoing the speed lands a peak within this much
+  // of halfway between two frames or bins (scaledLandmarks). At another speed the clip's bins and frames do not line
+  // up with the track's, and rounding loses about half of a pitched track's hashes otherwise. More than 0.1 also
+  // matches near-copies (mixes of the same loops, a remix) more easily at a pitch than at the original speed. 0: off.
+  neighborTol: 0.1,
+  // true: every pitch tried gets the neighbor hashes. false: only the finer steps around the best pitches, and the
+  // best of the first steps tried again (most of the gain for less time).
+  neighborCoarse: false,
 };
 
 export type Match = {
@@ -81,8 +89,9 @@ export function queryKeys(lm: Uint32Array): Uint32Array {
   return keys.subarray(0, n).sort();
 }
 
-// Each distinct hash in a clip votes once per (track, offset). A sound that repeats on every beat, like a kick,
-// makes the same hash again and again; without this it could line up with any track at the same tempo.
+// Each distinct hash in a clip votes once per (track, offset), give or take two frames (voteHash). A sound that
+// repeats on every beat, like a kick, makes the same hash again and again; without this it could line up with any
+// track at the same tempo.
 export interface Source {
   readonly slots: number;
   readonly extraScore?: number; // a match here needs this many more hashes than MATCH.minScore
@@ -95,6 +104,12 @@ export interface Source {
 const T = 131072; // 2^17 frames, about 70 minutes: the longest upload
 
 // Adds the votes of one hash, found at n places (slot, time) in a source, for its clip times keys[a..b).
+// A hash that repeats in the clip and in a track (a sound on every beat) votes once per repeat, at offsets that
+// differ by the gap between the clip's beats and the track's. Where those land within a frame or two of each
+// other, the scoring below (which lets an offset wobble by one frame) would count the one hash two or three times,
+// and a beat that lines up with another track at some pitch could pass for a match. So votes of one hash closer
+// than DEDUP frames are kept once.
+const DEDUP = 3;
 const tmp = new Votes();
 export function voteHash(keys: Uint32Array, a: number, b: number, slots: ArrayLike<number>, times: ArrayLike<number>, n: number, base: number, out: Votes) {
   if (b - a === 1) {
@@ -123,8 +138,8 @@ export function voteHash(keys: Uint32Array, a: number, b: number, slots: ArrayLi
   const v = ta.subarray(0, o).sort();
   out.reserve(o);
   const arr = out.a;
-  let m = out.n;
-  for (let i = 0; i < o; i++) if (i === 0 || v[i] !== v[i - 1]) arr[m++] = v[i];
+  let m = out.n, last = -DEDUP;
+  for (let i = 0; i < o; i++) if (v[i] - last >= DEDUP) { arr[m++] = v[i]; last = v[i]; }
   out.n = m;
 }
 
@@ -213,14 +228,15 @@ export class VaultIndex implements Source {
     if (plain.cand !== null || !pitch) return plain;
     const min = MATCH.minScore + MATCH.pitchExtra;
     const { pitchStep, pitchRefine, tempoStep, tempoCoarse, tempoRefine } = MATCH;
-    const best = this.sweep(plain, pitchStep, pitchRefine ? 2 * pitchStep : pitchStep, MATCH.pitchMax, pitchRefine, (speed) => {
-      const m = this.query(landmarks(stretch(pk, speed), fan), min, all);
+    const tol = (fine: boolean) => (fine || MATCH.neighborCoarse ? MATCH.neighborTol : 0);
+    const best = this.sweep(plain, pitchStep, pitchRefine ? 2 * pitchStep : pitchStep, MATCH.pitchMax, pitchRefine, (speed, fine) => {
+      const m = this.query(scaledLandmarks(pk, speed, false, fan, tol(fine)), min, all);
       m.speed = speed;
       return m;
     });
     if (best.id !== null || !MATCH.tempoMax) return best;
-    const lock = this.sweep(plain, tempoStep, tempoCoarse, MATCH.tempoMax, tempoRefine, (tempo) => {
-      const m = this.query(landmarks(retime(pk, tempo), fan), min, all);
+    const lock = this.sweep(plain, tempoStep, tempoCoarse, MATCH.tempoMax, tempoRefine, (tempo, fine) => {
+      const m = this.query(scaledLandmarks(pk, tempo, true, fan, tol(fine)), min, all);
       m.speed = tempo;
       m.lock = true;
       return m;
@@ -231,17 +247,20 @@ export class VaultIndex implements Source {
   // Tries scale factors 1 +/- k * step up to max and returns the best match, plain (factor 1) included. A track a
   // little off its factor still scores, a little lower, so it first tries every coarse step, then halves the
   // step down to step: either side of the n best (refine) at the first level, either side of the best after that.
-  private sweep(plain: Match, step: number, coarse: number, max: number, refine: number, at: (f: number) => Match): Match {
+  // at(f, fine): fine is true for the steps after the first ones. When the first steps were made with fewer hashes
+  // (MATCH.neighborCoarse false), the best of them are tried again with all of them.
+  private sweep(plain: Match, step: number, coarse: number, max: number, refine: number, at: (f: number, fine: boolean) => Match): Match {
     const tried: Match[] = [plain];
-    for (let k = 1; k * coarse <= max + 1e-9; k++) for (const sign of [1, -1]) tried.push(at(1 + sign * k * coarse));
+    for (let k = 1; k * coarse <= max + 1e-9; k++) for (const sign of [1, -1]) tried.push(at(1 + sign * k * coarse, false));
     tried.sort((a, b) => (better(a, b) ? -1 : better(b, a) ? 1 : 0));
-    let best = tried[0];
     let around = tried.slice(0, refine);
+    if (!MATCH.neighborCoarse && MATCH.neighborTol > 0) around = around.map((m) => (m.speed === 1 ? m : at(m.speed, true)));
+    let best = around.reduce((b, m) => (better(m, b) ? m : b), tried[0]);
     for (let gap = coarse / 2; gap > step - 1e-9 && around.length; gap /= 2) {
       for (const m of around) {
         for (const f of [m.speed - gap, m.speed + gap]) {
           if (Math.abs(f - 1) > max + 1e-9) continue;
-          const r = at(f);
+          const r = at(f, true);
           if (better(r, best)) best = r;
         }
       }
