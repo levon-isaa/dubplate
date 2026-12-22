@@ -12,6 +12,7 @@ import { useWhere } from '../where';
 import { EARLY, badges } from '../rewards';
 import { useFrame } from '../frame';
 import { Hist, useStore } from '../store';
+import { joke } from '../jokes';
 import { testPlay, testStop } from '../audio/shazam';
 import { testTap } from '../audio/capture';
 import { wav16 } from '../engine/synth';
@@ -114,13 +115,13 @@ export function FanScan() {
   const v = seen(hitT);
   const hitColor = seenColor[v];
   const status = mode === 'hit'
-    ? (v === 'none' ? 'No match yet' : v === 'out' ? 'Out now' : v === 'secret' ? 'Secret ID' : 'Got it')
+    ? (s.scan.vibe ? 'Not techno' : v === 'none' ? 'No match yet' : v === 'out' ? 'Out now' : v === 'secret' ? 'Secret ID' : 'Got it')
     : listening ? (secs < 4 ? 'Listening' : 'Matching') : 'Tap to ID';
 
   // The halftone fills the whole screen, unbroken, and the middle of it is the button.
   // Text sits on Liquid Glass, so the dots bend and blur underneath and the words stay readable.
   const caption = mode === 'hit'
-    ? (v === 'none' ? 'NO MATCH YET' : v === 'out' ? 'OUT NOW' : v === 'secret' ? 'SECRET ID' : 'UNRELEASED ID')
+    ? (s.scan.vibe ? 'NOT TECHNO' : v === 'none' ? 'NO MATCH YET' : v === 'out' ? 'OUT NOW' : v === 'secret' ? 'SECRET ID' : 'UNRELEASED ID')
     : listening ? (secs < 4 ? 'LISTENING' : 'MATCHING') : 'TAP TO ID';
   return (
     <View style={[st.scan, { minHeight: body }]}>
@@ -236,10 +237,10 @@ function LivePill() {
   );
 }
 
-// Your latest scan, a slim Liquid Glass pill under the caption.
+// Your latest scan, a slim Liquid Glass pill under the caption. Not-techno scans are skipped: a joke is not an ID.
 function LastId() {
   const { s, byId, push, setFanTab } = useStore();
-  const h = s.hist[0];
+  const h = s.hist.find((x) => !x.vibe);
   if (!h) return null;
   const t = byId(h.id);
   const v = seen(t);
@@ -275,6 +276,17 @@ export const pitchLine = (speed?: number, lock?: boolean) => {
 function Result() {
   const { s, resetScan } = useStore();
   const quiet = s.scan.quiet;
+  if (s.scan.vibe) {
+    // Clearly not techno (rap, singing, a guitar band, people talking): a joke. Nothing is kept for later.
+    const j = joke(s.scan.vibe, s.scan.k);
+    return (
+      <View style={st.res}>
+        <ResultHero color={seenColor.none} mark={j.mark} kicker="NOT TECHNO" title={j.title} text={`${j.text}\nThis scan was not kept for later checks.`} />
+        <ScanAgain />
+        <TextBtn label="Done" onPress={resetScan} hint="Back to Tap to ID" />
+      </View>
+    );
+  }
   return (
     <View style={st.res}>
       <ResultHero
@@ -292,8 +304,9 @@ function Result() {
 }
 
 // The top of a result: big art glowing in the color of what fans see, a colored label, the title and who made it.
-export function ResultHero({ shape, color, kicker, title, sub, tag, text, small, image }: {
+export function ResultHero({ shape, color, kicker, title, sub, tag, text, small, image, mark = '?' }: {
   shape?: number; color: string; kicker: string; title: string; sub?: string; tag?: React.ReactNode; text?: string; small?: boolean; image?: string;
+  mark?: string; // on the tile when there is no art
 }) {
   const { width } = useFrame();
   const size = Math.round(small ? Math.min(width * 0.34, 136) : Math.min(width * 0.46, 190));
@@ -302,7 +315,7 @@ export function ResultHero({ shape, color, kicker, title, sub, tag, text, small,
     <View style={st.res}>
       {shape === undefined ? (
         <View style={[st.qArt, { width: size, height: size, borderRadius: r }]}>
-          <Text style={[st.qMark, { fontSize: size * 0.42 }]}>?</Text>
+          <Text style={[st.qMark, { fontSize: size * (mark.length > 1 ? 0.26 : 0.42) }]} accessible={false}>{mark}</Text>
         </View>
       ) : (
         <View style={[st.resArt, { width: size, height: size, borderRadius: r, backgroundColor: color, shadowColor: color }]}>
@@ -362,6 +375,7 @@ export function FanIds() {
   const rows: { h: Hist; n: number; late: boolean; status: Status }[] = [];
   const rowOf = new Map<number, number>();
   for (const h of s.hist) {
+    if (h.vibe) continue; // not techno: nothing to look for
     const t = byId(h.id);
     const id = t && seen(t) !== 'none' ? t.id : null;
     const i = id === null ? undefined : rowOf.get(id);

@@ -10,7 +10,9 @@ import { AudioFormatError } from './engine/decode';
 import { FP, analyze, pause } from './engine/fingerprint';
 import type { Recipe } from './engine/synth';
 import { Capture } from './audio/capture';
-import { audioRoute, shazam, shazamTrack, type AudioRoute } from './audio/shazam';
+import { audioRoute, classifySound, shazam, shazamTrack, type AudioRoute } from './audio/shazam';
+import { rhythm, vibe as vibeOf, type Vibe } from './audio/techno';
+import { joke } from './jokes';
 import { dropPrint, dropQuery, identifyLong, loadQuery, loadVault, resetVault, saveQuery, savePrint, vault, windowOf } from './audio/vault';
 import { catalogStatus, catalogTrack, loadCatalog } from './catalog';
 import { Judge } from './engine/matcher';
@@ -48,13 +50,15 @@ export type EvLite = { id: string; name: string; venue: string; city: string; da
 // late: found no match at first, matched once a label uploaded the track. q: its fingerprint is kept for that.
 // rank: this fan's place among everyone who scanned the ID, counted on the first scan.
 export type Hist = { k: number; id: number | null; time: string; at: string; city: string; event?: string; late?: boolean; rank?: number; speed?: number; lock?: boolean; q?: boolean;
+  // Not techno (src/audio/techno.ts): what it heard instead. Such a scan shows a joke and keeps no fingerprint.
+  vibe?: Vibe; bpm?: number;
   // How the scan heard: mic level (dB below full scale), loudest sample, share at full scale, and iOS's sound route.
   // tries: each try's [seconds of audio, best score, runner-up, candidate 0/1, match 0/1, search ms].
   mic?: { db: number; peak: number; clip: number; route?: AudioRoute; cat?: string; tries?: number[][] } };
 // A real scan at an event, credited to the DJ the fan marked as playing ('' if nobody was marked).
 export type Heard = { event: string; id: number; dj: string; at: string };
 // hit: the short moment after a scan, while the sequencer bursts in the color of the result.
-export type Scan = { phase: 'idle' | 'listening' | 'hit' | 'done' | 'denied' | 'error'; started: number; result: number | null; speed: number; quiet: boolean; k: number; msg: string };
+export type Scan = { phase: 'idle' | 'listening' | 'hit' | 'done' | 'denied' | 'error'; started: number; result: number | null; speed: number; quiet: boolean; k: number; msg: string; vibe?: Vibe };
 
 type Saved = {
   v: 4;
@@ -178,7 +182,7 @@ type Action =
   | { type: 'scanStart'; started: number }
   | { type: 'scanDone'; h: Hist; quiet: boolean }
   | { type: 'scanPhase'; phase: Scan['phase']; msg?: string }
-  | { type: 'scanHit'; id: number | null; ext?: Track }
+  | { type: 'scanHit'; id: number | null; ext?: Track; vibe?: Vibe }
   | { type: 'join'; id: number }
   | { type: 'joinMany'; ids: number[] }
   | { type: 'release'; id: number; preorder: boolean; at: string }
@@ -231,7 +235,7 @@ function reducer(s: State, a: Action): State {
     case 'scanHit': {
       // A Shazam match joins the fan's tracks now, so the result burst can show its color.
       const add = a.ext && !s.tracks.some((t) => t.id === a.ext!.id) ? [a.ext] : [];
-      return { ...s, tracks: add.length ? [...s.tracks, ...add] : s.tracks, scan: { ...s.scan, phase: 'hit', result: a.id } };
+      return { ...s, tracks: add.length ? [...s.tracks, ...add] : s.tracks, scan: { ...s.scan, phase: 'hit', result: a.id, vibe: a.vibe } };
     }
     case 'scanDone': {
       const { h, quiet } = a;
@@ -249,7 +253,7 @@ function reducer(s: State, a: Action): State {
       if (!quiet && t && seen(t) !== 'none') {
         return { ...base, scan: IDLE, stacks: { ...s.stacks, 'fan:scan': [{ k: 'track', id: t.id, fresh: h.k }] } };
       }
-      return { ...base, scan: { phase: 'done', started: s.scan.started, result: h.id, speed: h.speed ?? 1, quiet, k: h.k, msg: '' } };
+      return { ...base, scan: { phase: 'done', started: s.scan.started, result: h.id, speed: h.speed ?? 1, quiet, k: h.k, msg: '', vibe: h.vibe } };
     }
     case 'join': {
       const on = s.joined.includes(a.id);
@@ -445,7 +449,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   // ext: a released track outside Dubplate's catalogs that Shazam named (id is then its id). lock: matched with key
   // lock on, so speed is the tempo and the pitch was the original.
-  const finish = useCallback(async (tk: number, id: number | null, speed: number, peaks: Int32Array | null, quiet: boolean, ext?: Track, lock?: boolean) => {
+  // vibe: no match, and clearly not techno (rap, singing, guitar, talking): a joke instead of the no-match screen.
+  const finish = useCallback(async (tk: number, id: number | null, speed: number, peaks: Int32Array | null, quiet: boolean, ext?: Track, lock?: boolean, vibe?: { v: Vibe; bpm: number }) => {
     if (token.current !== tk) return;
     stopMic();
     const c = ref.current;
@@ -458,16 +463,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       k: c.nextK, id, time: hhmm(now), at: now.toISOString(), city: ev?.city ?? HOME_CITY, event: ev?.id,
       speed: Math.abs(speed - 1) > 0.001 ? speed : undefined, lock: Math.abs(speed - 1) > 0.001 && lock ? true : undefined,
       rank: first && t ? t.scans + 1 : undefined, mic: { ...capture.stats(), route: scanRoute.current ?? undefined, cat: catalogStatus, tries: scanTries.current },
+      ...(vibe && id === null ? { vibe: vibe.v, bpm: vibe.bpm || undefined } : {}),
     };
     // No match: keep the fingerprint (never the audio) to check again when labels add tracks.
-    if (id === null && peaks && !quiet) { saveQuery(h.k, peaks); h.q = true; }
+    if (id === null && peaks && !quiet && !h.vibe) { saveQuery(h.k, peaks); h.q = true; }
     const none = quiet || seen(t) === 'none';
     Haptics.notificationAsync(none ? Haptics.NotificationFeedbackType.Warning : Haptics.NotificationFeedbackType.Success).catch(() => {});
-    AccessibilityInfo.announceForAccessibility(quiet ? 'It was too quiet to hear a track.' : scanSay(t));
+    AccessibilityInfo.announceForAccessibility(quiet ? 'It was too quiet to hear a track.' : h.vibe ? `Not techno. ${joke(h.vibe, h.k).title}` : scanSay(t));
     // A short burst on the sequencer in the color of the result, then the ID page or the no-match screen.
     // The scan is saved even if the fan leaves the tab during the burst.
     if (!quiet) {
-      dispatch({ type: 'scanHit', id: none ? null : id, ext });
+      dispatch({ type: 'scanHit', id: none ? null : id, ext, vibe: h.vibe });
       await wait(HIT_MS);
     }
     dispatch({ type: 'scanDone', h, quiet });
@@ -547,7 +553,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (token.current !== tk) return;
       if (hit) { finish(tk, null, 1, null, false, shazamTrack(hit)); return; }
     }
-    finish(tk, null, 1, quiet ? null : await analyze(capture.all(), undefined, FP.queryPerSecond), quiet);
+    // Nothing matched: is it techno at all? Rap, singing, a guitar band or people talking get a joke instead.
+    let v: { v: Vibe; bpm: number } | undefined;
+    if (!quiet) {
+      const r = capture.recent(12);
+      const beat = rhythm(r.x, r.rate);
+      // A kick on every beat at a techno tempo is techno whatever else is heard, so the classifier runs only without it.
+      const said = vibeOf(beat, null) === 'techno' ? 'techno' : vibeOf(beat, await classifySound(r.x, r.rate));
+      if (token.current !== tk) return;
+      if (said !== 'techno' && said !== 'unsure') v = { v: said, bpm: beat.bpm };
+    }
+    finish(tk, null, 1, quiet || v ? null : await analyze(capture.all(), undefined, FP.queryPerSecond), quiet, undefined, undefined, v);
   }, [capture, stream, finish]);
 
   // Stop listening when the app goes to the background. Not on 'inactive': the system's mic dialog makes the

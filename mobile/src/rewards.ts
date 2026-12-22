@@ -12,7 +12,8 @@ export function badges(hist: Hist[], checkins: string[], byId: (id: number | nul
   const found = new Set(hist.filter((h) => seen(byId(h.id)) !== 'none').map((h) => h.id)).size;
   const early = hist.some((h) => h.rank !== undefined && h.rank <= EARLY && seen(byId(h.id)) !== 'none') ? 1 : 0;
   const late = hist.some((h) => h.late) ? 1 : 0;
-  const night = hist.some((h) => { const d = new Date(h.at); return !isNaN(d.getTime()) && d.getHours() < 6; }) ? 1 : 0;
+  // A not-techno scan (a joke) does not earn Night shift.
+  const night = hist.some((h) => { const d = new Date(h.at); return !h.vibe && !isNaN(d.getTime()) && d.getHours() < 6; }) ? 1 : 0;
   return [
     { key: 'digger', name: 'Crate digger', how: 'Find 5 different IDs', have: Math.min(found, 5), need: 5, color: P.orange },
     { key: 'early', name: 'Early ear', how: `Be one of the first ${EARLY} to scan an ID`, have: early, need: 1, color: P.lime },

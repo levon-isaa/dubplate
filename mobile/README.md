@@ -239,6 +239,17 @@ node --import ./scripts/ts-hook.mjs scripts/spotify-links.ts
 - Last run (Dec 21 2026): 90 of 105 releases, 433 of 493 tracks. Spotify spells some titles differently ("Part thee", "Shadow001"); one is a placeholder ("name35" for Sandro - Point Blank, matched by its place on DBRVA009).
 - The ids go into `src/catalog/spotify.json`. ID pages of released tracks and release pages then show "Listen on Spotify". Run it again after `make-catalog.ts`.
 
+## Techno only
+
+Dubplate is for underground techno. When a scan finds nothing (our engine, then Shazam), `src/audio/techno.ts` checks what it heard, all on the phone, nothing is sent:
+
+- Rhythm, from the audio the scan already has: a kick that repeats at a techno tempo (116-165 BPM, or half of it) counts as techno, whatever else is heard.
+- Otherwise Apple's built-in sound classifier (SoundAnalysis, `classify` in `modules/dubplate-shazam`) says what it hears. People talking, rap, singing, a guitar band (more guitar than synth) or violins, brass and orchestras are not techno.
+- A scan that is not techno shows NOT TECHNO with a dry joke (`src/jokes.ts`). It keeps no fingerprint, so it is never checked again, and it stays out of Still looking, the last-ID pill and the Night shift badge. Its history entry saves what it heard (`vibe`) and the tempo (`bpm`).
+- When the check is unsure, the scan is a normal no match. A techno fan must never get a joke, so the rules only fire when it is clear.
+
+Spotify and SoundCloud can't tell genres here: SoundCloud's API terms forbid fingerprinting or analyzing its audio, Spotify gives apps no audio and forbids analyzing it, and its artist search returns no genres.
+
 ## Checks
 
 ```bash
@@ -271,6 +282,14 @@ The club test is harder (Dec 2026): the catalog test's club, a hall with more re
 ```bash
 node --import ./scripts/ts-hook.mjs scripts/club-test.ts
 ```
+
+The techno test (Dec 2026) checks the not-techno jokes: 30 Death Bell tracks from the intro, 20 s and the middle, and from the intro and the middle in a loud room, must never get a joke; Apple Loops mixes per genre (the ones installed with GarageBand) and voices made with `say` should. It builds `scripts/classify.swift`, Apple's sound classifier for files, with `swiftc`. About 2 minutes; `SHOW=1` prints every clip:
+
+```bash
+node --import ./scripts/ts-hook.mjs scripts/techno-test.ts
+```
+
+Last run: no techno clip got a joke (0 of 150). Jokes: 16 of 20 guitar-band mixes, both speech clips, 1 of 3 sung clips (`say`'s singing voices are poor singers). Hip hop, dubstep, house and breaks loops stay unsure (a normal no match).
 
 When the label releases more, download the new releases into `../catalog-audio/` (one folder per release, listed in `catalog.json`) and build the shipped catalog again (about 10 minutes). It keeps the full fingerprints in `../catalog-audio/prints.bin`; `--reuse` skips the fingerprinting and only rebuilds the index and the titles (a few seconds):
 
@@ -348,8 +367,10 @@ The `scripts/` folder is left out of the app's type-check (`tsconfig.json`), bec
 - `scripts/make-icons.mjs` - draws the app icon, splash image and favicon.
 - `scripts/make-catalog.ts` - builds the released catalog from the downloaded audio. `scripts/catalog-test.ts` tests matching on it, `scripts/club-test.ts` in harder clubs, with the reason for each miss. `scripts/club.ts` holds the club effects the tests use (noise, room, phone mic, pitch with key lock off and on).
 - `scripts/install-iphone.sh` - builds, signs and installs the Release app on your iPhone.
-- `src/audio/` - microphone capture (it keeps the last 12 s for Shazam), file upload, the vault index on the phone, and demo playback. `shazam.ts` asks Shazam when our engine finds nothing.
-- `modules/dubplate-shazam/` - the native ShazamKit module (Swift). It takes 16-bit PCM as base64, makes a signature and returns Shazam's match.
+- `src/audio/` - microphone capture (it keeps the last 12 s for Shazam), file upload, the vault index on the phone, and demo playback. `shazam.ts` asks Shazam when our engine finds nothing, and Apple's sound classifier (`classifySound`). `techno.ts` decides whether a scan with no match was techno at all.
+- `src/jokes.ts` - what NOT TECHNO says, per thing heard (talking, rap, singing, guitars, acoustic instruments).
+- `modules/dubplate-shazam/` - the native ShazamKit module (Swift). It takes 16-bit PCM as base64, makes a signature and returns Shazam's match. `classify` runs Apple's sound classifier on the same audio.
+- `scripts/techno-test.ts` and `scripts/classify.swift` - the test for the not-techno check, on the Mac.
 - `scripts/spotify-links.ts` - finds the catalog's releases and tracks on Spotify (on the Mac, with the keys in `../keys/`) and writes `src/catalog/spotify.json`.
 - `src/engine/` - the fingerprint engine, in plain TypeScript:
   - `decode.ts` reads WAV and AIFF and resamples to 8 kHz.

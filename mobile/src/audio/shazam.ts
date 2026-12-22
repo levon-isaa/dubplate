@@ -14,7 +14,7 @@ type Raw = {
   none?: boolean; error?: string; code?: number; domain?: string;
 };
 const Native = Platform.OS === 'ios'
-  ? requireOptionalNativeModule<{ match(pcm: string, sampleRate: number): Promise<Raw>; audioRoute(): AudioRoute; testPlay(path: string): boolean; testStop(): void }>('DubplateShazam')
+  ? requireOptionalNativeModule<{ match(pcm: string, sampleRate: number): Promise<Raw>; classify?(pcm: string, sampleRate: number): Promise<Record<string, number | string>>; audioRoute(): AudioRoute; testPlay(path: string): boolean; testStop(): void }>('DubplateShazam')
   : null;
 
 // What iOS reports about sound during a scan (category, mode, mic and speaker, another app playing, volume).
@@ -42,15 +42,42 @@ const PAUSE_MS = 10 * 60_000;
 let pausedUntil = 0;
 const fail = (why: string) => { shazamError = why; pausedUntil = Date.now() + PAUSE_MS; return null; };
 
-export async function shazam(x: Float32Array, rate: number, timeoutMs = 8000): Promise<ShazamHit | null> {
-  if (!Native || !rate || x.length < rate * 3 || Date.now() < pausedUntil) return null;
+// 16-bit little-endian samples as base64, the way the native module takes audio.
+function pcm16(x: Float32Array): string {
   const pcm = new Uint8Array(x.length * 2);
   const dv = new DataView(pcm.buffer);
   for (let i = 0; i < x.length; i++) dv.setInt16(i * 2, Math.round(Math.max(-1, Math.min(1, x[i])) * 32767), true);
+  return toBase64(pcm);
+}
+
+// What Apple's built-in sound classifier hears (src/audio/techno.ts): class -> mean confidence. Runs on the phone
+// (SoundAnalysis), nothing is sent. Null where it cannot run (no native module, an error, or over timeoutMs).
+export async function classifySound(x: Float32Array, rate: number, timeoutMs = 3000): Promise<Record<string, number> | null> {
+  if (!Native?.classify || !rate || x.length < rate * 3) return null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const r = await Promise.race([
-      Native.match(toBase64(pcm), rate),
+      Native.classify(pcm16(x), rate),
+      new Promise<null>((res) => { timer = setTimeout(() => res(null), timeoutMs); }),
+    ]);
+    if (!r || typeof r.error === 'string') { if (__DEV__) console.log('Sound classifier:', r?.error ?? 'timed out'); return null; }
+    const out: Record<string, number> = {};
+    for (const [k, v] of Object.entries(r)) if (typeof v === 'number') out[k] = v;
+    return out;
+  } catch (e) {
+    if (__DEV__) console.log('Sound classifier failed', e);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function shazam(x: Float32Array, rate: number, timeoutMs = 8000): Promise<ShazamHit | null> {
+  if (!Native || !rate || x.length < rate * 3 || Date.now() < pausedUntil) return null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const r = await Promise.race([
+      Native.match(pcm16(x), rate),
       new Promise<null>((res) => { timer = setTimeout(() => res(null), timeoutMs); }),
     ]);
     if (!r) return fail('timed out');

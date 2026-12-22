@@ -1,6 +1,7 @@
 import AVFAudio
 import ExpoModulesCore
 import ShazamKit
+import SoundAnalysis
 
 // Matches a scan's audio against Shazam's catalog (released music), for scans Dubplate's own engine could not
 // place. Only a signature made on the phone goes to Apple, never the audio.
@@ -41,6 +42,26 @@ public class DubplateShazamModule: Module {
       ]
     }
 
+    // What Apple's built-in sound classifier hears in a scan (src/audio/techno.ts): the mean confidence of each of
+    // its classes (music, speech, singing, rapping, guitar...) over its windows. All on the phone, nothing is sent.
+    // pcm as for match below. Resolves with [class: confidence], or with { error } when it cannot run.
+    AsyncFunction("classify") { (pcm: String, sampleRate: Double) -> [String: Any] in
+      guard let data = Data(base64Encoded: pcm), data.count >= 2, sampleRate > 0, let buf = buffer(data, sampleRate) else {
+        return ["error": "No audio"]
+      }
+      do {
+        let request = try SNClassifySoundRequest(classifierIdentifier: .version1)
+        let analyzer = SNAudioStreamAnalyzer(format: buf.format)
+        let heard = Heard()
+        try analyzer.add(request, withObserver: heard)
+        analyzer.analyze(buf, atAudioFramePosition: 0)
+        analyzer.completeAnalysis()
+        return heard.mean()
+      } catch {
+        return ["error": error.localizedDescription]
+      }
+    }
+
     // pcm: 16-bit mono little-endian samples as base64, at sampleRate. Resolves with the match, with
     // { none: true }, or with { error, code }.
     AsyncFunction("match") { (pcm: String, sampleRate: Double, promise: Promise) in
@@ -54,6 +75,23 @@ public class DubplateShazamModule: Module {
         promise.resolve(["error": error.localizedDescription, "code": (error as NSError).code])
       }
     }
+  }
+}
+
+// Adds up the classifier's confidences over its windows.
+private final class Heard: NSObject, SNResultsObserving {
+  private var sum: [String: Double] = [:]
+  private var n = 0
+  func request(_ request: SNRequest, didProduce result: SNResult) {
+    guard let r = result as? SNClassificationResult else { return }
+    n += 1
+    for c in r.classifications where c.confidence >= 0.005 { sum[c.identifier, default: 0] += c.confidence }
+  }
+  func mean() -> [String: Any] {
+    guard n > 0 else { return ["error": "Too short"] }
+    var out: [String: Any] = [:]
+    for (k, v) in sum where v / Double(n) >= 0.01 { out[k] = (v / Double(n) * 1000).rounded() / 1000 }
+    return out
   }
 }
 
