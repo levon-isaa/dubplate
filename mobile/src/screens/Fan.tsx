@@ -120,8 +120,9 @@ export function FanScan() {
 
   // The halftone fills the whole screen, unbroken, and the middle of it is the button.
   // Text sits on Liquid Glass, so the dots bend and blur underneath and the words stay readable.
+  // Not techno: the dots spell it, so the caption does not say it twice.
   const caption = mode === 'hit'
-    ? (s.scan.vibe ? 'NOT TECHNO' : v === 'none' ? 'NO MATCH YET' : v === 'out' ? 'OUT NOW' : v === 'secret' ? 'SECRET ID' : 'UNRELEASED ID')
+    ? (s.scan.vibe ? 'WRONG DOOR' : v === 'none' ? 'NO MATCH YET' : v === 'out' ? 'OUT NOW' : v === 'secret' ? 'SECRET ID' : 'UNRELEASED ID')
     : listening ? (secs < 4 ? 'LISTENING' : 'MATCHING') : 'TAP TO ID';
   return (
     <View style={[st.scan, { minHeight: body }]}>
@@ -131,7 +132,7 @@ export function FanScan() {
           height={height}
           mode={mode}
           color={mode === 'hit' ? hitColor : P.lime}
-          found={v !== 'none'}
+          word={s.scan.vibe ? 'NOT TECHNO' : v !== 'none' ? 'ID' : null}
           level={level}
           midY={stageMid ?? height * 0.45}
           pressed={pressed}

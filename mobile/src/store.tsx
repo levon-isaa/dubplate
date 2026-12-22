@@ -374,6 +374,7 @@ const Ctx = createContext<Store | null>(null);
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const HIT_MS = 1000;
+const HIT_NOT_MS = 1500; // NOT TECHNO is more to read than ID
 async function waitFor(cond: () => boolean, ms: number) {
   const end = Date.now() + ms;
   while (!cond() && Date.now() < end) await wait(150);
@@ -470,11 +471,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const none = quiet || seen(t) === 'none';
     Haptics.notificationAsync(none ? Haptics.NotificationFeedbackType.Warning : Haptics.NotificationFeedbackType.Success).catch(() => {});
     AccessibilityInfo.announceForAccessibility(quiet ? 'It was too quiet to hear a track.' : h.vibe ? `Not techno. ${joke(h.vibe, h.k).title}` : scanSay(t));
-    // A short burst on the sequencer in the color of the result, then the ID page or the no-match screen.
+    // A short burst of the dots in the color of the result, then the ID page, the no-match screen or the joke.
     // The scan is saved even if the fan leaves the tab during the burst.
     if (!quiet) {
       dispatch({ type: 'scanHit', id: none ? null : id, ext, vibe: h.vibe });
-      await wait(HIT_MS);
+      await wait(h.vibe ? HIT_NOT_MS : HIT_MS);
     }
     dispatch({ type: 'scanDone', h, quiet });
     // The no-match screen promises a notification if the track turns up, so ask for permission now.

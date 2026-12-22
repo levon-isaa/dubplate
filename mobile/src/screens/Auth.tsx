@@ -76,7 +76,7 @@ function Welcome({ onCreate, onSignIn }: { onCreate: () => void; onSignIn: () =>
     <View style={st.flex}>
       {/* The halftone runs unbroken under everything. The logo and the words sit on Liquid Glass, like on Scan. */}
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
-        <Dither width={width} height={height} mode="rest" color={P.lime} found={false} level={quiet} midY={height * 0.32} pressed={false} />
+        <Dither width={width} height={height} mode="rest" color={P.lime} word={null} level={quiet} midY={height * 0.32} pressed={false} />
       </View>
       <TopEdge height={insets.top + 18} />
       <View style={[st.brand, { top: insets.top + (HEADER_H - 40) / 2 }]} accessible accessibilityRole="header" accessibilityLabel="Dubplate">
