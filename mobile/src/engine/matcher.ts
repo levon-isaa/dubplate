@@ -8,6 +8,7 @@ import { FP, SECONDS_PER_FRAME, landmarks, scaledLandmarks } from './fingerprint
 export const MATCH = {
   minScore: 12, // hashes that must line up
   margin: 3, // and the best track must beat the next one by this much
+  candMargin: 3, // a candidate in a released catalog (Match.cand), confirmed over two tries, needs only this much
   pitchExtra: 4, // a match found at another pitch needs this many more, since more pitches were tried
   pitchStep: 0.0025, // pitch steps tried, as a fraction
   pitchMax: 0.08, // up to +/-8%, the range of a CDJ pitch fader
@@ -24,9 +25,25 @@ export const MATCH = {
   // A scan keeps listening past 12 s while one track leads the rest by this much (Judge.pending), even below
   // MATCH.margin: a faint scan or a sparse intro may make it a candidate with more audio.
   leadMargin: 2,
-  // Past 12 s with no candidate waiting (only a lead), take only a sure match, not two weaker tries that agree:
-  // more tries are more chances for a track of the same label to agree twice by chance.
+  // Past 12 s with no candidate waiting (only a lead), be stricter: more tries are more chances for a track of the
+  // same label to agree twice by chance. Candidates then need lateRival instead of rivalMargin (below); 0 takes
+  // only a sure match, as before Dec 22 2026, which lost intros that two late tries had found at the right place.
   lateStrict: true,
+  lateRival: 2,
+  // A candidate may agree with any earlier try that had the same track at the same place, not only the try just
+  // before: an intro loop sounds the same every bar, so one try in between can place it a bar or two off.
+  anyEarlier: true,
+  // Techno repeats: an intro loop comes back every few bars and often again in the outro, so one track can score
+  // almost as well at several places. A candidate also keeps the other places where its track scores at least this
+  // share of its best (Match.alts), and two tries agree when any of their places line up. 0: best place only.
+  // Not for key-lock matches: stretching only the time lines a drum loop up with other tracks' drums at many places.
+  altShare: 0.7,
+  altLock: false,
+  // A candidate that waits for a second try must also beat the best other track at every pitch and tempo tried by
+  // this much (Match.rival). Intros are mostly drums, and the label's producers share drum samples: when the scan's
+  // own track is not in the index, the tempo search stretches the drums until they line up with another track, and
+  // then other tracks at other pitches score about as high too (0.9-1.2x). Right matches: median 3x. 0: off.
+  rivalMargin: 1.5,
   // Pitch and key-lock searches also make the neighbor hash where undoing the speed lands a peak within this much
   // of halfway between two frames or bins (scaledLandmarks). At another speed the clip's bins and frames do not line
   // up with the track's, and rounding loses about half of a pitched track's hashes otherwise. More than 0.1 also
@@ -47,6 +64,8 @@ export type Match = {
   score: number; // aligned hashes for the best track
   next: number; // the same for the runner-up
   at: number; // seconds into the track where the clip starts
+  rival?: number; // the best score of any other track at any pitch or tempo tried (identify)
+  alts?: number[]; // a candidate's other places in its track, in seconds, that score nearly as well (MATCH.altShare)
 };
 
 // Which of two matches to keep: a match beats a candidate beats nothing, then the higher score.
@@ -225,23 +244,33 @@ export class VaultIndex implements Source {
   identify(pk: Int32Array, pitch = true, all = true): Match {
     const fan = FP.queryFan;
     const plain = this.query(landmarks(pk, fan), MATCH.minScore, all);
+    plain.rival = plain.next;
     if (plain.cand !== null || !pitch) return plain;
+    const tried: Match[] = [plain];
+    const done = (r: Match) => {
+      r.rival = 0;
+      for (const t of tried) if (t !== r) r.rival = Math.max(r.rival, t.lead !== r.lead ? t.score : t.next);
+      r.rival = Math.max(r.rival, r.next);
+      return r;
+    };
     const min = MATCH.minScore + MATCH.pitchExtra;
     const { pitchStep, pitchRefine, tempoStep, tempoCoarse, tempoRefine } = MATCH;
     const tol = (fine: boolean) => (fine || MATCH.neighborCoarse ? MATCH.neighborTol : 0);
     const best = this.sweep(plain, pitchStep, pitchRefine ? 2 * pitchStep : pitchStep, MATCH.pitchMax, pitchRefine, (speed, fine) => {
       const m = this.query(scaledLandmarks(pk, speed, false, fan, tol(fine)), min, all);
       m.speed = speed;
+      tried.push(m);
       return m;
     });
-    if (best.id !== null || !MATCH.tempoMax) return best;
+    if (best.id !== null || !MATCH.tempoMax) return done(best);
     const lock = this.sweep(plain, tempoStep, tempoCoarse, MATCH.tempoMax, tempoRefine, (tempo, fine) => {
       const m = this.query(scaledLandmarks(pk, tempo, true, fan, tol(fine)), min, all);
       m.speed = tempo;
       m.lock = true;
+      tried.push(m);
       return m;
     });
-    return better(lock, best) ? lock : best;
+    return done(better(lock, best) ? lock : best);
   }
 
   // Tries scale factors 1 +/- k * step up to max and returns the best match, plain (factor 1) included. A track a
@@ -319,16 +348,50 @@ export class VaultIndex implements Source {
     const id = src.idOf(bestSlot - bases[si]);
     const fair = bestScore >= min && bestScore >= MATCH.margin * Math.max(next, 2);
     const ok = fair && bestScore >= min + (src.extraScore ?? 0) && bestScore >= (src.margin ?? MATCH.margin) * Math.max(next, 2);
+    const cand = bestScore >= min && bestScore >= Math.min(MATCH.margin, MATCH.candMargin) * Math.max(next, 2);
     return {
       id: ok ? id : null,
-      cand: fair ? id : null,
+      cand: cand ? id : null,
       lead: id,
       speed: 1,
       score: bestScore,
       next,
       at: Math.max(0, bestOff * SECONDS_PER_FRAME),
+      alts: cand && !ok && MATCH.altShare > 0 ? places(v, bestSlot, bestOff, MATCH.altShare * bestScore) : undefined,
     };
   }
+}
+
+// The places (seconds into the track) other than best where one track's votes score at least min, best first,
+// at most 8, each more than ALT_GAP from the others. v: the sorted votes of a query.
+const ALT_GAP = Math.round(0.6 / SECONDS_PER_FRAME);
+function places(v: Uint32Array, slot: number, best: number, min: number): number[] {
+  const lo = lowerBound(v, slot * SPAN), hi = lowerBound(v, (slot + 1) * SPAN);
+  const found: [number, number][] = []; // [score, offset]
+  let pk = -2, pc = 0;
+  for (let i = lo; i < hi; ) {
+    const k = v[i];
+    let c = 0;
+    while (i < hi && v[i] === k) { c++; i++; }
+    let nc = 0;
+    if (i < hi && v[i] === k + 1) for (let j = i; j < hi && v[j] === k + 1; j++) nc++;
+    const s = c + (pk === k - 1 ? pc : 0) + nc;
+    if (s >= min) found.push([s, (k % SPAN) - PAD]);
+    pk = k;
+    pc = c;
+  }
+  found.sort((a, b) => b[0] - a[0]);
+  const keep: number[] = [best];
+  for (const [, off] of found) {
+    if (keep.length > 8) break;
+    if (keep.every((o) => Math.abs(o - off) > ALT_GAP)) keep.push(off);
+  }
+  return keep.slice(1).map((o) => Math.max(0, o * SECONDS_PER_FRAME));
+}
+function lowerBound(v: Uint32Array, x: number): number {
+  let a = 0, b = v.length;
+  while (a < b) { const m = (a + b) >>> 1; if (v[m] < x) a = m + 1; else b = m; }
+  return a;
 }
 
 // Fingerprints are stored as plain bytes.
@@ -336,11 +399,12 @@ export const printToBytes = (p: Uint32Array) => new Uint8Array(p.buffer.slice(p.
 export const bytesToPrint = (b: Uint8Array) => new Uint32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.byteLength & ~3)));
 
 // Decides a scan from its tries (the app tries every 2 s on the audio so far). A match that passes its index's
-// rules counts at once. A weaker match in a released catalog (Match.cand) counts when the next try finds the same
-// track again at the same place in it: one shared sample or loop between two tracks can fool one try, but
-// rarely two in a row at the right place.
+// rules counts at once. A weaker match in a released catalog (Match.cand) counts when a later try finds the same
+// track again at the same place in it (MATCH.anyEarlier): one shared sample or loop between two tracks can fool
+// one try, but rarely two at the right place.
 export class Judge {
   private prev: { m: Match; start: number } | null = null;
+  private earlier: { m: Match; start: number }[] = []; // MATCH.anyEarlier
   private leads = false;
   private strict = false; // only a sure match counts from now on (MATCH.lateStrict)
 
@@ -359,8 +423,17 @@ export class Judge {
     if (m.id !== null) return m.id;
     this.leads = m.lead !== null && m.score >= MATCH.minScore && m.score >= MATCH.leadMargin * Math.max(m.next, 2);
     const p = this.prev;
-    this.prev = m.cand !== null ? { m, start } : null;
-    if (this.strict || !p || m.cand === null || p.m.cand !== m.cand) return null;
-    return Math.abs(m.at - p.m.at - (start - p.start) * m.speed) <= 0.6 ? m.cand : null;
+    const late = this.strict && MATCH.lateRival > 0;
+    const margin = late ? MATCH.lateRival : MATCH.rivalMargin;
+    const cand = m.cand !== null && m.score >= margin * Math.max(m.rival ?? m.next, 2) ? m.cand : null;
+    this.prev = cand !== null ? { m, start } : null;
+    if (this.strict && !late) return null;
+    if (cand === null) return null;
+    const at = (x: Match) => (x.lock && !MATCH.altLock ? [x.at] : [x.at, ...(x.alts ?? [])]);
+    const agrees = (q: { m: Match; start: number }) =>
+      q.m.cand === cand && at(m).some((a) => at(q.m).some((b) => Math.abs(a - b - (start - q.start) * m.speed) <= 0.6));
+    const hit = (p && agrees(p)) || (MATCH.anyEarlier && this.earlier.some(agrees));
+    this.earlier.push({ m, start });
+    return hit ? cand : null;
   }
 }

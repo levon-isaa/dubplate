@@ -15,6 +15,13 @@ import { analyze, fingerprint, FP } from '../src/engine/fingerprint';
 import { VaultIndex, MATCH, type Match } from '../src/engine/matcher';
 if (process.env.NTOL) MATCH.neighborTol = Number(process.env.NTOL); // try a neighbor-hash setting
 if (process.env.PEXTRA) MATCH.pitchExtra = Number(process.env.PEXTRA);
+if (process.env.RIVAL) MATCH.rivalMargin = Number(process.env.RIVAL);
+if (process.env.CANDM) MATCH.candMargin = Number(process.env.CANDM);
+if (process.env.ALT) MATCH.altShare = Number(process.env.ALT);
+if (process.env.ALTLOCK) MATCH.altLock = process.env.ALTLOCK === '1';
+if (process.env.LATERIVAL) MATCH.lateRival = Number(process.env.LATERIVAL);
+if (process.env.ANYEARLIER) MATCH.anyEarlier = process.env.ANYEARLIER === '1';
+if (process.env.LATESTRICT) MATCH.lateStrict = process.env.LATESTRICT === '1';
 
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
