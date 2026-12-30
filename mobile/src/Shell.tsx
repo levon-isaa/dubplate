@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, KeyboardAvoidingView, PanResponder, Platform, ScrollViewInstance, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { Glass, TopEdge } from './components/Glass';
@@ -6,7 +6,7 @@ import { Logo } from './components/Logo';
 import * as Haptics from 'expo-haptics';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Defs, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { Arrow, Pal, Pill, Plus, Press } from './components/ui';
 import { AccountBtn, AccountSheet } from './components/Account';
 import { takeHello, useMe } from './auth';
@@ -18,7 +18,7 @@ import { EventPage } from './screens/Events';
 import { BadgesPage, FanIds, FanScan } from './screens/Fan';
 import { CityPick, FanNights } from './screens/Nights';
 import { LabDash, LabPlan, LabTrack, LabUpload, LabVault } from './screens/Label';
-import { ArtistPage, IdPage, LabelPage, ReleasePage } from './screens/Pages';
+import { ArtistPage, IdDock, IdPage, IdShare, LabelPage, ReleasePage } from './screens/Pages';
 import { releaseOf } from './catalog';
 import { LabPromos, PromoNew, PromoPage } from './screens/Promos';
 import { FanTab, LabTab, Route, State, useStore } from './store';
@@ -28,9 +28,7 @@ type Icon = 'scan' | 'nights' | 'ids' | 'dash' | 'vault' | 'promos';
 const FAN_TABS: [FanTab, string][] = [['scan', 'Scan'], ['nights', 'Nights'], ['ids', 'My IDs']];
 const LAB_TABS: [LabTab, string][] = [['dash', 'Dashboard'], ['vault', 'Vault'], ['promos', 'Promos']];
 
-const BEAT_MS = 60000 / 130;
-
-// The color that glows behind a screen. Scanning is green; a scan result and a track page take the color of what fans see.
+// A screen's color, for the titles and marks on it. A scan result and a track page take the color of what fans see.
 function screenAccent(s: State, route: Route | null, byId: (id: number | null | undefined) => Track | null) {
   if (route) {
     switch (route.k) {
@@ -45,7 +43,6 @@ function screenAccent(s: State, route: Route | null, byId: (id: number | null | 
   }
   if (s.mode === 'fan' && s.fanTab === 'scan') {
     const { phase } = s.scan;
-    // Scan's own light is the dither; the glow from the top stays quiet until there is a result.
     if (phase === 'idle' || phase === 'listening') return NEUTRAL;
     if (phase === 'hit') return seenColor[seen(byId(s.scan.result))];
     if (phase === 'done' && !s.scan.quiet) return seenColor[seen(byId(s.scan.result))];
@@ -102,7 +99,11 @@ function PromoPageFor({ id }: { id: string }) {
   return p ? <PromoPage p={p} /> : null;
 }
 
-// The app frame: glow, frosted header with the account button, the current screen, floating tab bar and toast.
+// Pages that start with a picture from edge to edge, under the status bar and the back button.
+const BLEED = ['track', 'event', 'artist', 'label', 'release', 'labTrack'];
+export const TABS_W = 232;
+
+// The app frame: header with the account button, the current screen, floating tab bar and toast.
 export function Shell() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
@@ -183,7 +184,7 @@ export function Shell() {
 
   // The tab bar's sliding highlight.
   const tabIdx = s.mode === 'fan' ? FAN_TABS.findIndex(([k]) => k === s.fanTab) : LAB_TABS.findIndex(([k]) => k === s.labTab);
-  const tabW = (width - 28 - 2 - 12 - 4 * 2) / 3;
+  const tabW = (TABS_W - 12 - 4 * 2) / 3;
   const ind = useRef(new Animated.Value(tabIdx)).current;
   useEffect(() => {
     if (reduce) { ind.setValue(tabIdx); return; }
@@ -194,6 +195,9 @@ export function Shell() {
   const onScan = s.mode === 'fan' && s.fanTab === 'scan' && !route;
   const pal = useMemo(() => ({ accent, tone: tone(accent), bg: C.bg }), [accent]);
   const title = headerTitle(s, route, byId, L);
+  const bleed = !!route && BLEED.includes(route.k);
+  // An ID's page has its own dock with the main button, where the tab bar is.
+  const dockT = route?.k === 'track' ? byId(route.id) : null;
 
   let body: React.ReactNode;
   if (route) body = <Page route={route} />;
@@ -202,8 +206,8 @@ export function Shell() {
 
   const headerH = insets.top + HEADER_H;
   const tabBottom = Math.max(insets.bottom - 8, 12);
-  const bar = scrollY.interpolate({ inputRange: [0, 24], outputRange: [0, 1], extrapolate: 'clamp' });
-  const titleIn = scrollY.interpolate({ inputRange: [50, 90], outputRange: [0, 1], extrapolate: 'clamp' });
+  const bar = scrollY.interpolate({ inputRange: bleed ? [width * 0.7, width * 0.7 + 60] : [0, 24], outputRange: [0, 1], extrapolate: 'clamp' });
+  const titleIn = scrollY.interpolate({ inputRange: bleed ? [width * 0.95, width * 0.95 + 50] : [50, 90], outputRange: [0, 1], extrapolate: 'clamp' });
   // translateX = from * (1 - enter) + drag; translateY = rise * (1 - enter)
   const left = Animated.subtract(1, enter);
   const tx = Animated.add(Animated.multiply(from, left), drag);
@@ -213,7 +217,6 @@ export function Shell() {
     <Pal.Provider value={pal}>
       <View style={st.root}>
         <StatusBar style="light" />
-        <Glow color={accent} pulse={false} />
 
         <Animated.View style={[st.flex, { opacity: fade, transform: [{ translateX: tx }, { translateY: ty }] }]} {...swipe.panHandlers}>
           <KeyboardAvoidingView style={st.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
@@ -221,7 +224,7 @@ export function Shell() {
               key={navKey}
               ref={scroller}
               style={st.flex}
-              contentContainerStyle={[st.content, { paddingTop: headerH + 6, paddingBottom: tabBottom + TABBAR_H + 32 }]}
+              contentContainerStyle={[st.content, { paddingTop: bleed ? 0 : headerH + 6, paddingBottom: tabBottom + TABBAR_H + 32 }]}
               keyboardShouldPersistTaps="handled"
               keyboardDismissMode="interactive"
               scrollEventThrottle={16}
@@ -239,24 +242,26 @@ export function Shell() {
           {onScan ? (
             <TopEdge height={insets.top + 18} />
           ) : (
+            <>
+            {bleed && <TopEdge height={insets.top + 26} />}
             <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: bar }]}>
               <BlurView intensity={45} tint="systemChromeMaterialDark" style={StyleSheet.absoluteFill} />
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(10,10,11,0.72)' }]} />
-              <View style={st.headerLine} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(6,6,7,0.72)' }]} />
             </Animated.View>
+            </>
           )}
           <View style={[st.headerRow, { marginTop: insets.top }]} pointerEvents="box-none">
             {/* One header for every tab: the tab's title (the logo on Scan), its action, and the account. */}
-            {route ? <BackBtn onPress={pop} /> : onScan ? <Brand /> : <Text style={st.tabTitle} accessibilityRole="header" numberOfLines={1}>{tabName(s)}</Text>}
+            {route ? <BackBtn onPress={pop} /> : onScan ? <Brand /> : s.mode === 'fan' && s.fanTab === 'nights' ? <CityPick /> : <Text style={st.tabTitle} accessibilityRole="header" numberOfLines={1}>{tabName(s)}</Text>}
             {!!title && (
               <Animated.Text style={[st.headerTitle, route ? st.headerTitlePage : null, { opacity: titleIn }]} numberOfLines={1} accessibilityElementsHidden importantForAccessibility="no">
                 {title}
               </Animated.Text>
             )}
+            {dockT && <IdShare t={dockT} />}
             {/* Detail pages show back and a title only, like a native pushed page. */}
             {!route && (
               <View style={st.headerRight}>
-                {s.mode === 'fan' && s.fanTab === 'nights' && <CityPick />}
                 {s.mode === 'lab' && s.labTab === 'vault' && <Pill kind="lime" label="Add ID" icon={<Plus size={12} color={P.ink} />} a11y="Add an ID" onPress={() => push({ k: 'upload', claim: false })} />}
                 {s.mode === 'lab' && s.labTab === 'promos' && <Pill kind="lime" label="New" icon={<Plus size={12} color={P.ink} />} a11y="Send a promo" onPress={() => push({ k: 'promoNew' })} />}
                 <AccountBtn onPress={() => setAcct(true)} />
@@ -265,80 +270,25 @@ export function Shell() {
           </View>
         </View>
 
-        {/* Floating Liquid Glass tab bar. The highlight slides to the picked tab. */}
-        <View style={[st.tabs, { bottom: tabBottom }]} accessibilityRole="tablist">
+        {/* Floating Liquid Glass tab bar, icons only. The highlight slides to the picked tab.
+            An ID's page shows its dock here instead. */}
+        {dockT && route?.k === 'track' ? (
+          <View style={[st.dock, { bottom: tabBottom }]}>
+            <Glass radius={TABBAR_H / 2} />
+            <IdDock t={dockT} fresh={route.fresh} />
+          </View>
+        ) : <View style={[st.tabs, { bottom: tabBottom, left: (width - TABS_W) / 2 }]} accessibilityRole="tablist">
           <Glass radius={TABBAR_H / 2} />
           <Animated.View style={[st.tabInd, { width: tabW, transform: [{ translateX: ind.interpolate({ inputRange: [0, 1], outputRange: [0, tabW + 4] }) }] }, !!route && st.tabIndUnder]} />
           {s.mode === 'fan'
             ? FAN_TABS.map(([k, l]) => <Tab key={k} icon={k} label={l} on={s.fanTab === k && !route} sel={s.fanTab === k} onPress={() => setFanTab(k)} />)
             : LAB_TABS.map(([k, l]) => <Tab key={k} icon={k} label={l} on={s.labTab === k && !route} sel={s.labTab === k} onPress={() => setLabTab(k)} />)}
-        </View>
+        </View>}
 
         <Toast bottom={tabBottom + TABBAR_H + 12} />
         <AccountSheet open={acct} onClose={() => setAcct(false)} />
       </View>
     </Pal.Provider>
-  );
-}
-
-// A soft radial glow at the top of the screen in the screen's accent. It fades between colors,
-// and breathes on the beat (130 BPM) while the mic is listening.
-function Glow({ color, pulse }: { color: string; pulse: boolean }) {
-  const [layers, setLayers] = useState([{ c: color, k: 0 }]);
-  const fade = useRef(new Animated.Value(1)).current;
-  const beat = useRef(new Animated.Value(1)).current;
-
-  useEffect(() => {
-    const top = layers[layers.length - 1];
-    if (top.c === color) return;
-    setLayers([top, { c: color, k: top.k + 1 }]);
-    fade.setValue(0);
-    Animated.timing(fade, { toValue: 1, duration: 520, easing: Easing.out(Easing.quad), useNativeDriver: true })
-      .start(({ finished }) => { if (finished) setLayers((l) => [l[l.length - 1]]); });
-  }, [color]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    if (!pulse) { beat.stopAnimation(); beat.setValue(1); return; }
-    const loop = Animated.loop(Animated.sequence([
-      Animated.timing(beat, { toValue: 0.62, duration: BEAT_MS * 0.85, easing: Easing.out(Easing.quad), useNativeDriver: true }),
-      Animated.timing(beat, { toValue: 1, duration: BEAT_MS * 0.15, useNativeDriver: true }),
-    ]));
-    loop.start();
-    return () => loop.stop();
-  }, [pulse, beat]);
-
-  return (
-    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: beat }]}>
-      {layers.map((l, i) => (
-        <Animated.View key={l.k} style={[StyleSheet.absoluteFill, layers.length > 1 && i === layers.length - 1 && { opacity: fade }]}>
-          <GlowLayer color={l.c} />
-        </Animated.View>
-      ))}
-    </Animated.View>
-  );
-}
-
-function GlowLayer({ color }: { color: string }) {
-  const { width, height } = useWindowDimensions();
-  const id = `g${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  const r = Math.max(width * 1.1, height * 0.62);
-  return (
-    <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
-      <Defs>
-        <RadialGradient id={id} cx={width * 0.5} cy={-height * 0.06} r={r} gradientUnits="userSpaceOnUse">
-          <Stop offset="0" stopColor={color} stopOpacity={0.5} />
-          <Stop offset="0.45" stopColor={color} stopOpacity={0.16} />
-          <Stop offset="1" stopColor={color} stopOpacity={0} />
-        </RadialGradient>
-        <RadialGradient id={`${id}b`} cx={width * 0.1} cy={height * 1.02} r={width * 0.9} gradientUnits="userSpaceOnUse">
-          <Stop offset="0" stopColor={color} stopOpacity={0.12} />
-          <Stop offset="1" stopColor={color} stopOpacity={0} />
-        </RadialGradient>
-      </Defs>
-      <Rect width={width} height={height} fill={C.bg} />
-      <Rect width={width} height={height} fill={`url(#${id})`} />
-      <Rect width={width} height={height} fill={`url(#${id}b)`} />
-    </Svg>
   );
 }
 
@@ -355,7 +305,8 @@ function Brand() {
 
 function BackBtn({ onPress }: { onPress: () => void }) {
   return (
-    <Press onPress={onPress} haptic accessibilityRole="button" accessibilityLabel="Back" hitSlop={10} style={st.back}>
+    <Press onPress={onPress} haptic glass accessibilityRole="button" accessibilityLabel="Back" hitSlop={10} style={st.back}>
+      <Glass radius={21} />
       <Arrow dir="w" size={18} />
     </Press>
   );
@@ -363,7 +314,7 @@ function BackBtn({ onPress }: { onPress: () => void }) {
 
 // on: this tab's own screen is showing. sel: a page opened from this tab is showing.
 function Tab({ icon, label, on, sel, onPress }: { icon: Icon; label: string; on: boolean; sel: boolean; onPress: () => void }) {
-  const color = sel ? P.lime : C.sub;
+  const color = sel ? P.lime : C.text;
   const reduce = useReduceMotion();
   // The icon pops a little when its tab is picked.
   const pop = useRef(new Animated.Value(1)).current;
@@ -383,7 +334,6 @@ function Tab({ icon, label, on, sel, onPress }: { icon: Icon; label: string; on:
       style={st.tab}
     >
       <Animated.View style={{ transform: [{ scale: pop }] }}><TabIcon name={icon} color={color} filled={sel} /></Animated.View>
-      <Text style={[st.tabT, { color }]} numberOfLines={1}>{label}</Text>
     </Press>
   );
 }
@@ -394,7 +344,7 @@ function TabIcon({ name, color, filled }: { name: Icon; color: string; filled: b
   const common = { stroke: color, strokeWidth: sw, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   const fill = filled ? color : 'none';
   // Scan is the app's mark, the dot sphere: its dots grow a little when the tab is picked (never touching).
-  if (name === 'scan') return <Logo size={24} color={color} weight={filled ? 0.94 : 0.8} />;
+  if (name === 'scan') return <Logo size={27} color={color} weight={filled ? 0.94 : 0.8} />;
   let g: React.ReactNode;
   switch (name) {
     case 'nights': // a crescent moon and a star
@@ -419,7 +369,7 @@ function TabIcon({ name, color, filled }: { name: Icon; color: string; filled: b
       g = <Path d="M20.5 3.5 3.5 10.5l7 2.6 2.6 7.4zM10.5 13.1l10-9.6" fill={fill} {...common} />;
       break;
   }
-  return <Svg width={24} height={24} viewBox="0 0 24 24">{g}</Svg>;
+  return <Svg width={26} height={26} viewBox="0 0 24 24">{g}</Svg>;
 }
 
 function Toast({ bottom }: { bottom: number }) {
@@ -453,24 +403,23 @@ const st = StyleSheet.create({
   flex: { flex: 1 },
   content: { paddingHorizontal: 20 },
   header: { position: 'absolute', top: 0, left: 0, right: 0 },
-  headerLine: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: C.lineHi },
-  headerRow: { height: HEADER_H, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16 },
+  headerRow: { height: HEADER_H, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20 },
   headerTitle: { position: 'absolute', left: 140, right: 140, textAlign: 'center', fontFamily: F.b, fontSize: 16, color: C.text },
   headerTitlePage: { left: 64, right: 64 },
   // On Scan the logo floats on a Liquid Glass capsule.
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 40, paddingLeft: 10, paddingRight: 14, borderRadius: 20 },
   brandT: { fontFamily: F.xb, fontSize: 18, letterSpacing: -0.5, color: C.text },
-  back: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.glassHi, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  back: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
   tabs: {
-    position: 'absolute', left: 14, right: 14, height: TABBAR_H, borderRadius: TABBAR_H / 2,
+    position: 'absolute', width: TABS_W, height: TABBAR_H, borderRadius: TABBAR_H / 2,
     flexDirection: 'row', padding: 6, gap: 4,
   },
+  dock: { position: 'absolute', left: 16, right: 16, height: TABBAR_H, borderRadius: TABBAR_H / 2, flexDirection: 'row', alignItems: 'center', padding: 6, gap: 6 },
   tab: { flex: 1, borderRadius: (TABBAR_H - 12) / 2, alignItems: 'center', justifyContent: 'center', gap: 2 },
-  tabInd: { position: 'absolute', left: 6, top: 6, height: TABBAR_H - 14, borderRadius: (TABBAR_H - 14) / 2, backgroundColor: C.glassHi },
+  tabInd: { position: 'absolute', left: 6, top: 6, height: TABBAR_H - 12, borderRadius: (TABBAR_H - 12) / 2, backgroundColor: C.glassHi },
   tabIndUnder: { backgroundColor: C.glass },
-  tabTitle: { fontFamily: F.xb, fontSize: 28, letterSpacing: -0.9, color: C.text, flexShrink: 1 },
+  tabTitle: { fontFamily: F.xb, fontSize: 34, letterSpacing: -1.4, color: C.text, flexShrink: 1 },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  tabT: { fontFamily: F.sb, fontSize: 11, letterSpacing: 0.1 },
   toast: { position: 'absolute', left: 16, right: 16, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: C.lineHi, backgroundColor: 'rgba(24,24,27,0.6)' },
   toastRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, paddingHorizontal: 16 },
   toastDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: P.lime },

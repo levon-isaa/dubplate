@@ -12,16 +12,10 @@ import { synth, wav16, rng, type Recipe } from '../src/engine/synth';
 import { readInfo, AudioFormatError } from '../src/engine/decode';
 import { SR, concat, decodeBytes, to8k, rms, noise, addNoise, phone, room, clipped, speed, tempo } from './club';
 import { analyze, fingerprint, FP } from '../src/engine/fingerprint';
-import { VaultIndex, MATCH, type Match } from '../src/engine/matcher';
+import { Judge, VaultIndex, MATCH, type Match } from '../src/engine/matcher';
+import { CatalogIndex } from '../src/engine/catalog';
 if (process.env.NTOL) MATCH.neighborTol = Number(process.env.NTOL); // try a neighbor-hash setting
 if (process.env.PEXTRA) MATCH.pitchExtra = Number(process.env.PEXTRA);
-if (process.env.RIVAL) MATCH.rivalMargin = Number(process.env.RIVAL);
-if (process.env.CANDM) MATCH.candMargin = Number(process.env.CANDM);
-if (process.env.ALT) MATCH.altShare = Number(process.env.ALT);
-if (process.env.ALTLOCK) MATCH.altLock = process.env.ALTLOCK === '1';
-if (process.env.LATERIVAL) MATCH.lateRival = Number(process.env.LATERIVAL);
-if (process.env.ANYEARLIER) MATCH.anyEarlier = process.env.ANYEARLIER === '1';
-if (process.env.LATESTRICT) MATCH.lateStrict = process.env.LATESTRICT === '1';
 
 const args = process.argv.slice(2);
 const quick = args.includes('--quick');
@@ -128,6 +122,8 @@ async function run(s: TrackSet) {
   let lookFp = 0, lookN = 0;
   console.log(`\n=== ${s.name}: ${s.indexed} in the vault, ${s.tracks.length - s.indexed} not`);
   const vault = new VaultIndex();
+  // Search the released catalog too, like the app: its tracks show how high a wrong track can score by chance.
+  vault.attach(new CatalogIndex(new Uint8Array(readFileSync('assets/catalog/deathbell.bin'))));
   let fpTime = 0, fpSec = 0;
   for (let i = 0; i < s.indexed; i++) {
     // Index through the same path an upload takes: WAV bytes, parsed in chunks.
@@ -141,9 +137,12 @@ async function run(s: TrackSet) {
 
   const PER = quick ? 4 : 8;
   let qTime = 0, qCount = 0, pitchFound = 0;
+  let last = '';
   const q = async (x: Float32Array): Promise<Match> => {
     const t1 = performance.now();
     const m = vault.identify(await analyze(to8k(x, SR), undefined, FP.queryPerSecond));
+    m.id = new Judge().next(m); // what the app decides
+    if (process.env.SHOW) last = `${m.score}/${m.next}/${m.rival} trust ${m.trust?.toFixed(1)} lead ${m.lead}`;
     qTime += performance.now() - t1;
     qCount++;
     return m;
@@ -166,7 +165,7 @@ async function run(s: TrackSet) {
           if (ti === s.lookalike) { lookN++; if (m.id !== null) lookFp++; continue; }
           neg++;
           negScores.push(m.score);
-          if (m.id !== null) fp++;
+          if (m.id !== null) { fp++; if (process.env.SHOW) console.log(`    false match, track ${ti + 1}: ${last}`); }
         }
       }
     }

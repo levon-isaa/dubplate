@@ -3,7 +3,10 @@ import { AccessibilityInfo, Alert, Pressable, StyleSheet, Text, TextInput, View 
 import * as DocumentPicker from 'expo-document-picker';
 import { Bars, WeekBars } from '../components/Charts';
 import { RouteMap } from '../components/RouteMap';
-import { Arrow, Art, Btn, Bullet, Card, Check, Legend, Pill, Plus, Press, ScreenTitle, Stats, Tag, TextBtn, Title, Toggle, TrackRow, cardTone, usePal } from '../components/ui';
+import { DotHero } from '../components/Dots';
+import { useFrame } from '../frame';
+import { Hero } from './Pages';
+import { Arrow, Btn, Bullet, Card, Check, Legend, Press, ScreenTitle, Stats, Tag, Title, Toggle, TrackRow, cardTone, usePal } from '../components/ui';
 import { LABEL, Track, Vis, cityTotals, fans, plural, shapeOf, statusName, topCity, weekTotals } from '../data';
 import { promoSupport } from '../derive';
 import { LABEL_ID, LiveState, useLive } from '../live';
@@ -74,7 +77,7 @@ function ClaimCard() {
   const L = useLive();
   const on = playing === 'unknown';
   return (
-    <Card color={P.lime}>
+    <Card color={P.lime} style={{ marginTop: 26 }}>
       <View style={st.cardTop}>
         <Title a={plural(s.unclaimed.n, 'scan')} b="of an unknown ID" size={30} toneColor={P.lime} style={{ flex: 1 }} />
         <Bullet label="?" color={P.lime} size={44} />
@@ -135,6 +138,7 @@ export function LabTrack({ t }: { t: Track }) {
   const { push, release, removeTrack, setVis, play, stop, playing } = useStore();
   const { accent } = usePal();
   const [pre, setPre] = useState(true);
+  const { width, headerH } = useFrame();
   const rising = (t.week[7] ?? 0) > (t.week[6] ?? 0);
   const key = `t${t.id}`;
   const on = playing === key;
@@ -148,14 +152,17 @@ export function LabTrack({ t }: { t: Track }) {
   const cities = Object.keys(t.cities).length;
   return (
     <View>
-      <Title a={t.title} b={t.artist} />
-      <View style={st.tags}>
-        <Tag label={statusName(t)} color={P.ink} ink={P.white} />
-        {rising && <Tag label="Rising" color={P.white} />}
-      </View>
+      <Hero
+        height={headerH + Math.round(width * 0.62)}
+        picture={<DotHero seed={shapeOf(t.id)} color={accent} width={width} height={headerH + Math.round(width * 0.62)} midY={headerH + width * 0.26} radius={width * 0.29} />}
+        kicker={`${statusName(t)}${rising ? ', rising' : ''}`}
+        color={accent}
+        title={t.title}
+        lines={<Text style={st.by}>{t.artist}</Text>}
+      />
 
       {/* What matters first: how many fans wait for it, and the release button. */}
-      <View style={[st.wait, { borderColor: alpha(accent, 0.35), backgroundColor: alpha(accent, 0.09) }]}>
+      <View style={st.wait}>
         <Text style={st.waitN} accessible accessibilityLabel={`${fans(t.wait)} waiting`}>{t.wait.toLocaleString('en-US')}</Text>
         <Text style={st.waitL}>{t.out ? 'fans got the release alert' : t.wait === 1 ? 'fan waiting' : 'fans waiting'}</Text>
         <Text style={[T.small, { marginTop: 6 }]}>{`${plural(t.scans, 'scan')}, ${plural(cities, 'city', 'cities')}${rising ? ', rising this week' : ''}`}</Text>
@@ -382,7 +389,7 @@ export function LabUpload({ claim }: { claim: boolean }) {
         </Pressable>
       )}
 
-      <Text style={T.lbl}>Track title</Text>
+      <Text style={st.fieldL}>Track title</Text>
       <TextInput
         style={st.input}
         value={title}
@@ -394,7 +401,7 @@ export function LabUpload({ claim }: { claim: boolean }) {
         keyboardAppearance="dark"
         returnKeyType="done"
       />
-      <Text style={T.lbl}>Artist</Text>
+      <Text style={st.fieldL}>Artist</Text>
       <TextInput
         style={st.input}
         value={artist}
@@ -476,11 +483,12 @@ export function LabPlan() {
 }
 
 export const labStyles = StyleSheet.create({
+  fieldL: { fontFamily: F.b, fontSize: 15, color: C.text, marginTop: 20, marginBottom: 8 },
   lead: { marginTop: 10 },
-  card: { borderRadius: 24, padding: 20, marginTop: 14, borderWidth: 1 },
+  card: { borderRadius: 28, padding: 20, marginTop: 14 },
   cardTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   cardBody: { fontFamily: F.r, fontSize: 15, lineHeight: 21, marginTop: 12, color: C.sub },
-  kicker: { fontFamily: F.xb, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: C.sub },
+  kicker: { fontFamily: F.b, fontSize: 14, color: C.sub },
   link: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', marginTop: 4 },
   linkT: { fontFamily: F.sb, fontSize: 14, color: C.sub },
   optT: { fontFamily: F.b, fontSize: 15, color: C.text },
@@ -489,9 +497,9 @@ export const labStyles = StyleSheet.create({
 
 const st = StyleSheet.create({
   ...labStyles,
-  tags: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  wait: { marginTop: 18, padding: 18, borderRadius: 26, borderWidth: 1 },
-  waitN: { fontFamily: F.xb, fontSize: 56, lineHeight: 58, letterSpacing: -2, color: C.text },
+  by: { fontFamily: F.b, fontSize: 20, lineHeight: 26, letterSpacing: -0.4, color: C.text, marginTop: 8 },
+  wait: { marginTop: 24 },
+  waitN: { fontFamily: F.xb, fontSize: 72, lineHeight: 72, letterSpacing: -3.4, color: C.text },
   waitL: { fontFamily: F.b, fontSize: 16, color: C.text, marginTop: 2 },
   demand: { flexDirection: 'row', gap: 8, marginTop: 8, marginBottom: 8 },
   demandN: { fontFamily: F.xb, fontSize: 34, letterSpacing: -1.2, color: C.text },
@@ -499,7 +507,7 @@ const st = StyleSheet.create({
   fileOn: { borderStyle: 'solid', borderColor: alpha(P.lime, 0.5), backgroundColor: alpha(P.lime, 0.08) },
   fileT: { fontFamily: F.b, fontSize: 16, color: C.text },
   vis: { gap: 8 },
-  opt: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', borderRadius: 20, padding: 14, borderWidth: 1.5 },
+  opt: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', borderRadius: 24, padding: 16, borderWidth: 1.5 },
   radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: C.lineHi, marginTop: 1, alignItems: 'center', justifyContent: 'center' },
   radioDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: P.ink },
   err: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 },

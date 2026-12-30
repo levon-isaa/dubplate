@@ -87,7 +87,7 @@ function Welcome({ onCreate, onSignIn }: { onCreate: () => void; onSignIn: () =>
       <View style={[st.welcome, { paddingBottom: insets.bottom + 10 }]}>
         <View style={st.card}>
           <Glass radius={28} />
-          <Title a="Know the ID" b="before it drops." size={40} toneColor={P.lime} />
+          <Title a="Know the ID" b="before it drops." size={46} toneColor={P.lime} />
           <Text style={[T.sub, st.lead]}>Scan unreleased techno in the club. Join the list, and hear the day it comes out.</Text>
           <Btn label="Create account" onPress={onCreate} style={st.main} />
           <SignInLine onPress={onSignIn} />
@@ -126,7 +126,7 @@ function Page({ children }: { children: React.ReactNode }) {
 function RoleStep({ onPick, onSignIn }: { onPick: (r: Role) => void; onSignIn: () => void }) {
   return (
     <Page>
-      <Title a="How will you" b="use Dubplate?" toneColor={P.lime} />
+      <Title a="How will you" b="use Dubplate?" size={44} toneColor={P.lime} />
       <View style={{ height: 26 }} />
       <Choice
         icon={<View style={st.ico}><Logo size={24} /></View>}
@@ -172,7 +172,7 @@ function LabelStep({ onNext }: { onNext: () => void }) {
   const L = useLive();
   return (
     <Page>
-      <Title a="Your label" b="in the pilot" toneColor={P.lime} />
+      <Title a="Your label" b="in the pilot" size={44} toneColor={P.lime} />
       <Text style={[T.sub, st.lead]}>Dubplate is starting in Yerevan and Tbilisi with one label. More labels join soon with the founding offer.</Text>
       <View style={[st.choice, st.choiceOn]} accessible accessibilityLabel={`${LABEL}, pilot label, selected`}>
         <Avatar name={LABEL} color={P.lime} size={48} image={L.labels[LABEL_ID]?.image} />
@@ -215,7 +215,7 @@ function Details({ role }: { role: Role }) {
 
   return (
     <Page>
-      <Title a="Create your" b="account" toneColor={P.lime} />
+      <Title a="Create your" b="account" size={44} toneColor={P.lime} />
       <Field
         label="Your name"
         value={name}
@@ -290,7 +290,7 @@ function SignIn({ onCreate }: { onCreate: () => void }) {
 
   return (
     <Page>
-      <Title a="Welcome" b="back" toneColor={P.lime} />
+      <Title a="Welcome" b="back" size={44} toneColor={P.lime} />
       <Field
         label="Email"
         value={email}
@@ -379,10 +379,10 @@ const st = StyleSheet.create({
   lineQ: { fontFamily: F.r, fontSize: 15, color: C.sub, textAlign: 'center' },
   lineA: { fontFamily: F.b, color: P.lime },
   page: { flexGrow: 1, paddingHorizontal: 24 },
-  ico: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: C.glassHi, borderWidth: 1, borderColor: C.lineHi },
+  ico: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: C.glassHi },
   choice: {
     flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 24, marginBottom: 12,
-    backgroundColor: C.glass, borderWidth: 1, borderColor: C.line,
+    backgroundColor: C.glass, borderWidth: 1.5, borderColor: 'transparent',
   },
   choiceOn: { backgroundColor: 'rgba(227,245,61,0.08)', borderColor: 'rgba(227,245,61,0.4)' },
   choiceT: { fontFamily: F.b, fontSize: 17, color: C.text },

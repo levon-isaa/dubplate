@@ -118,14 +118,14 @@ function Account({ on, avatar, name, sub, onPress }: { on: boolean; avatar: Reac
 }
 
 const st = StyleSheet.create({
-  you: { alignItems: 'center', justifyContent: 'center', backgroundColor: C.glassHi, borderWidth: 1, borderColor: C.lineHi },
+  you: { alignItems: 'center', justifyContent: 'center', backgroundColor: C.glassHi },
   me: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14 },
   meT: { fontFamily: F.xb, fontSize: 20, letterSpacing: -0.4, color: C.text },
   sec: { fontFamily: F.b, fontSize: 13, color: C.sub, marginTop: 8, marginBottom: 8, marginLeft: 4 },
   btn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   btnT: { fontFamily: F.xb, fontSize: 16, color: C.text },
   acct: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12, borderRadius: 22, borderWidth: 1, borderColor: 'transparent', marginBottom: 6 },
-  acctOn: { backgroundColor: C.glassHi, borderColor: C.lineHi },
+  acctOn: { backgroundColor: C.glassHi },
   acctT: { fontFamily: F.b, fontSize: 17, color: C.text },
   acctS: { fontFamily: F.r, fontSize: 13, color: C.sub, marginTop: 2 },
   tick: { width: 24, height: 24, borderRadius: 12, backgroundColor: P.lime, alignItems: 'center', justifyContent: 'center' },

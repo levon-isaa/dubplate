@@ -2,7 +2,7 @@
 
 The Dubplate app for iPhone, built with Expo (React Native, TypeScript). It works on one phone with no accounts or servers:
 
-- The microphone is real. A scan listens for 12 seconds (up to 24 when a track is close to matching) and is matched on the phone. Music playing on the same iPhone (Spotify, Bandcamp, Safari) keeps playing on the speaker during a scan, so the phone can hear it.
+- The microphone is real. A scan listens for 16 seconds (up to 24 while a track is still likely) and is matched on the phone. Music playing on the same iPhone (Spotify, Bandcamp, Safari) keeps playing on the speaker during a scan, so the phone can hear it.
 - Uploads are real. A WAV or AIFF file is fingerprinted on the phone, and a scan of that track played on speakers matches it.
 - Everything is saved between launches, and release alerts and late matches are real notifications.
 - Events, artists and labels are real, live from Resident Advisor (see "Live data" below).
@@ -32,20 +32,23 @@ The rule for numbers is "real where possible". Your own scans, uploads, release 
 - **Released catalog:** all of Death Bell Records' released music on Bandcamp (105 releases, 493 tracks, about 47 hours) is fingerprinted and ships with the app, without the audio. A scan of a released track matches as OUT NOW with its real title, artist, cover and release, and "Listen on Bandcamp". The label page shows the releases as covers, each with its own page (tracks and a Bandcamp link), and artist pages list their released tracks, remixes included. Scan counts for these tracks start at zero and come only from real scans. Uploading a track that is already out is refused. The synthetic demo tracks stay as the unreleased and secret examples.
 - **Shazam and Spotify** (Dec 2026): when Dubplate's own engine finds nothing, a scan asks Shazam through Apple's ShazamKit. A Shazam match shows as OUT NOW with its cover, "Find it on Spotify", "Open in Apple Music" and "Open in Shazam". Released tracks and releases from the label's catalog get "Listen on Spotify" when they are on Spotify (90 of 105 releases, 433 of 493 tracks, from `scripts/spotify-links.ts`), else "Find it on Spotify" (a search by artist and title). ShazamKit needs a paid Apple Developer account; with the free Apple ID every Shazam request is refused and the scan ends as no match, as before. See "Shazam and Spotify" below.
 
-**Design:** dark and glassy (Dec 2026).
+**Design:** posters, dots and index lists (reworked Dec 30 2026; the owner was shown three directions and picked all of them).
 
-- A near-black background with light type. Cards and tiles are see-through glass with a thin edge. The header is frosted glass (`expo-blur`). The floating tab bar and the account button are Apple's Liquid Glass (`expo-glass-effect`, iOS 26 and later, frosted glass before).
-- On the fan side and on track pages, the color of what fans see glows behind the screen: green while scanning, coral unreleased, lilac protected, yellow out, grey no match or hidden. The second line of each big title takes that color. Overview screens have a quiet graphite glow.
-- Pages slide in from the right, and you can swipe from the left edge to go back. Tabs fade in. Buttons sink a little when pressed, with a light tap on the phone. With Reduce Motion on, pages only fade.
-- Every tab has one header row: its title, its action (the city menu, "Add ID", "New") and the account button. The tab bar highlight slides to the picked tab, chips slide their highlight, rows dim a little while pressed, and Follow or join buttons pop when they change. Detail pages keep a two-tone title (the second line in the page's color); artist and label pages have a glowing avatar header. People show as tinted avatars, nights as rows with their flyer.
-- One main button per screen, in lime. Other actions are round glass icon buttons (follow, share), pills or rows. Numbers on ID and track pages are one line, like "217 scans, 96 waiting, 4 cities".
-- Choices like who is on now open a frosted sheet from the bottom. Filters are chips.
-- The header shows the small page title once the big title scrolls away. Detail pages show only back and the title.
+- Near-black background, light type, no borders around cards and no glow behind the screen. Color comes from pictures and dots.
+- **Posters and covers** are big. Pages for a night, a release, an ID, an artist and a label start with a picture from edge to edge, under the status bar, that fades into the background behind the title (`Hero`, `Cover`, `Fade`). Nights opens with a big poster.
+- **Dots** stand in for a picture when there is none (`src/components/Dots.tsx`). Every unreleased ID gets its own shape (sphere, planet, record, crescent, pair) in the color of what fans see; a secret ID is always a ring, an unknown one a field of specks. On its own page the shape turns slowly. Artist and label photos are printed in dots of their color. The weekly chart on the dashboard is columns of dots.
+- **Index lists** carry the rest: big type, a date or key on the left, the value on the right, thin lines between rows (`Fact`, `Row`, `EventRow`). Lineups, badges and track lists are lists too.
+- Filters are plain words: the picked one is white, the rest are dimmed, with a small raised count.
+- The tab bar is a slim Liquid Glass pill with three icons and no words (screen readers still get the names). On an ID's page a glass bar with the one main action (join the list, or listen) takes its place, with share at the top right.
+- One header row per tab: a big title (on Nights the city itself, which opens the city menu), the tab's action and the account button. The small page title shows in a frosted header once the big one scrolls away.
+- One main button per screen, in lime. Other actions are grey pills, round icon buttons or rows.
+- Pages slide in from the right, and you can swipe from the left edge to go back. Tabs fade in. Buttons and rows sink a little when pressed, with a light tap on the phone. Follow and join buttons pop when they change. With Reduce Motion on, pages only fade and dot shapes stand still.
+- Choices like who is on now open a frosted sheet from the bottom.
 - Scan has no big title and little else: a halftone of lime dots over the whole screen, specks at the edges and bigger dots in a slow cloud in the middle, with a small caption under it (TAP TO ID). The whole middle of the screen is the button.
-- Pressing it grows the dots a little with a light haptic tap. While it listens, a ring of big dots rolls out on every beat (130 BPM), bigger when the room is louder, and the caption says LISTENING (then MATCHING), with a thin lime line filling over the 12 seconds.
+- Pressing it grows the dots a little with a light haptic tap. While it listens, a ring of big dots rolls out on every beat (130 BPM), bigger when the room is louder, and the caption says LISTENING (then MATCHING), with a thin lime line filling over the first 16 seconds.
 - On a result, the dots take the result's color and form the letters ID (or shrink on no match, or spell NOT TECHNO in grey when the scan is not techno), the caption names the result (UNRELEASED ID, NO MATCH YET, WRONG DOOR) and the phone gives a success or warning tap. Then the ID page (or the no-match screen) opens. The dots run unbroken under everything. All text on Scan sits on Liquid Glass (the logo capsule, the account circle, the tonight pill, the caption box, the last-ID and Stop pills), which bends and magnifies the dots under it while the words stay readable. Liquid Glass does not draw under a fading or dimmed parent, so Scan rises in without fading and glass buttons only sink when pressed.
 - The logo is only in the header on Scan. Above the halftone, a pill shows the night you're checked in at and who is on now (tap it to change who is playing), or offers check-in when there is one night tonight (or opens Nights when there are several). At the bottom is a slim pill with your last ID.
-- An ID page after a scan leads with big track art glowing in its color, a colored label (UNRELEASED ID, SECRET ID, OUT NOW), the title and artist, one line of numbers, "Notify me on release" with follow and share beside it, and a "Scan again" pill. Below: the nights you heard it at, who is behind it, and the scan map. A no-match shows NO MATCH YET on the Scan tab.
+- An ID page after a scan leads with its cover or its dots, what it is (Unreleased, Out now), the title in very big type, the artist and one line of numbers, then the index: artist and label with Follow, release, date, where you heard it and where to listen. A no-match shows on the Scan tab with "Scan again" and "Done".
 - The logo and app icon are a dot sphere: a ball of lime halftone dots lit from the top left (`src/components/Logo.tsx` in the app, `scripts/make-icons.mjs` for the icon, splash and favicon). The Scan tab icon is the same sphere.
 - Colors, fonts and text styles are in `src/theme.ts`.
 
@@ -269,15 +272,15 @@ After a change to the demo recipes or the fingerprint settings, make the demo fi
 node --import ./scripts/ts-hook.mjs scripts/make-demo-audio.ts
 ```
 
-The catalog test checks matching on the real released catalog, with the shipped index and the downloaded audio. It leaves 49 tracks out of the index and runs scans the way the app does (a try every 2 s on all the audio so far up to 12 s, then every 2 s up to 24 s, still on all the audio so far, while `Judge.promising`: the "judge+" line) in eight conditions: clean, crowd noise, a room and a phone mic, CDJ pitch at +4% and anywhere within +/-6%, all of them together ("club"), and the last two again with key lock on (the tempo changes, the pitch stays). Tracks left out must not match anything. It takes about 12 minutes:
+The catalog test checks matching on the real released catalog, with the shipped index and the downloaded audio. It leaves 49 tracks out of the index and runs scans the way the app does (a try every 2 s on all the audio so far up to 16 s, the "judge" line, then every 2 s up to 24 s while `Judge.promising`, the "judge+" line) in eight conditions: clean, crowd noise, a room and a phone mic, CDJ pitch at +4% and anywhere within +/-6%, all of them together ("club"), and the last two again with key lock on (the tempo changes, the pitch stays). Tracks left out must not match anything. It takes about 12 minutes:
 
 ```bash
 node --import ./scripts/ts-hook.mjs scripts/catalog-test.ts
 ```
 
-`ONLY=clean` runs one condition (about 2 minutes), `DEBUG_LATE=1` prints every try past 12 s, `EXTRA_WIN=12` makes those tries use only the last 12 s, as before Dec 14, `LONG=1` listens to the end even with no likely track, and `TRIES` / `EXTRA` set other try times.
+`ONLY=clean` runs one condition (about 2 minutes), `DEBUG_LATE=1` prints every try past 16 s, `EXTRA_WIN=12` makes those tries use only the last 12 s, `LONG=1` listens to the end even with no likely track, `TRIES` / `EXTRA` set other try times, and `TRUST` / `KEEP` other limits for the match rule (`MATCH.trustMin`, `trustKeep`). The conditions can run side by side, one process each.
 
-The club test is harder (Dec 2026): the catalog test's club, a hall with more reverb than music and a crowd as loud as the music on a clipping phone mic (pitch, then key lock, anywhere within +/-8%), and a club with a second track blended in. For each track it misses it says why: the pitch search missed it, the track led but too weakly, or the sound lost it (even at the exact pitch it does not lead). About 35 minutes; `ONLY=club` or `ONLY=blend` about 4 minutes. `DEBUG=1` prints each miss, `JUDGELOG=1` each match with how many of its hashes repeat in the clip, `CLIP=<title>` traces one track. `AT=intro` takes the clips from the start of each track (0 and 15 s) instead, and `PLACE=1` says what stopped the two-try check on each miss:
+The club test is harder (Dec 2026): the catalog test's club, a hall with more reverb than music and a crowd as loud as the music on a clipping phone mic (pitch, then key lock, anywhere within +/-8%), and a club with a second track blended in. For each track it misses it says why: the pitch search missed it, the track led but too weakly, or the sound lost it (even at the exact pitch it does not lead). About 35 minutes; `ONLY=club` or `ONLY=blend` about 4 minutes. `DEBUG=1` prints each miss, `CLIP=<title>` traces one track, `SEED=11` picks other tracks and spots. `AT=intro` takes the clips from the start of each track (0 and 15 s) instead:
 
 ```bash
 node --import ./scripts/ts-hook.mjs scripts/club-test.ts
@@ -302,31 +305,56 @@ How the catalog is built and matched:
 - Tracks released twice (on an EP and a compilation) are fingerprinted once. The JSON marks the other copy with `same`.
 - The index keeps 4 hash pairs per peak, which keeps it at 66 MB with almost no loss.
 - Hashes found more than 400 times in the catalog ("stop hashes", `CATALOG_STOP`) are left out. They are 0.7% of a scan's hashes but brought in 43% of the votes, and say little about which track is playing.
-- A catalog match counts at once when it is clearly strong (13 above the normal minimum score of 12, and 3.5 times the next track). A weaker one (3 times the next track) counts when two tries in a row agree on the track and the place in it (`Judge` in `matcher.ts`). Tracks on one label share samples and sounds, so one try alone can be fooled.
+- A catalog match counts when its trust is high enough (`Match.trust`, `MATCH.trustMin`; see "Learning the match rule" below). Tracks on one label share samples and sounds, so a high score alone can fool it. An upload on this phone counts by the plain rule (12 hashes in line, 3 times the next track) or by trust.
 
 How a scan is matched (tuned for loud rooms, Dec 2026):
 
-- Each try uses all the audio so far (up to 12 s), not only the last 8 s.
-- The scan keeps listening past 12 s, a try every 2 s up to 24 s on all the audio so far, while a track is close (`Judge.promising`, Dec 30 2026): the last try has a likely track that needs a second try to agree, or one track still leads the next by 1.5 times with a score of 11 or more (`MATCH.longLead`, `longMin`). Before Dec 30 it stopped at 16 s. When it listens on for a lead alone, it gets stricter after 12 s (`MATCH.lateStrict`): more tries are more chances for two weak ones to agree on a track of the same label by chance. Until Dec 22 only a sure match counted there; now a candidate must beat every other track by 2 times (`MATCH.lateRival`, below).
-  - A track playing on the phone's own speaker scored 25 at 12 s, just short, and 38 at 14 s, a sure match.
-  - The owner's scan of SIAN - AWAKE from its start led 28 to 9 at 12 s but was not a candidate, so the scan stopped. With the lead rule the same intro on the same phone matched at 14 s.
-  - Catalog test (found of 200, and tracks left out that matched, of 147). First, candidates only on the last 12 s; then (Dec 14) leads too, on all the audio so far: clean 197 (2) -> 198 (3) -> 198 (3), crowd noise 169 (1) -> 178 (1) -> 181 (1), room and phone 77 (0) -> 89 (0) -> 103 (0), pitch +4% 137 (0) -> 149 (1) -> 156 (1), pitch +/-6% 142 (1) -> 154 (1) -> 160 (1), club 57 (0) -> 66 (0) -> 76 (0), key lock 147 (0) -> 155 (1) -> 160 (1), club with key lock 60 (0) -> 69 (0) -> 75 (0). In all, 986 -> 1058 -> 1109 of 1600. Never the wrong track. The left-out matches are one remix (KamavoSian - I was cold beside you, Tøtal remix) matched to its original, and one track that shares material with another. Without the strict rule after 12 s, clean had 2 more (Arte Muradyan - Breath -> Ripple, Tøtal - Haha -> ninezerø - One).
-  - Played on the phone's own speaker (test hook, Dec 14): 8 of 8 tracks matched from the middle, mostly at 4 s. From the very start, intros are hit or miss (3 of 7, then 1 of 3 on a second round). Intro loops repeat, so tries place the track at different points, and they share sounds with other tracks on the label, so the lead stays under 3.5 times. The no-match screen tells people to skip past the intro and scan again.
+- Each try uses all the audio so far. A scan tries at 4, 6, 8, 10, 12, 14 and 16 s, then every 2 s up to 24 s while a track is still likely (`Judge.promising`: trust of -2 or more at the last try). A silent scan ends at 12 s.
 - A scan keeps more peaks than a track's fingerprint (36 a second instead of 24) and more pairs per peak (8 instead of 5). In a loud room crowd noise takes some peak places, so the track's own peaks rank lower; the extra ones still find the track's pairs.
 - The pitch search tries every other step (0.5%), then the steps either side of the 3 best: about 40 queries instead of 65, with the same results.
 - Key lock (Dec 2026). With key lock (Master Tempo) on, a CDJ changes the tempo but keeps the pitch, and the pitch search above misses it (it changes speed and pitch together). A second search scales only the clip's times: every 2% up to +/-8%, then 1% either side of the 2 best, then 0.5% either side of the best, about 13 queries. A match is far less sensitive to time than to pitch, so the steps can be wider. It runs only when the pitch search finds no sure match, and its matches need the same score as pitched ones (`identify()` in `src/engine/matcher.ts`, `MATCH.tempo...`).
 - One vote per hash (Dec 22 2026). A sound on every beat makes the same hash again and again, and each repeat votes at an offset a frame or two apart, since the clip's beat and the track's never line up exactly. The score lets an offset wobble by one frame, so it counted such a hash 2 or 3 times, and a beat lining up with another track at some pitch passed for a match: 2 wrong tracks in the club test (scores 18 and 20 from 11 and 15 distinct hashes). `voteHash` now keeps the votes of one hash once within 3 frames.
 - Neighbor hashes (Dec 22 2026). At another speed the clip's frames and bins do not line up with the track's, so undoing the speed puts peaks between two frames or bins, and rounding lost about half of a pitched track's hashes. The pitch and key-lock searches now also make the hash with the other value where a time or frequency lands within 0.1 of halfway (`scaledLandmarks`, `MATCH.neighborTol`), in the fine steps only (`MATCH.neighborCoarse`), with the best first steps tried again. A larger tolerance finds more but also matches near-copies (mixes of the same loops) more easily at a pitch than at the original speed.
   - Catalog test, Dec 14 -> now (found of 200, left-out matches in brackets): clean 198 (3) -> 198 (1), crowd noise 181 (1) -> 180 (1), room and phone 103 (0) -> 106 (0), pitch +4% 156 (1) -> 172 (1), pitch +/-6% 160 (1) -> 171 (1), club 76 (0) -> 96 (0), key lock 160 (1) -> 164 (1), club with key lock 75 (0) -> 84 (0). In all 1109 -> 1171 of 1600, never the wrong track. With a tolerance of 0.25: 1232 (club 119), the same left-out matches, but 1-2 of 48 Apple Loops look-alikes match in the engine test. The owner kept 0.1 (Dec 22): false matches first.
-- Rival rule (Dec 22 2026). Intros are mostly drums, and the label's producers share drum samples. Scanning intros, the key-lock search stretched the drums until they lined up with another track: 5 intro scans named the wrong track, and other tracks at other pitches scored about as high (0.9-1.2 times). A candidate that waits for a second try must now beat the best other track at every pitch and tempo tried by 1.5 times (`MATCH.rivalMargin`, `Match.rival`). Right matches have a median of 3 times. 5 wrong -> 0, nothing else lost.
-- Late tries and repeats (Dec 22 2026). Past 12 s a candidate needs 2 times every other track (`MATCH.lateRival`) instead of a sure match, and it may agree with any earlier try, not only the one before (`MATCH.anyEarlier`). Techno repeats: an intro loop comes back every few bars and often in the outro, so tries placed one track at different points. A candidate keeps the other places where its track scores at least 70% of its best (`MATCH.altShare`, `places()`), and two tries agree when any places line up. Not for key-lock matches (`MATCH.altLock`), where stretching only the time lines a drum loop up with other tracks at many places.
-  - Catalog test (found of 200, left-out matches in brackets): clean 198 (1) -> 199 (1), crowd noise 180 (1) -> 184 (1), room and phone 106 (0) -> 112 (0), pitch +4% 172 (1) -> 178 (1), pitch +/-6% 171 (1) -> 178 (1), club 96 (0) -> 108 (0), key lock 164 (1) -> 169 (1), club with key lock 84 (0) -> 94 (0). In all 1171 -> 1222 of 1600, never the wrong track.
-  - Club test: club 107 -> 115, blend 64 -> 69, hard club 9 -> 17, hard club with key lock 5 -> 11. Intros (`AT=intro`): clean 188 -> 189, noise 127 -> 133, room 40 -> 47, club 36 -> 44, pitch 105 -> 108, blend 21 -> 24, wrong tracks 5 -> 0.
-  - A margin of 2 times instead of 3 (`MATCH.candMargin`) finds about 20 more intros per condition, but named 1 wrong track in 1000 intro scans and matched about 3 more left-out tracks per 147 (tracks that share a loop). Kept at 3.
-  - Club test: club 78 -> 107 (2 wrong -> 0), blend 47 -> 64, hard club 4 -> 9, hard club with key lock 4 -> 5. Most hard-club misses keep almost none of the track's hashes even at the exact pitch.
-  - iPhone, 8 club clips (pitch or key lock -6% to +7%, crowd noise, some with a room) played on the phone's own speaker: 4 of 8 found, about 1 s per try at 12 s of audio, 1.4 s at most. Searches take about 1.15 times as long as before on the Mac.
+- Until Dec 30 2026 a set of fixed rules decided: a sure match at once (score 25, 3.5 times the next track), a weaker one only when two tries agreed on the track and the place in it, a margin over every other track at every pitch tried, and stricter limits after 12 s. They were safe but dropped many right tracks in loud clubs, where scores are low but the lead is clear. The rule below replaced them.
 - The phone runs JavaScript without a JIT (Hermes), so the hot loops use typed arrays and no method call per vote. A search that finds nothing took about 0.4 s at 4 s of audio and 1.1 s at 12 s in the Simulator (it was 0.6 s and 2 s before). The key-lock search adds about 40% (52 queries instead of 39). Timed in the Simulator on the same clip with it off and on (Dec 2026): 0.43 -> 0.58 s at 4 s of audio, 1.4 -> 2.0 s at 12 s (the Mac was busier than for the 1.1 s above). It costs time only when the pitch search finds nothing. A key-lock match says "at +X% tempo, key lock on" on the ID page, not "pitched".
-- Last test (found of 200, and tracks left out that matched, of 147): club 56 (0), room and phone 79 (0), pitch +4% 137 (0), pitch +/-6% 140 (1), crowd noise 169 (1), clean 197 (2). With key lock on: tempo within +/-6% 148 (0), club 60 (0); without the key-lock search they were 93 and 31. Before the loud-room changes: club 18, room and phone 56, pitch +4% 92, crowd noise 144, clean 193 (3). Never the wrong track for a track in the catalog. The matches of tracks left out are a remix matched to its original and one track that shares material with another on the label.
+
+### Learning the match rule
+
+Since Dec 30 2026 one number says how sure a catalog match is: its trust (`weigh` in `src/engine/matcher.ts`). It adds up ten clues about the hashes that line up with the best track:
+
+- how many there are, and how far the track leads every other one;
+- how rare they are in the catalog (a hash found in one track says more than one found in fifty), against the next track;
+- how many different seconds, tones and frequency bands they cover, and how much of them is one repeating hash;
+- whether it was found with key lock or at another speed, and how long the scan has listened.
+
+The weights (`TRUST`) come from logistic regression on about 8,750 test scans: clubs, halls, noise, pitch, key lock, blends and intros. For almost two in three the scan's own track was taken out of the index, so any match there was a false one. A track counts from a trust of 3 (`MATCH.trustMin`).
+
+Results (Dec 30 2026, old fixed rules -> trust, both listening up to 24 s):
+
+- On clips the rule did not learn from (seed 11: the same catalog, other spots, other tracks left out; 7,912 scans): found 1,884 -> 2,089 of 2,900, wrong tracks 2 -> 0, tracks left out that matched 29 -> 26 of 5,012. A scan with no match listens 16.4 s on average, a match comes after 7.7 s.
+- Per condition there (found of 200): club 149 -> 170, a louder club ("mid") 109 -> 137, hard hall 27 -> 57, hard hall with key lock 13 -> 31, blend 103 -> 135, crowd noise 180 -> 191, clean 199 -> 200. Intros: club 62 -> 76, mid 34 -> 55, noise 117 -> 140, light 124 -> 134, pitched 169 -> 173, clean 188 -> 188.
+- Catalog test (found of 200, left-out matches of 147 in brackets): clean 200 (3), crowd noise 197 (2), room and phone 166 (1), pitch +4% 192 (1), pitch +/-6% 191 (1), club 165 (0), key lock 185 (1), club with key lock 136 (1). In all 1333 -> 1432 of 1600, never the wrong track. Left-out matches 6 -> 10: seven are the known remix (KamavoSian - I was cold beside you) matched to its original; the others are Arte Muradyan - Breath -> Ripple, Tøtal - Haha -> ninezerø - One and Tøtal - Brawler -> Dave Alyan - Rise Again (Tøtal Remix), tracks that share sounds.
+- Club test: club 161, blend 124, hard club 38 of 200, no wrong track and no left-out match. In a very loud hall most scans still fail: the sound keeps almost none of the track's hashes.
+- Most of the left-out matches anywhere are pairs of tracks that share material (Sid Porwal - The sound and Command, Tøtal - Hidden Frequency and Trace).
+
+To learn the weights again (after a change to the fingerprint, or with many more tracks), in three steps. Set `LAB` to a folder with about 6 GB free; add `SHARD=0/8` to `7/8` to run parts side by side:
+
+```bash
+LAB=/tmp/lab SEED=7 node --import ./scripts/ts-hook.mjs scripts/trust-clips.ts
+```
+
+```bash
+LAB=/tmp/lab DIR=7 COND=club node --import ./scripts/ts-hook.mjs scripts/trust-data.ts club.jsonl
+```
+
+```bash
+python3 scripts/trust-fit.py all.jsonl check.jsonl
+```
+
+The first makes the clips (`AT=intro` for the starts of tracks), the second scans them like the app does (once per condition; join the files), the third prints the weights to put in `TRUST` and scores them on tracks they did not learn from.
+
+Tried and dropped (Dec 30 2026): denser points on the scan (+4% found, twice the time), removing echo before picking peaks, masking the points of the second track, smoothing over time, and averaging over repeating bars.
 
 After a change to the logo, draw the app icon, splash image and favicon again (then run `npx expo prebuild --platform ios`):
 
@@ -339,7 +367,7 @@ The `scripts/` folder is left out of the app's type-check (`tsconfig.json`), bec
 ## Code map
 
 - `App.tsx` - loads the Archivo font, then shows the welcome and sign-in flow, or the app for the signed-in account.
-- `src/Shell.tsx` - the app frame: the glow behind each screen, frosted header with the account button, floating tab bar and its icons, page transitions, swipe back, and the toast.
+- `src/Shell.tsx` - the app frame: header with the account button, floating tab bar and its icons, the action bar on an ID's page, full-bleed pages (`BLEED`), page transitions, swipe back, and the toast.
 - `src/store.tsx` - all app state and actions: scan (microphone), join, follow, check in, who is on, release, upload, claim, promos, late matches, notifications. Each tab has its own stack of pages here (no navigation library).
 - `src/live.ts` - events, artists and labels from Resident Advisor, cached on the phone.
 - `src/where.ts` - your location (in memory only), distances, so Nights shows the nights near you.
@@ -365,12 +393,13 @@ The `scripts/` folder is left out of the app's type-check (`tsconfig.json`), bec
 - `src/components/motion.ts` - `useReduceMotion`, the Reduce Motion setting.
 - `src/frame.ts` - sizes of the header and tab bar, so a screen can fill the space between them.
 - `src/components/RouteMap.tsx` - the scan map by city.
-- `src/components/Charts.tsx` - weekly scans and city bars.
-- `src/components/ui.tsx` - titles, bullets, buttons (with the press animation), glass and tinted cards, tags, track art and rows.
+- `src/components/Charts.tsx` - weekly scans in dots, and city bars.
+- `src/components/ui.tsx` - titles, buttons (with the press animation), cards, tags, track art, word filters, index lines (`Fact`) and rows.
+- `src/components/Dots.tsx` - pictures made of dots: `DotArt` (small, drawn once), `DotHero` (big, slowly turning), `PhotoDots` (a photo in dots) and `Fade`.
 - `plugins/withoutPush.js` - removes the push permission so a free Apple ID can sign the app.
 - `src/components/Logo.tsx` - the logo, a dot sphere.
 - `scripts/make-icons.mjs` - draws the app icon, splash image and favicon.
-- `scripts/make-catalog.ts` - builds the released catalog from the downloaded audio. `scripts/catalog-test.ts` tests matching on it, `scripts/club-test.ts` in harder clubs, with the reason for each miss. `scripts/club.ts` holds the club effects the tests use (noise, room, phone mic, pitch with key lock off and on).
+- `scripts/make-catalog.ts` - builds the released catalog from the downloaded audio. `scripts/catalog-test.ts` tests matching on it, `scripts/club-test.ts` in harder clubs, with the reason for each miss. `scripts/club.ts` holds the club effects the tests use (noise, room, phone mic, pitch with key lock off and on). `scripts/trust-clips.ts`, `trust-data.ts` and `trust-fit.py` learn the match rule.
 - `scripts/install-iphone.sh` - builds, signs and installs the Release app on your iPhone.
 - `src/audio/` - microphone capture (it keeps the last 12 s for Shazam), file upload, the vault index on the phone, and demo playback. `shazam.ts` asks Shazam when our engine finds nothing, and Apple's sound classifier (`classifySound`). `techno.ts` decides whether a scan with no match was techno at all.
 - `src/jokes.ts` - what NOT TECHNO says, per thing heard (talking, rap, singing, guitars, acoustic instruments).

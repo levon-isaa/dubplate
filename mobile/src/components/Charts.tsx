@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Svg, { Rect } from 'react-native-svg';
-import { C, F, P, T, TILE } from '../theme';
+import Svg, { Circle } from 'react-native-svg';
+import { C, F, P, T } from '../theme';
 
-const H = 96;
-const GAP = 8;
+const ROWS = 12;
+const ACROSS = 3; // dots across one week
+const STEP = 10; // points between rows
+const H = ROWS * STEP;
+const GAP = 12;
 
-// Scans per week as chunky bars. This week is lime, earlier weeks a faint white.
+// Scans per week as columns of halftone dots. This week is lime, earlier weeks are quiet.
 export function WeekBars({ values }: { values: number[] }) {
   const [w, setW] = useState(0);
   const m = Math.max(...values, 1);
@@ -27,19 +30,23 @@ export function WeekBars({ values }: { values: number[] }) {
         {w > 0 && (
           <Svg width={w} height={H}>
             {values.map((v, i) => {
-              const h = Math.max(4, (v / m) * H);
-              return (
-                <Rect
-                  key={i}
-                  x={i * (bw + GAP)}
-                  y={H - h}
-                  width={bw}
-                  height={h}
-                  rx={Math.min(6, bw / 2)}
-                  fill={i === values.length - 1 ? P.lime : C.text}
-                  fillOpacity={i === values.length - 1 ? 1 : 0.2}
-                />
-              );
+              // How many rows of dots are lit, from the bottom. The top one can be part lit, so close weeks still differ.
+              const lit = (v / m) * ROWS;
+              const last = i === values.length - 1;
+              return Array.from({ length: ROWS * ACROSS }, (_, k) => {
+                const row = Math.floor(k / ACROSS);
+                const on = Math.max(0, Math.min(1, lit - row));
+                return (
+                  <Circle
+                    key={`${i}-${k}`}
+                    cx={i * (bw + GAP) + (bw * ((k % ACROSS) + 0.5)) / ACROSS}
+                    cy={H - (row + 0.5) * STEP}
+                    r={on > 0 ? 1.6 + 2.7 * Math.sqrt(on) : 0.8}
+                    fill={last && on > 0 ? P.lime : C.text}
+                    fillOpacity={on === 0 ? 0.22 : last ? 1 : 0.42}
+                  />
+                );
+              });
             })}
           </Svg>
         )}
@@ -73,9 +80,9 @@ export function Bars({ data }: { data: Record<string, number> }) {
 }
 
 const st = StyleSheet.create({
-  box: { backgroundColor: TILE, borderRadius: 22, padding: 16, borderWidth: 1, borderColor: C.line },
+  box: { paddingTop: 2 },
   head: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginBottom: 10 },
-  big: { fontFamily: F.xb, fontSize: 30, letterSpacing: -1, color: C.text },
+  big: { fontFamily: F.xb, fontSize: 44, lineHeight: 46, letterSpacing: -2, color: C.text },
   axis: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 },
   hb: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
   hbK: { width: 76, fontFamily: F.sb, fontSize: 14, color: C.text },

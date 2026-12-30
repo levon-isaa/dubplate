@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { ActionSheetIOS, ActivityIndicator, Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Avatar, Chevron, Chips, Pill, Plus, Press, TextBtn, WhereArrow } from '../components/ui';
-import { dayOffset, plural, tonightKey } from '../data';
+import { dateName, dayOffset, plural, tonightKey } from '../data';
 import { eventItems, followedNights, suggestions } from '../derive';
 import { CITIES, Ev, cityEvents, colorOf, distanceTo, faceOf, followMe, labelByName, nearness, refreshCity, setCity, updatedName, useLive } from '../live';
 import { kmName, locate, useWhere } from '../where';
 import { useStore } from '../store';
 import { C, F, P, T } from '../theme';
-import { EventRow, LiveCard, timeOf } from './Events';
+import { EventRow, LiveCard, PosterCard } from './Events';
 import { useArtistRoute, useLabelRoute } from './Pages';
 
 type Filter = 'all' | 'following' | 'weekend';
@@ -55,6 +55,13 @@ export function FanNights() {
   const subOf = (e: Ev) => (filter === 'following'
     ? `${whoOf.get(e.id)} - ${e.venue}, ${e.city}`
     : [e.venue, lineupLine(e)].filter(Boolean).join(' - '));
+  // The nights shown as posters: everything on tonight, or the next three with a flyer.
+  const posters = tonight.length ? tonight : soon.filter((e) => e.flyer).slice(0, 3);
+  const [lead, ...rest] = posters;
+  const pairs = rest.length % 2 ? rest.slice(0, -1) : rest; // two in a row, so a lone one goes to the list
+  const shown = new Set([lead, ...pairs].filter(Boolean).map((e) => e.id));
+  const later = [...tonight, ...soon].filter((e) => !shown.has(e.id));
+  const kickLine = (e: Ev, d?: number) => [dayOffset(e.date) === 0 ? 'Tonight' : dateName(e.date), e.venue, d !== undefined ? kmName(d) : ''].filter(Boolean).join(', ');
   const nothing = !tonight.length && !soon.length && !past.length;
 
   return (
@@ -68,21 +75,19 @@ export function FanNights() {
       {here && <LiveCard e={here} />}
       {filter === 'following' && <Following />}
 
-      {tonight.length > 0 && (
-        <>
-          <Text style={T.lbl} accessibilityRole="header">{here?.city === L.city ? 'Also tonight' : filter === 'following' ? 'Tonight' : near ? 'Tonight near you' : `Tonight in ${L.city}`}</Text>
-          {tonight.map((e) => {
-            const d = dist(e);
-            return <EventRow key={e.id} e={e} sub={[e.venue, d !== undefined ? kmName(d) : '', timeOf(e)].filter(Boolean).join(', ')} />;
-          })}
-        </>
+      {/* Tonight as posters: the first one big, the rest two in a row. With nothing on tonight, the next night leads. */}
+      {lead && <PosterCard e={lead} big kick={kickLine(lead, dist(lead))} />}
+      {pairs.length > 0 && (
+        <View style={st.grid}>
+          {pairs.map((e) => <PosterCard key={e.id} e={e} kick={kickLine(e, dist(e))} />)}
+        </View>
       )}
 
-      {soon.length > 0 && (
+      {later.length > 0 && (
         <>
           <Text style={T.lbl} accessibilityRole="header">Coming up</Text>
-          {(allSoon ? soon : soon.slice(0, 10)).map((e) => <EventRow key={e.id} e={e} sub={subOf(e)} />)}
-          {soon.length > 10 && <TextBtn label={allSoon ? 'Show fewer' : `Show all ${soon.length}`} onPress={() => setAllSoon(!allSoon)} />}
+          {(allSoon ? later : later.slice(0, 10)).map((e) => <EventRow key={e.id} e={e} sub={subOf(e)} />)}
+          {later.length > 10 && <TextBtn label={allSoon ? 'Show fewer' : `Show all ${later.length}`} onPress={() => setAllSoon(!allSoon)} />}
         </>
       )}
 
@@ -140,9 +145,9 @@ export function CityPick() {
   };
   return (
     <Press onPress={open} haptic sink={0.95} hitSlop={6} accessibilityRole="button" accessibilityLabel={`City: ${L.city}${near ? ', near you' : ''}. Change city`} style={st.city}>
-      {near ? <WhereArrow /> : null}
       <Text style={st.cityT}>{L.city}</Text>
-      <Chevron />
+      {near ? <WhereArrow size={13} /> : null}
+      <Chevron size={18} />
     </Press>
   );
 }
@@ -224,15 +229,16 @@ function Suggestions({ title }: { title: string }) {
 
 const st = StyleSheet.create({
   far: { marginTop: 10 },
-  city: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 13, borderRadius: 17, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line },
-  cityT: { fontFamily: F.b, fontSize: 14, color: C.text },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 12 },
+  city: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 44 },
+  cityT: { fontFamily: F.xb, fontSize: 34, letterSpacing: -1.4, color: C.text },
   status: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 },
   src: { textAlign: 'center', marginTop: 28 },
   fRow: { marginHorizontal: -20, marginTop: 18, marginBottom: 2 },
   fIn: { paddingHorizontal: 20, gap: 14 },
   fItem: { width: 72, alignItems: 'center', gap: 6 },
   fName: { fontFamily: F.sb, fontSize: 12, lineHeight: 15, color: C.sub, textAlign: 'center' },
-  sug: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  sug: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
   sugMid: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  sugT: { fontFamily: F.b, fontSize: 16, color: C.text },
+  sugT: { fontFamily: F.b, fontSize: 17, letterSpacing: -0.2, color: C.text },
 });

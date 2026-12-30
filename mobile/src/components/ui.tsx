@@ -1,9 +1,10 @@
-import React, { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Image, Pressable, PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Image, Pressable, PressableProps, ScrollView, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import * as Haptics from 'expo-haptics';
-import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Rect } from 'react-native-svg';
+import Svg, { G, Path } from 'react-native-svg';
+import { DotArt } from './Dots';
 import { Track, shapeOf, statusColor, statusName } from '../data';
-import { C, F, NEUTRAL, P, T, alpha, onDeep, shade, tone } from '../theme';
+import { C, F, NEUTRAL, P, T, alpha, tone } from '../theme';
 
 // The current screen's accent (the color that glows behind it) and its second title line color.
 // The Shell sets it for every screen. bg is the solid background, for shapes that cut out of it.
@@ -59,7 +60,7 @@ export function Title({ a, b, size = 34, color = C.text, toneColor, style }: {
   a: string; b?: string; size?: number; color?: string; toneColor?: string; style?: StyleProp<ViewStyle>;
 }) {
   const pal = usePal();
-  const ts = { fontSize: size, lineHeight: Math.round(size * 1.08), letterSpacing: -size * 0.03 };
+  const ts = { fontSize: size, lineHeight: Math.round(size * 1.04), letterSpacing: -size * 0.042 };
   return (
     <View style={style} accessible accessibilityRole="header" accessibilityLabel={b ? `${a}, ${b}` : a}>
       <Text style={[T.title, ts, { color: isDark(color) ? C.text : color }]}>{a}</Text>
@@ -96,7 +97,7 @@ export function Avatar({ name, color, size = 44, image }: { name: string; color:
     >
       <Text style={{ fontFamily: F.xb, fontSize: size * 0.42, color: plain ? C.text : color }}>{name.slice(0, 1).toUpperCase()}</Text>
       {image && !broken ? (
-        <Image source={{ uri: image }} onError={() => setBroken(true)} style={{ position: 'absolute', top: 0, left: 0, width: size - 2, height: size - 2, borderRadius: size / 2 }} />
+        <Image source={{ uri: image }} onError={() => setBroken(true)} style={{ position: 'absolute', top: 0, left: 0, width: size, height: size, borderRadius: size / 2 }} />
       ) : null}
     </View>
   );
@@ -117,7 +118,7 @@ export function Pill({ label, onPress, kind = 'light', icon, hint, a11y }: {
       accessibilityRole="button"
       accessibilityLabel={a11y ?? label}
       accessibilityHint={hint}
-      style={[st.pill, { backgroundColor: k.bg }, kind === 'glass' && st.glassEdge]}
+      style={[st.pill, { backgroundColor: k.bg }]}
     >
       {icon}
       <Text style={[st.pillT, { color: k.fg }]}>{label}</Text>
@@ -227,42 +228,29 @@ export function IconBtn({ icon, onPress, a11y, on, size = 54 }: { icon: React.Re
   );
 }
 
-// Filter chips: one is picked, and its light highlight slides over from the last one. A count is optional.
+// Filters as plain words: the picked one is white, the rest are dim. A count is optional.
 export function Chips<K extends string>({ items, value, onChange }: { items: [K, string, number?][]; value: K; onChange: (k: K) => void }) {
-  const [lay, setLay] = useState<Record<string, { x: number; y: number; w: number }>>({});
-  const x = useRef(new Animated.Value(0)).current;
-  const y = useRef(new Animated.Value(0)).current;
-  const w = useRef(new Animated.Value(0)).current;
-  const placed = useRef(false);
-  const cur = lay[value];
-  useEffect(() => {
-    if (!cur) return;
-    if (!placed.current) { placed.current = true; x.setValue(cur.x); y.setValue(cur.y); w.setValue(cur.w); return; }
-    const spring = (v: Animated.Value, to: number) => Animated.spring(v, { toValue: to, useNativeDriver: false, speed: 18, bounciness: 5 });
-    Animated.parallel([spring(x, cur.x), spring(y, cur.y), spring(w, cur.w)]).start();
-  }, [cur?.x, cur?.y, cur?.w]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <View style={st.chips} accessibilityRole="tablist">
-      {cur ? <Animated.View pointerEvents="none" style={[st.chipInd, { left: x, top: y, width: w }]} /> : null}
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.words} contentContainerStyle={st.wordsIn} accessibilityRole="tablist">
       {items.map(([k, label, n]) => {
         const on = k === value;
         return (
-          <Pressable
+          <Press
             key={k}
             onPress={() => { if (!on) { Haptics.selectionAsync().catch(() => {}); onChange(k); } }}
-            onLayout={(e) => { const { x: lx, y: ly, width } = e.nativeEvent.layout; setLay((l) => ({ ...l, [k]: { x: lx, y: ly, w: width } })); }}
-            hitSlop={4}
+            sink={0.94}
+            hitSlop={{ left: 6, right: 6 }}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={n === undefined ? label : `${label}, ${n}`}
-            style={({ pressed }) => [st.chip, on && (cur ? st.chipOnSlide : st.chipOn), pressed && !on && { opacity: 0.7 }]}
+            style={st.word}
           >
-            <Text style={[st.chipT, on && { color: P.ink }]}>{label}</Text>
-            {n !== undefined ? <Text style={[st.chipN, on && { color: P.ink }]}>{n}</Text> : null}
-          </Pressable>
+            <Text style={[st.wordT, on && { color: C.text }]}>{label}</Text>
+            {n ? <Text style={[st.wordN, on && { color: C.sub }]}>{n}</Text> : null}
+          </Press>
         );
       })}
-    </View>
+    </ScrollView>
   );
 }
 
@@ -276,7 +264,7 @@ export function Bullet({ label, arrow, icon, color, size = 48, ink = P.ink, a11y
   const fg = dark && ink === P.ink ? C.text : ink;
   return (
     <View
-      style={[st.bullet, { width: size, height: size, borderRadius: size / 2, backgroundColor: dark ? C.glassHi : color }, dark && st.glassEdge]}
+      style={[st.bullet, { width: size, height: size, borderRadius: size / 2, backgroundColor: dark ? C.glassHi : color }]}
       accessible={!!a11y}
       accessibilityLabel={a11y}
       accessibilityElementsHidden={!a11y}
@@ -291,11 +279,11 @@ export function Bullet({ label, arrow, icon, color, size = 48, ink = P.ink, a11y
 
 // ink: the main action, lime with dark type (one per screen). lime: the same. tile: glass. white: a done or chosen state.
 type BtnKind = 'ink' | 'tile' | 'white' | 'lime';
-const BTN: Record<BtnKind, { bg: string; fg: string; edge?: string }> = {
+const BTN: Record<BtnKind, { bg: string; fg: string }> = {
   ink: { bg: P.lime, fg: P.ink },
   lime: { bg: P.lime, fg: P.ink },
-  tile: { bg: C.glass, fg: C.text, edge: C.line },
-  white: { bg: C.glassHi, fg: C.text, edge: C.lineHi },
+  tile: { bg: C.glassHi, fg: C.text },
+  white: { bg: C.glassHi, fg: C.text },
 };
 
 export function Btn({ label, onPress, kind = 'ink', hint, icon, style, disabled }: {
@@ -314,7 +302,7 @@ export function Btn({ label, onPress, kind = 'ink', hint, icon, style, disabled 
       accessibilityLabel={label}
       accessibilityHint={hint}
       accessibilityState={{ disabled: !!disabled }}
-      style={[st.btn, { backgroundColor: b.bg }, b.edge ? { borderWidth: 1, borderColor: b.edge } : null, disabled && { opacity: 0.5 }, style]}
+      style={[st.btn, { backgroundColor: b.bg }, disabled && { opacity: 0.5 }, style]}
     >
       {icon}
       <Text style={[st.btnT, { color: b.fg }]}>{label}</Text>
@@ -325,8 +313,8 @@ export function Btn({ label, onPress, kind = 'ink', hint, icon, style, disabled 
 // The fill and edge for a card of a given color: glass, or glass tinted with an accent.
 export function cardTone(color?: string) {
   return isPlain(color)
-    ? { backgroundColor: C.glass, borderColor: C.line }
-    : { backgroundColor: alpha(color!, 0.13), borderColor: alpha(color!, 0.34) };
+    ? { backgroundColor: C.glass, borderColor: 'transparent' }
+    : { backgroundColor: alpha(color!, 0.15), borderColor: 'transparent' };
 }
 
 export function Card({ children, color, style }: { children: React.ReactNode; color?: string; style?: StyleProp<ViewStyle> }) {
@@ -344,13 +332,13 @@ export function Tag({ label, color, ink }: { label: string; color?: string; ink?
   );
 }
 
-// Big numbers on glass tiles. A given color tints the number.
+// Big numbers in a line, with what they count under them. A given color tints the number.
 export function Stats({ items }: { items: [string | number, string, string?][] }) {
   return (
     <View style={st.stats}>
       {items.map(([v, l, c]) => (
         <View key={l} style={st.stat} accessible accessibilityLabel={`${l}: ${v}`}>
-          <Text style={[st.statV, typeof v === 'string' && st.statS, !isPlain(c) && { color: c }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>{v}</Text>
+          <Text style={[st.statV, !isPlain(c) && { color: c }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>{v}</Text>
           <Text style={st.statL} numberOfLines={1}>{l}</Text>
         </View>
       ))}
@@ -358,73 +346,35 @@ export function Stats({ items }: { items: [string | number, string, string?][] }
   );
 }
 
-// Flat artwork for a track: one of five shapes on the track's color. Decorative.
-// Track art: flat geometric shapes, or the real cover (image) for a released track from the catalog.
-export function Art({ shape, bg, size = 52, radius, image }: { shape: number; bg: string; size?: number; radius?: number; image?: string }) {
-  const clip = `c${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
-  if (image) {
+// The picture of a track: its cover when it is out, or its own shape in halftone dots. Decorative.
+// shape: the track's number (shapeOf), SECRET or UNKNOWN from Dots.tsx.
+export function Art({ shape, bg, size = 56, radius, image }: { shape: number; bg: string; size?: number; radius?: number; image?: string }) {
+  const r = radius ?? Math.min(24, size * 0.2);
+  const [broken, setBroken] = useState(false);
+  if (image && !broken) {
     return (
       <Image
         source={{ uri: image }}
-        style={{ width: size, height: size, borderRadius: radius ?? size * 0.24, backgroundColor: alpha(bg, 0.2) }}
+        onError={() => setBroken(true)}
+        style={{ width: size, height: size, borderRadius: r, backgroundColor: C.art }}
         accessibilityIgnoresInvertColors
         accessibilityElementsHidden
         importantForAccessibility="no"
       />
     );
   }
-  const fg = onDeep(bg) ? P.lime : P.ink;
-  const dk = shade(bg);
-  let g: React.ReactNode;
-  switch (shape % 5) {
-    case 0: // two dots
-      g = <><Circle cx={33} cy={61} r={22} fill={fg} /><Circle cx={67} cy={38} r={22} fill={fg} /></>;
-      break;
-    case 1: // petals, scaled so the outer ones stay inside the 100 x 100 box instead of being cut off
-      g = <G transform="translate(50 54) scale(0.86) translate(-50 -54)">{[-66, -33, 0, 33, 66].map((r, i) => (
-        <Ellipse key={r} cx={50} cy={48} rx={9.5} ry={21} fill={i === 0 || i === 4 ? dk : P.ink} transform={`rotate(${r} 50 84)`} />
-      ))}</G>;
-      break;
-    case 2: // striped disc, like a speaker grille
-      g = (
-        <>
-          <Defs><ClipPath id={clip}><Circle cx={50} cy={50} r={36} /></ClipPath></Defs>
-          <G clipPath={`url(#${clip})`}>
-            {Array.from({ length: 13 }, (_, i) => (
-              <React.Fragment key={i}>
-                <Rect x={12} y={13 + i * 6} width={36.5} height={3.4} fill={P.ink} />
-                <Rect x={51.5} y={13 + i * 6} width={36.5} height={3.4} fill={P.ink} />
-              </React.Fragment>
-            ))}
-          </G>
-        </>
-      );
-      break;
-    case 3: // four knobs
-      g = <>{[[30, 30], [70, 30], [30, 70], [70, 70]].map(([x, y]) => (
-        <React.Fragment key={`${x}-${y}`}>
-          <Circle cx={x} cy={y} r={15} fill={P.ink} />
-          <Circle cx={x + 6} cy={y - 6} r={2.6} fill={P.white} />
-        </React.Fragment>
-      ))}</>;
-      break;
-    default: // dial
-      g = (
-        <>
-          <Circle cx={50} cy={50} r={33} fill={P.white} />
-          <Circle cx={50} cy={50} r={10} fill={P.ink} />
-          <Rect x={47.5} y={21} width={5} height={10} fill={P.ink} />
-          <Rect x={47.5} y={69} width={5} height={10} fill={P.ink} />
-        </>
-      );
-  }
+  return <DotArt seed={shape} color={bg} size={size} radius={r} />;
+}
+
+// A line of an index: a quiet key on the left, the value in bold, and something to do on the right.
+export function Fact({ k, v, onPress, right, a11y }: { k: string; v: string; onPress?: () => void; right?: React.ReactNode; a11y?: string }) {
+  const inner = <><Text style={st.factK}>{k}</Text><Text style={st.factV} numberOfLines={2}>{v}</Text></>;
   return (
-    <View
-      style={{ width: size, height: size, borderRadius: radius ?? size * 0.24, backgroundColor: bg, overflow: 'hidden' }}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-    >
-      <Svg width={size} height={size} viewBox="0 0 100 100">{g}</Svg>
+    <View style={st.fact}>
+      {onPress
+        ? <Press onPress={onPress} sink={0.985} accessibilityRole="button" accessibilityLabel={a11y ?? `${k}: ${v}. Open.`} style={st.factIn}>{inner}</Press>
+        : <View style={st.factIn} accessible accessibilityLabel={a11y ?? `${k}: ${v}`}>{inner}</View>}
+      {right ?? (onPress ? <Chevron dir="e" size={16} /> : null)}
     </View>
   );
 }
@@ -442,9 +392,9 @@ export function Row({ title, sub, right, onPress, a11y, art }: {
       <View style={st.rowR}>{right}</View>
     </>
   );
-  if (!onPress) return <View style={st.row} accessible accessibilityLabel={a11y}>{inner}</View>;
+  if (!onPress) return <View style={[st.row, !art && st.rowLine]} accessible accessibilityLabel={a11y}>{inner}</View>;
   return (
-    <Press onPress={onPress} sink={0.985} accessibilityRole="button" accessibilityLabel={a11y} style={st.row}>
+    <Press onPress={onPress} sink={0.985} accessibilityRole="button" accessibilityLabel={a11y} style={[st.row, !art && st.rowLine]}>
       {inner}
     </Press>
   );
@@ -501,32 +451,35 @@ export function Toggle({ on, onPress, label }: { on: boolean; onPress: () => voi
 const st = StyleSheet.create({
   stBox: { marginTop: 2 },
   stRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  stT: { fontFamily: F.xb, fontSize: 36, lineHeight: 40, letterSpacing: -1.2, color: C.text },
+  stT: { fontFamily: F.xb, fontSize: 44, lineHeight: 46, letterSpacing: -1.9, color: C.text },
   stS: { fontFamily: F.r, fontSize: 16, lineHeight: 22, color: C.sub, marginTop: 6 },
-  avatar: { alignItems: 'center', justifyContent: 'center', borderWidth: 1, overflow: 'hidden' },
+  avatar: { alignItems: 'center', justifyContent: 'center', borderWidth: 0, overflow: 'hidden' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 14, borderRadius: 17 },
   pillT: { fontFamily: F.b, fontSize: 14 },
   textBtn: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, marginTop: 6 },
   textBtnT: { fontFamily: F.sb, fontSize: 14 },
   bullet: { alignItems: 'center', justifyContent: 'center' },
-  glassEdge: { borderWidth: 1, borderColor: C.lineHi },
   btn: {
     minHeight: 54, borderRadius: 27, marginTop: 10, paddingHorizontal: 20,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10,
   },
   btnT: { fontFamily: F.b, fontSize: 16, textAlign: 'center' },
-  card: { borderRadius: 24, padding: 20, marginTop: 14, borderWidth: 1 },
+  card: { borderRadius: 28, padding: 20, marginTop: 14 },
   tag: { alignSelf: 'flex-start', paddingVertical: 5, paddingHorizontal: 11, borderRadius: 999 },
-  tagGlass: { backgroundColor: C.glassHi, borderWidth: 1, borderColor: C.line },
+  tagGlass: { backgroundColor: C.glassHi },
   tagT: { fontFamily: F.b, fontSize: 12 },
-  stats: { flexDirection: 'row', gap: 8, marginTop: 14 },
-  stat: { flex: 1, borderRadius: 20, paddingVertical: 14, paddingHorizontal: 14, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line },
-  statV: { fontFamily: F.xb, fontSize: 30, lineHeight: 34, letterSpacing: -1, color: C.text },
-  statS: { fontSize: 20 }, // a city name needs more room than a number
-  statL: { fontFamily: F.r, fontSize: 12, color: C.sub, marginTop: 2 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  stats: { flexDirection: 'row', gap: 30, marginTop: 18 },
+  stat: { flexShrink: 1 },
+  statV: { fontFamily: F.xb, fontSize: 34, lineHeight: 37, letterSpacing: -1.4, color: C.text },
+  statL: { fontFamily: F.sb, fontSize: 13, color: C.sub, marginTop: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8, minHeight: 56 },
+  rowLine: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  fact: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  factIn: { flex: 1, flexDirection: 'row', alignItems: 'center', minHeight: 56 },
+  factK: { width: 66, fontFamily: F.sb, fontSize: 14, color: C.sub },
+  factV: { flex: 1, fontFamily: F.b, fontSize: 17, lineHeight: 22, letterSpacing: -0.2, color: C.text },
   rowMid: { flex: 1 },
-  rowT: { fontFamily: F.b, fontSize: 16, lineHeight: 21, color: C.text },
+  rowT: { fontFamily: F.b, fontSize: 17, lineHeight: 22, letterSpacing: -0.2, color: C.text },
   rowR: { alignItems: 'flex-end' },
   rowN: { fontFamily: F.xb, fontSize: 20, letterSpacing: -0.5, color: C.text },
   legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 4, marginBottom: 6 },
@@ -537,13 +490,11 @@ const st = StyleSheet.create({
   tgOn: { backgroundColor: P.lime },
   knob: { width: 26, height: 26, borderRadius: 13, backgroundColor: C.text },
   knobOn: { transform: [{ translateX: 20 }], backgroundColor: P.ink },
-  iconBtn: { alignItems: 'center', justifyContent: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.lineHi },
-  iconBtnOn: { backgroundColor: C.glassHi },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 14, borderRadius: 17, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line },
-  chipOn: { backgroundColor: C.text, borderColor: C.text },
-  chipOnSlide: { backgroundColor: 'transparent', borderColor: 'transparent' },
-  chipInd: { position: 'absolute', height: 34, borderRadius: 17, backgroundColor: C.text },
-  chipT: { fontFamily: F.b, fontSize: 14, color: C.text },
-  chipN: { fontFamily: F.b, fontSize: 13, color: C.sub },
+  iconBtn: { alignItems: 'center', justifyContent: 'center', backgroundColor: C.glassHi },
+  iconBtnOn: { backgroundColor: C.lineHi },
+  words: { marginHorizontal: -20, flexGrow: 0 },
+  wordsIn: { paddingHorizontal: 20, gap: 22 },
+  word: { flexDirection: 'row', alignItems: 'flex-start', gap: 3, minHeight: 44, paddingTop: 10 },
+  wordT: { fontFamily: F.b, fontSize: 17, lineHeight: 22, letterSpacing: -0.2, color: C.dim },
+  wordN: { fontFamily: F.b, fontSize: 11, lineHeight: 14, color: C.dim },
 });

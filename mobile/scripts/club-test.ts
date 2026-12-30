@@ -1,5 +1,5 @@
 // A harder club test than catalog-test.ts, with a diagnosis of every scan that fails. Same clips (same seed), on the
-// real released catalog with the shipped fingerprints, scanned like the app does (tries at 4-12 s on all the audio
+// real released catalog with the shipped fingerprints, scanned like the app does (tries every 2 s from 4 to 16 s on all the audio
 // so far, then every 2 s up to 24 s while Judge.promising).
 // Conditions:
 //   - "club": catalog-test's club (a room, crowd noise at 5 dB, a phone mic, CDJ pitch within +/-6%);
@@ -15,8 +15,7 @@
 //   - lost: even at the exact pitch another track leads or nothing does: the sound itself lost the track's hashes.
 // Run from mobile/: node --import ./scripts/ts-hook.mjs scripts/club-test.ts [heldOut] [tested] (about 35 minutes)
 // ONLY=<condition name start> runs one condition (club and blend take about 4 minutes each, the hard ones 15).
-// DEBUG=1 prints each miss with its reason. JUDGELOG=1 prints each match decided over two tries or at once, with
-// how many of its hashes are distinct and how many repeat in the clip (a beat lining up with another track).
+// DEBUG=1 prints each miss with its reason.
 // AT=intro scans the start of each track (intros) instead of spots further in.
 // CLIP=<part of a title> traces that track's clips try by try, and for a wrong match checks for shared material.
 // NTOL and NCOARSE override MATCH.neighborTol and MATCH.neighborCoarse.
@@ -34,11 +33,11 @@ import { SR, addNoise, decodeBytes, hall, phone, rms, room, speed, tempo, to8k }
 const AUDIO = join('..', 'catalog-audio');
 const nOut = Number(process.argv[2] ?? 49);
 const nTest = Number(process.argv[3] ?? 100);
-const TRIES = process.env.TRIES ? process.env.TRIES.split(',').map(Number) : [4, 6, 8, 10, 12];
-const EXTRA = process.env.EXTRA ? process.env.EXTRA.split(',').map(Number) : [14, 16, 18, 20, 22, 24];
+const TRIES = process.env.TRIES ? process.env.TRIES.split(',').map(Number) : [4, 6, 8, 10, 12, 14, 16];
+const EXTRA = process.env.EXTRA ? process.env.EXTRA.split(',').map(Number) : [18, 20, 22, 24];
 const LONG = !!process.env.LONG; // LONG=1: keep listening through EXTRA even with nothing pending
 const LEN = Number(process.env.LEN ?? 25); // seconds of audio per clip
-const rnd = rng(7);
+const rnd = rng(Number(process.env.SEED ?? 7)); // SEED=11 picks other tracks and spots
 
 // A phone mic in a loud club: no lows, rolled-off highs, and its input stage clips on the peaks.
 const loudMic = (x: Float32Array) => {
@@ -135,51 +134,11 @@ function scoreFor(q: Uint32Array, id: number) {
   for (const [o, c] of h) { const s = c + (h.get(o - 1) ?? 0) + (h.get(o + 1) ?? 0); if (s > best) { best = s; at = o; } }
   return `${best} at ${(at * SECONDS_PER_FRAME).toFixed(1)} s`;
 }
-// In how many tracks of the index each hash occurs (a drum sample many producers use is in many).
-const tracksOf = new Map<number, number>();
-for (const { print } of inIndex) {
-  const seenH = new Set<number>();
-  for (let i = 0; i < print.length; i += 2) seenH.add(print[i]);
-  for (const h of seenH) tracksOf.set(h, (tracksOf.get(h) ?? 0) + 1);
-}
-// What a match is made of: how many of its aligned hashes occur 2 or more and 3 or more times in the clip (a sound
-// repeating on the beat), and how many pair a peak with one at about the same frequency (|df| <= 1).
-function makeup(pk: Int32Array, m: Match) {
-  support(new Int32Array(0), m);
-  const idx = byHash.get(m.lead!)!;
-  const q = landmarks(m.lock ? retime(pk, m.speed) : stretch(pk, m.speed), FP.queryFan);
-  const occ = new Map<number, number>();
-  for (let i = 0; i < q.length; i += 2) occ.set(q[i], (occ.get(q[i]) ?? 0) + 1);
-  const off = Math.round(m.at / SECONDS_PER_FRAME);
-  let n = 0, r2 = 0, r3 = 0, flat = 0, g10 = 0, g25 = 0, g50 = 0;
-  const done = new Set<number>();
-  for (let i = 0; i < q.length; i += 2) {
-    const l = idx.get(q[i]);
-    if (!l?.some((tt) => Math.abs(tt - q[i + 1] - off) <= 1)) continue;
-    if (done.has(q[i])) continue;
-    done.add(q[i]);
-    n++;
-    const c = occ.get(q[i])!;
-    if (c >= 2) r2++;
-    if (c >= 3) r3++;
-    if (Math.abs(((q[i] >>> 6) & 127) - FP.maxDf) <= 1) flat++;
-    const nt = tracksOf.get(q[i]) ?? 0;
-    if (nt > 10) g10++;
-    if (nt > 25) g25++;
-    if (nt > 50) g50++;
-  }
-  return `distinct ${n} rep2 ${r2} rep3 ${r3} flat ${flat} in>10 ${g10} in>25 ${g25} in>50 ${g50}`;
-}
 if (process.env.NTOL) MATCH.neighborTol = Number(process.env.NTOL); // try a neighbor-hash setting
 if (process.env.PEXTRA) MATCH.pitchExtra = Number(process.env.PEXTRA);
-if (process.env.RIVAL) MATCH.rivalMargin = Number(process.env.RIVAL);
-if (process.env.CANDM) MATCH.candMargin = Number(process.env.CANDM);
-if (process.env.ALT) MATCH.altShare = Number(process.env.ALT);
-if (process.env.ALTLOCK) MATCH.altLock = process.env.ALTLOCK === '1';
-if (process.env.LATERIVAL) MATCH.lateRival = Number(process.env.LATERIVAL);
-if (process.env.ANYEARLIER) MATCH.anyEarlier = process.env.ANYEARLIER === '1';
-if (process.env.LATESTRICT) MATCH.lateStrict = process.env.LATESTRICT === '1';
 if (process.env.NCOARSE) MATCH.neighborCoarse = process.env.NCOARSE === '1';
+if (process.env.TRUST) MATCH.trustMin = Number(process.env.TRUST);
+if (process.env.KEEP) MATCH.trustKeep = Number(process.env.KEEP);
 const vault = new VaultIndex();
 vault.attach(new CatalogIndex(buildCatalog(inIndex)));
 
@@ -188,7 +147,6 @@ for (const [ci, c] of CONDS.entries()) {
   if (process.env.ONLY && !c.name.startsWith(process.env.ONLY)) continue;
   let inN = 0, outN = 0, found = 0, wrong = 0, fp = 0, at = 0, ms = 0, tries = 0;
   const why = { search: 0, weak: 0, lost: 0 };
-  const place = { place: 0, margin: 0, rival: 0, other: 0 }; // PLACE=1: what stopped the two-try check on misses
   const spotFound = new Map<number, number>(), spotAll = new Map<number, number>(); // per clip start, in seconds
   const notes: string[] = [];
   const t0c = performance.now();
@@ -199,30 +157,16 @@ for (const [ci, c] of CONDS.entries()) {
     const x = to8k(o.x, SR);
     const judge = new Judge();
     let got: number | null = null, when = 0, last: Int32Array | null = null;
-    let prevM: { cand: number | null; score: number; t: number } | null = null; // the try before, for JUDGELOG
-    const trail: { lead: boolean; cand: boolean; ok: boolean; err: number; s: string }[] = []; // PLACE
     for (const t of [...TRIES, ...EXTRA]) {
-      if (t > 12 && !judge.promising && !LONG) break;
-      if (t > 12) judge.extend();
+      if (t > 16 && !judge.promising && !LONG) break;
       const pk = await analyze(x.subarray(0, t * 8000), undefined, FP.queryPerSecond);
       if (t === 12) last = pk;
       const t0 = performance.now();
       const m = vault.identify(pk);
       ms += performance.now() - t0;
       tries++;
-      const j = judge.next(m, 0);
-      if (process.env.CLIP) console.log(`  ${name.get(clip.id)} clip ${k} at ${((o.f - 1) * 100).toFixed(1)}%${o.lock ? ' lock' : ''}, ${t} s: id ${name.get(m.id ?? -1) ?? '-'} | cand ${name.get(m.cand ?? -1) ?? '-'} | lead ${name.get(m.lead ?? -1) ?? '-'} ${m.score}/${m.next} at ${m.at.toFixed(1)} s, ${((m.speed - 1) * 100).toFixed(2)}%${m.lock ? ' lock' : ''} -> ${j === null ? '-' : name.get(j)}`);
-      if (process.env.JUDGELOG && j !== null && prevM) {
-        const verdict = !clip.inside ? 'FALSE' : j === clip.id ? 'ok' : 'WRONG';
-        const kind = m.id !== null ? 'sure' : 'confirm';
-        console.log(`  ${kind} ${verdict} ${prevM.score}->${m.score} (+${m.score - prevM.score}) next ${m.next} rival ${m.rival ?? '-'} at ${prevM.t}->${t} s, ${((m.speed - 1) * 100).toFixed(2)}%${m.lock ? ' lock' : ''} | ${makeup(pk, m)}`);
-      }
-      prevM = { cand: m.cand, score: m.score, t };
-      if (process.env.PLACE) {
-        const lead = m.lead === clip.id, err = m.at - clip.spot;
-        const ok = m.score >= MATCH.rivalMargin * Math.max(m.rival ?? m.next, 2);
-        trail.push({ lead, cand: m.cand === clip.id, ok, err, s: `${t}s ${lead ? `${m.score}/${m.next}/${m.rival}${m.cand === clip.id ? 'c' : ''} ${err >= 0 ? '+' : ''}${err.toFixed(1)}` : '-'}` });
-      }
+      const j = judge.next(m);
+      if (process.env.CLIP) console.log(`  ${name.get(clip.id)} clip ${k} at ${((o.f - 1) * 100).toFixed(1)}%${o.lock ? ' lock' : ''}, ${t} s: trust ${m.trust?.toFixed(1) ?? '-'} | lead ${name.get(m.lead ?? -1) ?? '-'} ${m.score}/${m.next} at ${m.at.toFixed(1)} s, ${((m.speed - 1) * 100).toFixed(2)}%${m.lock ? ' lock' : ''} -> ${j === null ? '-' : name.get(j)}`);
       if (j !== null) { got = j; when = t; break; }
     }
     if (process.env.CLIP && got !== null && got !== clip.id) {
@@ -246,20 +190,6 @@ for (const [ci, c] of CONDS.entries()) {
       continue;
     }
     if (!clip.inside || !last) continue;
-    if (process.env.PLACE) {
-      // Two tries in a row on the real track: candidates at different places; or at the right place but not candidates.
-      let k2: keyof typeof place = 'other';
-      for (let i = 1; i < trail.length; i++) {
-        const a = trail[i - 1], b = trail[i];
-        if (!a.lead || !b.lead) continue;
-        const near = Math.abs(a.err) < 0.6 && Math.abs(b.err) < 0.6;
-        if (a.cand && b.cand && Math.abs(a.err - b.err) > 0.6) k2 = 'place';
-        else if (a.cand && b.cand && (!a.ok || !b.ok) && k2 === 'other') k2 = 'rival';
-        else if (near && (!a.cand || !b.cand) && k2 === 'other') k2 = 'margin';
-      }
-      place[k2]++;
-      if (process.env.DEBUG) notes.push(`  ${k2}: ${name.get(clip.id)} from ${clip.spot} s | ${trail.map((x) => x.s).join(' | ')}`);
-    }
     // Why it was missed: the 12 s try again at the exact pitch or tempo (time only for key lock).
     const pk = o.lock ? retime(last, o.f) : stretch(last, o.f);
     const m = vault.query(landmarks(pk, FP.queryFan), MATCH.minScore + MATCH.pitchExtra);
@@ -269,9 +199,8 @@ for (const [ci, c] of CONDS.entries()) {
   }
   const line = `=== ${c.name}: found ${found}/${inN} (${Math.round((100 * found) / inN)}%, after ${(at / Math.max(1, found)).toFixed(1)} s), wrong ${wrong}, left out matched ${fp}/${outN} | missed: search ${why.search}, weak ${why.weak}, lost ${why.lost} | ${(ms / tries).toFixed(0)} ms per try, ${((performance.now() - t0c) / 1000).toFixed(0)} s`;
   console.log(line);
-  if (process.env.PLACE) console.log(`  two-try check on misses: ${JSON.stringify(place)}`);
   if (process.env.AT === 'intro') console.log('  found by start: ' + [...spotAll].map(([sp, n]) => `${sp} s ${spotFound.get(sp) ?? 0}/${n}`).join(', '));
   for (const n of notes) console.log(n);
   tally.push(line);
 }
-console.log(`(min score ${MATCH.minScore}, margin ${MATCH.margin}x; catalog +${MATCH.catalogExtra} and ${MATCH.catalogMargin}x; scans keep ${FP.queryPerSecond} peaks/s and ${FP.queryFan} pairs per peak)`);
+console.log(`(trust ${MATCH.trustMin}, listens on from ${MATCH.trustKeep}; scans keep ${FP.queryPerSecond} peaks/s and ${FP.queryFan} pairs per peak)`);

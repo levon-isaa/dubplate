@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Easing, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Avatar, Btn, Check, Chevron, Pill, Plus, Press, Row, Tag, TextBtn } from '../components/ui';
+import { DotArt, DotHero, Fade, seedOf } from '../components/Dots';
+import { Avatar, Btn, Check, Chevron, Pill, Plus, Press, Tag, TextBtn } from '../components/ui';
 import { Sheet, SheetItem, sheetStyles } from '../components/Sheet';
 import { useReduceMotion } from '../components/motion';
-import { Track, dateName, dayOfMonth, dayOffset, joinable, plural, seen, weekday } from '../data';
+import { Track, dateName, dayOfMonth, dayOffset, joinable, monthOf, plural, seen, weekday } from '../data';
 import { eventItems, type EventItem } from '../derive';
 import { Ev, Ref, colorOf, evColor, faceOf, loadEvent, raUrl, useLive } from '../live';
 import { useFrame } from '../frame';
@@ -38,30 +39,66 @@ export function Flyer({ e, w = 48, h = 60, radius = 10 }: { e: Ev; w?: number; h
   );
 }
 
-// The flyer at the top of a night's page, at its own shape, glowing in the night's color.
+// The top of a night's page: the flyer from edge to edge, melting into the page, with the title on it.
 function FlyerHero({ e }: { e: Ev }) {
-  const { width } = useFrame();
-  const w = Math.round(Math.min(width * 0.58, 240));
+  const { width, headerH } = useFrame();
   const [ratio, setRatio] = useState(1.25);
+  const [broken, setBroken] = useState(false);
   useEffect(() => {
     if (!e.flyer) return;
-    Image.getSize(e.flyer, (iw, ih) => { if (iw && ih) setRatio(Math.min(1.5, Math.max(0.7, ih / iw))); }, () => {});
+    Image.getSize(e.flyer, (iw, ih) => { if (iw && ih) setRatio(Math.min(1.35, Math.max(0.95, ih / iw))); }, () => {});
   }, [e.flyer]);
-  const color = evColor(e.id);
-  const fw = e.flyer ? w : Math.round(w * 0.5);
-  const fh = e.flyer ? Math.round(w * ratio) : Math.round(w * 0.56);
+  const h = Math.round(width * ratio);
+  const art = !!e.flyer && !broken;
   return (
-    <View style={[st.hero, { shadowColor: color, borderRadius: 20 }]}>
-      <Flyer e={e} w={fw} h={fh} radius={20} />
+    <View style={{ height: art ? h : Math.round(width * 0.8) + headerH * 0.4, marginHorizontal: -20 }}>
+      {art
+        ? <Image source={{ uri: e.flyer }} style={st.fill} resizeMode="cover" onError={() => setBroken(true)} accessibilityElementsHidden importantForAccessibility="no" />
+        : <DotHero seed={seedOf(e.id)} color={evColor(e.id)} width={width} height={Math.round(width * 0.8) + headerH * 0.4} midY={headerH + width * 0.28} radius={width * 0.3} />}
+      <Fade key={h} from={0.42} solid={0.9} />
     </View>
+  );
+}
+
+// A night as a poster, with its name at the bottom. big: the whole width, for tonight.
+export function PosterCard({ e, kick, big }: { e: Ev; kick: string; big?: boolean }) {
+  const { push } = useStore();
+  const { width } = useFrame();
+  const [broken, setBroken] = useState(false);
+  const w = big ? width - 40 : (width - 52) / 2;
+  const h = big ? w * 1.28 : w * 1.3;
+  const tonight = dayOffset(e.date) === 0;
+  const who = e.artists.slice(0, 4).map((a) => a.name).join(', ');
+  return (
+    <Press onPress={() => push({ k: 'event', id: e.id })} sink={0.98} accessibilityRole="button" accessibilityLabel={`${e.title}, ${kick}${who ? `, ${who}` : ''}. Open.`} style={{ width: w }}>
+      <View style={[st.poster, { width: w, height: h }]}>
+        {e.flyer && !broken
+          ? <Image source={{ uri: e.flyer }} style={st.fill} resizeMode="cover" onError={() => setBroken(true)} />
+          : <DotArt seed={seedOf(e.id)} color={evColor(e.id)} size={Math.round(Math.max(w, h))} radius={0} />}
+        {big && <Fade from={e.title.length > 20 ? 0.24 : 0.34} solid={e.title.length > 20 ? 0.74 : 0.8} />}
+        {big && (
+          <View style={st.posterIn}>
+            <Text style={[st.posterK, tonight && { color: P.lime }]} numberOfLines={1}>{kick}</Text>
+            <Text style={[st.posterT, e.title.length > 20 && st.posterLong]} numberOfLines={3}>{e.title}</Text>
+            {who ? <Text style={st.posterS} numberOfLines={1}>{who}</Text> : null}
+          </View>
+        )}
+      </View>
+      {!big && (
+        <View style={st.posterUnder}>
+          <Text style={st.posterUT} numberOfLines={1}>{e.title}</Text>
+          <Text style={[T.small, tonight && { color: P.lime }]} numberOfLines={1}>{kick}</Text>
+        </View>
+      )}
+    </Press>
   );
 }
 
 // ---------- Rows ----------
 
-const kickOf = (e: Ev) => dateName(e.date).toUpperCase();
+const kickOf = (e: Ev) => dateName(e.date);
 
-// A night as a row: flyer, the date, the title, and a line under it.
+// A night as a line of an index: the date big on the left, then the title and a line under it.
 export function EventRow({ e, sub, badge, right }: { e: Ev; sub: string; badge?: string; right?: React.ReactNode }) {
   const { push } = useStore();
   const tonight = dayOffset(e.date) === 0;
@@ -73,14 +110,16 @@ export function EventRow({ e, sub, badge, right }: { e: Ev; sub: string; badge?:
       accessibilityLabel={`${e.title}, ${dateName(e.date)}, ${sub}${badge ? `, ${badge}` : ''}. Open.`}
       style={st.evRow}
     >
-      <Flyer e={e} />
+      <View style={st.evDate}>
+        <Text style={[st.evD, tonight && { color: P.lime }]}>{dayOfMonth(e.date)}</Text>
+        <Text style={st.evW}>{`${weekday(e.date)} ${monthOf(e.date)}`}</Text>
+      </View>
       <View style={{ flex: 1 }}>
-        <Text style={[st.evK, tonight && { color: P.lime }]}>{kickOf(e)}</Text>
         <Text style={st.evT} numberOfLines={2}>{e.title}</Text>
         <Text style={T.small} numberOfLines={1}>{sub}</Text>
         {badge ? <Text style={st.evB}>{badge}</Text> : null}
       </View>
-      {right ?? <Chevron dir="e" size={16} />}
+      {right}
     </Press>
   );
 }
@@ -115,7 +154,7 @@ export function LiveCard({ e }: { e: Ev }) {
       <Press onPress={() => push({ k: 'event', id: e.id })} sink={0.985} accessibilityRole="button" accessibilityLabel={`You're at ${e.title}, ${e.venue}. Open the night.`} style={st.liveTop}>
         <Flyer e={e} w={52} h={66} />
         <View style={{ flex: 1 }}>
-          <View style={st.liveKRow}><LiveDot /><Text style={st.liveK}>YOU'RE HERE</Text></View>
+          <View style={st.liveKRow}><LiveDot /><Text style={st.liveK}>You're here</Text></View>
           <Text style={st.liveT} numberOfLines={2}>{e.title}</Text>
           <Text style={T.small} numberOfLines={1}>{[e.venue, timeOf(e)].filter(Boolean).join(', ')}</Text>
         </View>
@@ -214,7 +253,7 @@ export function EventPage({ id }: { id: string }) {
 
   if (!e) {
     return (
-      <View style={st.center}>
+      <View style={st.missing}>
         <Text style={st.heroT}>{snap?.name ?? 'Night'}</Text>
         {snap ? <Text style={st.heroS}>{`${snap.venue}, ${snap.city}`}</Text> : null}
         <View style={st.status}>
@@ -237,10 +276,10 @@ export function EventPage({ id }: { id: string }) {
 
   return (
     <View>
-      <View style={st.center}>
-        <FlyerHero e={e} />
-        <Text style={[st.heroK, off === 0 && { color: P.lime }]}>{[kickOf(e), timeOf(e)].filter(Boolean).join(', ')}</Text>
-        <Text style={st.heroT} accessibilityRole="header" numberOfLines={3}>{e.title}</Text>
+      <FlyerHero e={e} />
+      <View style={st.head}>
+        <Text style={[st.heroK, off === 0 && { color: P.lime }]}>{[off === 0 ? 'Tonight' : kickOf(e), timeOf(e)].filter(Boolean).join(', ')}</Text>
+        <Text style={st.heroT} accessibilityRole="header" numberOfLines={4} adjustsFontSizeToFit minimumFontScale={0.6}>{e.title}</Text>
         <Text style={st.heroS}>{`${e.venue}, ${e.city}`}</Text>
         {e.going ? <Text style={[T.small, { marginTop: 4 }]}>{`${e.going} going on Resident Advisor`}</Text> : null}
       </View>
@@ -249,17 +288,18 @@ export function EventPage({ id }: { id: string }) {
       <Text style={T.lbl} accessibilityRole="header">Lineup</Text>
       {here && <Text style={[T.small, { marginBottom: 4 }]}>Mark who's playing now, and your scans count for their set.</Text>}
       {e.artists.map((a) => (
-        <Row
-          key={a.id}
-          title={a.name}
-          a11y={`${a.name}. Open artist.`}
-          onPress={() => push({ k: 'artist', id: a.id, name: a.name })}
-          art={<Avatar name={a.name} color={colorOf(a.id, a.name)} image={faceOf(L, a.name)} />}
-          right={here ? <OnNow who={a} /> : <Chevron dir="e" size={16} />}
-        />
+        <View key={a.id} style={st.name}>
+          <Press style={{ flex: 1 }} sink={0.985} onPress={() => push({ k: 'artist', id: a.id, name: a.name })} accessibilityRole="button" accessibilityLabel={`${a.name}. Open artist.`}>
+            <Text style={st.nameT} numberOfLines={2}>{a.name}</Text>
+          </Press>
+          {here ? <OnNow who={a} /> : <Chevron dir="e" size={16} />}
+        </View>
       ))}
       {(e.extra ?? []).map((n) => (
-        <Row key={n} title={n} a11y={n} art={<Avatar name={n} color={colorOf('', n)} />} right={here ? <OnNow who={{ id: '', name: n }} /> : undefined} />
+        <View key={n} style={st.name}>
+          <Text style={[st.nameT, { flex: 1 }]} numberOfLines={2}>{n}</Text>
+          {here ? <OnNow who={{ id: '', name: n }} /> : null}
+        </View>
       ))}
       {!e.full && L.busy > 0 && <ActivityIndicator color={C.sub} style={{ marginTop: 12 }} />}
       {e.full && !e.artists.length && !(e.extra ?? []).length && <Text style={T.sub}>The lineup is not listed yet.</Text>}
@@ -334,24 +374,36 @@ function ItemRow({ it, t }: { it: EventItem; t: Track | null }) {
 
 const st = StyleSheet.create({
   fill: { width: '100%', height: '100%' },
-  flyer: { overflow: 'hidden', borderWidth: 1, borderColor: C.line },
-  date: { borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  flyer: { overflow: 'hidden' },
+  date: { borderWidth: 0, alignItems: 'center', justifyContent: 'center' },
   dateW: { fontFamily: F.xb, letterSpacing: 0.8 },
   dateD: { fontFamily: F.xb, letterSpacing: -0.5, color: C.text },
-  hero: { shadowOpacity: 0.55, shadowRadius: 40, shadowOffset: { width: 0, height: 10 }, backgroundColor: C.bg },
-  center: { alignItems: 'center', paddingTop: 4 },
-  heroK: { fontFamily: F.xb, fontSize: 12, letterSpacing: 1, color: C.sub, marginTop: 24, textAlign: 'center' },
-  heroT: { fontFamily: F.xb, fontSize: 28, lineHeight: 32, letterSpacing: -0.8, color: C.text, textAlign: 'center', marginTop: 8 },
-  heroS: { fontFamily: F.b, fontSize: 16, color: C.sub, textAlign: 'center', marginTop: 4 },
+  head: { marginTop: -96 },
+  missing: { paddingTop: 130 },
+  heroK: { fontFamily: F.b, fontSize: 15, color: C.sub },
+  heroT: { fontFamily: F.xb, fontSize: 46, lineHeight: 47, letterSpacing: -2.1, color: C.text, marginTop: 4 },
+  heroS: { fontFamily: F.b, fontSize: 17, color: C.text, marginTop: 8 },
+  poster: { borderRadius: 28, overflow: 'hidden', backgroundColor: C.art },
+  posterIn: { position: 'absolute', left: 20, right: 20, bottom: 20 },
+  posterK: { fontFamily: F.b, fontSize: 14, color: C.text },
+  posterT: { fontFamily: F.xb, fontSize: 32, lineHeight: 34, letterSpacing: -1.3, color: C.text, marginTop: 3 },
+  posterLong: { fontSize: 27, lineHeight: 29, letterSpacing: -1.1 },
+  posterS: { fontFamily: F.sb, fontSize: 14, color: C.sub, marginTop: 6 },
+  posterUnder: { paddingTop: 9, paddingBottom: 8 },
+  posterUT: { fontFamily: F.b, fontSize: 16, letterSpacing: -0.2, color: C.text },
+  name: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  nameT: { fontFamily: F.xb, fontSize: 27, lineHeight: 31, letterSpacing: -1, color: C.text },
   status: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16 },
-  evRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
-  evK: { fontFamily: F.xb, fontSize: 11, letterSpacing: 0.8, color: C.sub },
-  evT: { fontFamily: F.b, fontSize: 16, lineHeight: 21, color: C.text, marginTop: 2 },
+  evRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  evDate: { width: 56 },
+  evD: { fontFamily: F.xb, fontSize: 30, lineHeight: 32, letterSpacing: -1.3, color: C.text },
+  evW: { fontFamily: F.sb, fontSize: 12, color: C.sub },
+  evT: { fontFamily: F.b, fontSize: 17, lineHeight: 21, letterSpacing: -0.2, color: C.text, marginBottom: 1 },
   evB: { fontFamily: F.b, fontSize: 13, color: P.coral, marginTop: 3 },
-  live: { borderRadius: 24, padding: 12, marginTop: 18, backgroundColor: alpha(P.lime, 0.08), borderWidth: 1, borderColor: alpha(P.lime, 0.3) },
+  live: { borderRadius: 28, padding: 12, marginTop: 12, marginBottom: 14, backgroundColor: alpha(P.lime, 0.13) },
   liveTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   liveKRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  liveK: { fontFamily: F.xb, fontSize: 11, letterSpacing: 0.8, color: P.lime },
+  liveK: { fontFamily: F.b, fontSize: 13, color: P.lime },
   liveT: { fontFamily: F.xb, fontSize: 18, lineHeight: 22, letterSpacing: -0.4, color: C.text, marginTop: 3 },
   onNowBtn: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, marginTop: 12, paddingHorizontal: 14, borderRadius: 16, backgroundColor: C.glassHi },
   onNowL: { fontFamily: F.sb, fontSize: 13, color: C.sub },
@@ -366,12 +418,12 @@ const st = StyleSheet.create({
   tick: { width: 24, height: 24, borderRadius: 12, backgroundColor: P.lime, alignItems: 'center', justifyContent: 'center' },
   onNow: { height: 24, paddingHorizontal: 9, borderRadius: 12, backgroundColor: P.lime, justifyContent: 'center' },
   onNowT: { fontFamily: F.xb, fontSize: 10, letterSpacing: 0.6, color: P.ink },
-  inRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line },
+  inRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 18, backgroundColor: C.glass },
   inT: { flex: 1, fontFamily: F.sb, fontSize: 15, color: C.text },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
   at: { width: 44, fontFamily: F.xb, fontSize: 14, color: C.sub },
   rowT: { fontFamily: F.b, fontSize: 16, lineHeight: 21, color: C.text },
   plus: { width: 40, height: 40, borderRadius: 20, backgroundColor: P.lime, alignItems: 'center', justifyContent: 'center' },
-  plusOn: { backgroundColor: C.glassHi, borderWidth: 1, borderColor: C.lineHi },
+  plusOn: { backgroundColor: C.glassHi },
   source: { alignItems: 'center', gap: 2, marginTop: 26 },
 });

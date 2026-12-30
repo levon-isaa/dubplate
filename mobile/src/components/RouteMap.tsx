@@ -72,5 +72,5 @@ export function RouteMap({ data }: { data: Record<string, number> }) {
 }
 
 const st = StyleSheet.create({
-  box: { backgroundColor: TILE, borderRadius: 22, padding: 12, borderWidth: 1, borderColor: C.line },
+  box: { backgroundColor: TILE, borderRadius: 28, padding: 14 },
 });

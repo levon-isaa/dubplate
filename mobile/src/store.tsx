@@ -99,12 +99,12 @@ const fresh = (): Saved => ({
 
 const view = { mode: 'fan' as Mode, fanTab: 'scan' as FanTab, labTab: 'dash' as LabTab, stacks: {} as Record<string, Route[]>, scan: IDLE };
 
-// A scan listens for 12 seconds and tries to match at these points (in seconds of audio). While some track is still
+// A scan listens for 16 seconds and tries to match at these points (in seconds of audio). While some track is still
 // likely (Judge.promising), it keeps listening, up to 24 s: a track heard faintly (a loud room, a club, music on the
-// phone's own speaker, a sparse intro) can need it. Each try uses all the audio so far.
-const SCAN_TRIES = [4, 6, 8, 10, 12];
-const SCAN_EXTRA = [14, 16, 18, 20, 22, 24];
-const SCAN_SECONDS = 12;
+// phone's own speaker, a sparse intro) can need it. Each try uses all the audio so far. A silent scan ends at 12 s.
+const SCAN_TRIES = [4, 6, 8, 10, 12, 14, 16];
+const SCAN_EXTRA = [18, 20, 22, 24];
+const SCAN_SECONDS = 16;
 
 // Version 2 used made-up artists, labels, events and DJs. Their follows, check-ins, event scans and promos go;
 // the demo tracks become Förm's; scans, lists and uploads stay.
@@ -521,27 +521,23 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     AccessibilityInfo.announceForAccessibility('Listening');
     await vaultReady.current;
 
-    // Try to match as the audio comes in: at 4, 6, 8, 10 and 12 seconds, each time on all the audio so far (more
-    // audio, more hashes that line up; in a loud room that is what finds the track). A weaker match with a
-    // released catalog track needs two tries to agree (Judge); while a track is likely, keep trying up to 24 s.
+    // Try to match as the audio comes in: every 2 seconds from 4 s, each time on all the audio so far (more audio,
+    // more hashes that line up; in a loud room that is what finds the track). Judge says when a try is sure enough.
     const judge = new Judge();
     for (const sec of [...SCAN_TRIES, ...SCAN_EXTRA]) {
       if (sec > SCAN_SECONDS && !judge.promising) break;
-      if (sec > SCAN_SECONDS) judge.extend();
+      if (sec > 12 && capture.quiet) break;
       await waitFor(() => capture.seconds >= sec || token.current !== tk, sec * 1000 + 3000);
       if (token.current !== tk) return;
       if (sec === SCAN_TRIES[0]) scanRoute.current = audioRoute();
       if (capture.seconds < 3 || capture.quiet) continue;
-      // All the audio so far: up to 12 s, then all of it (a faint track keeps gaining hashes).
-      const win = Math.max(SCAN_SECONDS, sec);
-      const start = Math.max(0, capture.seconds - win); // where the audio below starts
       const heard = capture.seconds; // seconds of audio this try uses
-      const pk = await analyze(capture.last(win), undefined, FP.queryPerSecond);
+      const pk = await analyze(capture.all(), undefined, FP.queryPerSecond);
       if (token.current !== tk) return;
       const t0 = Date.now();
       const m = vault.identify(pk);
       scanTries.current.push([Math.round(heard * 10) / 10, m.score, m.next, m.cand !== null ? 1 : 0, m.id !== null ? 1 : 0, Date.now() - t0]);
-      const id = judge.next(m, start);
+      const id = judge.next(m);
       if (id !== null) { finish(tk, id, m.speed, null, false, undefined, m.lock); return; }
       await pause();
     }

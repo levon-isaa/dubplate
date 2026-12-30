@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Arrow, Art, Avatar, Btn, Card, Check, Pill, Plus, Press, Row, ScreenTitle, Stats, Tag, Title } from '../components/ui';
+import { Arrow, Art, Avatar, Btn, Card, Check, Press, Row, ScreenTitle, Stats, Tag, Title } from '../components/ui';
 import { LABEL, Promo, dateName, plural, shapeOf, statusColor } from '../data';
 import { promoDjs, promoSupport } from '../derive';
 import { colorOf, faceOf, useLive } from '../live';
@@ -30,10 +30,10 @@ export function LabPromos() {
             onPress={() => push({ k: 'promo', id: p.id })}
             accessibilityRole="button"
             accessibilityLabel={`${t.title}, sent ${p.sent} to ${plural(p.djs.length, 'DJ')}. ${playing} playing it, ${plural(scans, 'fan scan')}. Open.`}
-            style={st.card}
+            style={st.item}
           >
             <View style={st.top}>
-              <Art shape={shapeOf(t.id)} bg={statusColor(t)} size={52} />
+              <Art shape={shapeOf(t.id)} bg={statusColor(t)} size={72} />
               <View style={{ flex: 1 }}>
                 <Text style={st.t} numberOfLines={1}>{t.title}</Text>
                 <Text style={T.small}>{`Sent ${p.sent} to ${plural(p.djs.length, 'DJ')}`}</Text>
@@ -172,7 +172,7 @@ export function PromoNew({ track }: { track?: number }) {
 }
 
 const st = StyleSheet.create({
-  card: { borderRadius: 24, padding: 16, marginTop: 12, backgroundColor: TILE, borderWidth: 1, borderColor: C.line },
+  item: { paddingVertical: 18, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
   top: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   t: { fontFamily: F.b, fontSize: 17, color: C.text },
   meter: { flexDirection: 'row', gap: 4, marginTop: 14 },
@@ -180,7 +180,7 @@ const st = StyleSheet.create({
   segOn: { backgroundColor: P.lime, shadowColor: P.lime, shadowOpacity: 0.7, shadowRadius: 6, shadowOffset: { width: 0, height: 0 } },
   meta: { fontFamily: F.sb, fontSize: 13, color: C.sub, marginTop: 8 },
   n: { fontFamily: F.xb, fontSize: 20, letterSpacing: -0.5, color: C.text },
-  opt: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, padding: 10, backgroundColor: TILE, borderWidth: 1.5, borderColor: C.line },
+  opt: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, padding: 10, backgroundColor: TILE, borderWidth: 1.5, borderColor: 'transparent' },
   optOn: { borderColor: alpha(P.lime, 0.7), backgroundColor: alpha(P.lime, 0.08) },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, borderRadius: 999, backgroundColor: TILE, borderWidth: 1, borderColor: C.line },

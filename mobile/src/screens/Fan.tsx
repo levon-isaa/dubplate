@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, LayoutAnimation, Platform, Pressable, ScrollView, Settings, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, LayoutAnimation, Platform, Pressable, Settings, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Dither } from '../components/Dither';
+import { DotHero, SECRET, UNKNOWN } from '../components/Dots';
 import { Glass } from '../components/Glass';
 import { Logo } from '../components/Logo';
-import { Arrow, Art, Btn, Bullet, Check, Chevron, Chips, Press, Row, ScreenTitle, Tag, TextBtn, cardTone } from '../components/ui';
+import { Art, Btn, Check, Chevron, Chips, Press, ScreenTitle } from '../components/ui';
 import { FeedItem, Track, agoName, coverOf, dayOffset, fans, plural, seen, seenColor, shapeOf } from '../data';
 import { followedNews } from '../derive';
 import { cityEvents, nearness, useLive } from '../live';
@@ -17,7 +18,7 @@ import { testPlay, testStop } from '../audio/shazam';
 import { testTap } from '../audio/capture';
 import { wav16 } from '../engine/synth';
 import { Directory, File, Paths } from 'expo-file-system';
-import { C, F, P, T, TILE } from '../theme';
+import { C, F, P, T } from '../theme';
 import { LineupSheet, LiveDot } from './Events';
 
 // ---------- Scan ----------
@@ -116,14 +117,14 @@ export function FanScan() {
   const hitColor = seenColor[v];
   const status = mode === 'hit'
     ? (s.scan.vibe ? 'Not techno' : v === 'none' ? 'No match yet' : v === 'out' ? 'Out now' : v === 'secret' ? 'Secret ID' : 'Got it')
-    : listening ? (secs < 4 ? 'Listening' : secs < 13 ? 'Matching' : 'Still listening') : 'Tap to ID';
+    : listening ? (secs < 4 ? 'Listening' : secs < 17 ? 'Matching' : 'Still listening') : 'Tap to ID';
 
   // The halftone fills the whole screen, unbroken, and the middle of it is the button.
   // Text sits on Liquid Glass, so the dots bend and blur underneath and the words stay readable.
   // Not techno: the dots spell it, so the caption does not say it twice.
   const caption = mode === 'hit'
     ? (s.scan.vibe ? 'WRONG DOOR' : v === 'none' ? 'NO MATCH YET' : v === 'out' ? 'OUT NOW' : v === 'secret' ? 'SECRET ID' : 'UNRELEASED ID')
-    : listening ? (secs < 4 ? 'LISTENING' : secs < 13 ? 'MATCHING' : 'STILL LISTENING') : 'TAP TO ID';
+    : listening ? (secs < 4 ? 'LISTENING' : secs < 17 ? 'MATCHING' : 'STILL LISTENING') : 'TAP TO ID';
   return (
     <View style={[st.scan, { minHeight: body }]}>
       <View style={[st.fill, { left: -PAGE_X, top: -top, width, height }]} pointerEvents="none">
@@ -170,15 +171,16 @@ export function FanScan() {
   );
 }
 
-// A thin lime line along the bottom of the caption's glass box that fills over the first 12 seconds of listening.
+const SCAN_MS = 16000; // SCAN_SECONDS in store.tsx
+// A thin lime line along the bottom of the caption's glass box that fills over the first 16 seconds of listening.
 function Progress({ on, started }: { on: boolean; started: number }) {
   const [w, setW] = useState(0);
   const x = useRef(new Animated.Value(0)).current;
   const o = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (!on || !w) { Animated.timing(o, { toValue: 0, duration: 160, useNativeDriver: true }).start(); return; }
-    const left = Math.max(0, 12000 - (Date.now() - started));
-    x.setValue(-w * (left / 12000));
+    const left = Math.max(0, SCAN_MS - (Date.now() - started));
+    x.setValue(-w * (left / SCAN_MS));
     Animated.timing(o, { toValue: 1, duration: 200, useNativeDriver: true }).start();
     const a = Animated.timing(x, { toValue: 0, duration: left, easing: Easing.linear, useNativeDriver: true });
     a.start();
@@ -258,7 +260,7 @@ function LastId() {
       accessibilityLabel={`Last ID, ${h.time}: ${name}. Open`}
     >
       <Glass radius={21} />
-      <Art shape={!known ? 4 : v === 'secret' ? 2 : shapeOf(known.id)} bg={seenColor[v]} size={26} radius={8} image={coverOf(known)} />
+      <Art shape={!known ? UNKNOWN : v === 'secret' ? SECRET : shapeOf(known.id)} bg={seenColor[v]} size={26} radius={8} image={coverOf(known)} />
       <Text style={st.lastT} numberOfLines={1}>{name}</Text>
       <Text style={st.lastK}>{h.time}</Text>
     </Press>
@@ -281,65 +283,51 @@ function Result() {
     // Clearly not techno (rap, singing, a guitar band, people talking): a joke. Nothing is kept for later.
     const j = joke(s.scan.vibe, s.scan.k);
     return (
-      <View style={st.res}>
-        <ResultHero color={seenColor.none} mark={j.mark} kicker="NOT TECHNO" title={j.title} text={`${j.text}\nThis scan was not kept for later checks.`} />
-        <ScanAgain />
-        <TextBtn label="Done" onPress={resetScan} hint="Back to Tap to ID" />
+      <View>
+        <ResultHero mark={j.mark} kicker="Not techno" title={j.title} text={`${j.text}\nThis scan was not kept for later checks.`} />
+        <ScanAgain onDone={resetScan} />
       </View>
     );
   }
   return (
-    <View style={st.res}>
+    <View>
       <ResultHero
-        color={seenColor.none}
-        kicker={quiet ? 'NOTHING HEARD' : 'NO MATCH YET'}
+        kicker={quiet ? 'Nothing heard' : 'No match yet'}
         title={quiet ? 'Too quiet to hear' : 'Not in the vault yet'}
         text={quiet
           ? 'The microphone picked up almost nothing. Hold the phone closer to the speakers, check that nothing covers the mic, and try again. This scan was not saved.'
           : 'We kept the fingerprint, never the audio. Each time a label adds a track, it gets checked again. If it matches, you get a notification and it shows up in My IDs. Playing it yourself? Skip past the intro and scan again: intros are often too sparse to match.'}
       />
-      <ScanAgain />
-      <TextBtn label="Done" onPress={resetScan} hint="Back to Tap to ID" />
+      <ScanAgain onDone={resetScan} />
     </View>
   );
 }
 
-// The top of a result: big art glowing in the color of what fans see, a colored label, the title and who made it.
-export function ResultHero({ shape, color, kicker, title, sub, tag, text, small, image, mark = '?' }: {
-  shape?: number; color: string; kicker: string; title: string; sub?: string; tag?: React.ReactNode; text?: string; small?: boolean; image?: string;
-  mark?: string; // on the tile when there is no art
-}) {
-  const { width } = useFrame();
-  const size = Math.round(small ? Math.min(width * 0.34, 136) : Math.min(width * 0.46, 190));
-  const r = size * 0.22;
+// The top of a scan with no ID: a field of specks with a mark in it, then a big title and what happens next.
+function ResultHero({ kicker, title, text, mark }: { kicker: string; title: string; text: string; mark?: string }) {
+  const { width, height } = useFrame();
+  const h = Math.round(Math.min(width * 0.62, height * 0.27));
   return (
-    <View style={st.res}>
-      {shape === undefined ? (
-        <View style={[st.qArt, { width: size, height: size, borderRadius: r }]}>
-          <Text style={[st.qMark, { fontSize: size * (mark.length > 1 ? 0.26 : 0.42) }]} accessible={false}>{mark}</Text>
-        </View>
-      ) : (
-        <View style={[st.resArt, { width: size, height: size, borderRadius: r, backgroundColor: color, shadowColor: color }]}>
-          <Art shape={shape} bg={color} size={size} radius={r} image={image} />
-        </View>
-      )}
-      <Text style={[st.resK, { color }]}>{kicker}</Text>
-      <Text style={st.resT} accessibilityRole="header" numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>{title}</Text>
-      {sub ? <Text style={[st.resS, { color }]} numberOfLines={1}>{sub}</Text> : null}
-      {tag ? <View style={st.resTag}>{tag}</View> : null}
-      {text ? <Text style={st.resX}>{text}</Text> : null}
+    <View>
+      <View style={[st.field, { height: h }]}>
+        <DotHero seed={UNKNOWN} color={seenColor.none} width={width} height={h} midY={h / 2} radius={h * 0.8} />
+        {mark ? <Text style={st.mark} accessible={false} numberOfLines={1} adjustsFontSizeToFit>{mark}</Text> : null}
+      </View>
+      <Text style={st.resK}>{kicker}</Text>
+      <Text style={st.resT} accessibilityRole="header" numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.7}>{title}</Text>
+      <Text style={st.resX}>{text}</Text>
     </View>
   );
 }
 
-// "Scan again": the logo (the dot sphere) and the words. onPress defaults to starting a scan.
-export function ScanAgain({ onPress }: { onPress?: () => void }) {
+// "Scan again" with the logo (the dot sphere), and a quiet Done next to it.
+function ScanAgain({ onDone }: { onDone: () => void }) {
   const { scan } = useStore();
   return (
-    <Press style={st.again} onPress={onPress ?? scan} haptic accessibilityRole="button" accessibilityLabel="Scan again">
-      <Logo size={22} />
-      <Text style={st.againT}>Scan again</Text>
-    </Press>
+    <View style={st.againRow}>
+      <Btn style={st.again} icon={<Logo size={22} color={P.ink} />} label="Scan again" onPress={scan} />
+      <Btn kind="tile" style={st.done} label="Done" hint="Back to Tap to ID" onPress={onDone} />
+    </View>
   );
 }
 
@@ -366,6 +354,7 @@ export function FanIds() {
   const { s, byId, push } = useStore();
   const [filter, setFilter] = useState<'all' | Status>('all');
   const [openLook, setOpenLook] = useState(false);
+  const side = Math.floor((useFrame().width - 52) / 2); // two covers in a row
   const bs = badges(s.hist, s.checkins, byId);
   const got = bs.filter((b) => b.have >= b.need).length;
   const next = bs.filter((b) => b.have < b.need).sort((a, b) => b.have / b.need - a.have / a.need)[0];
@@ -390,35 +379,52 @@ export function FanIds() {
   const group = filter === 'all';
   const looking = shown.filter((r) => r.status === 'looking');
 
-  const rowOf2 = ({ h, n, late, status }: typeof rows[number]) => {
+  // What an ID says about itself: its name, who made it and its status with the status color.
+  const infoOf = ({ h, n, late, status }: typeof rows[number]) => {
     const t = byId(h.id);
     const v = seen(t);
     const known = v !== 'none' && t ? t : null;
     const name = !known ? 'Unknown track' : v === 'secret' ? 'Secret ID' : known.title;
     const by = !known ? "We'll tell you if it's found" : v === 'secret' ? known.label : known.artist;
     const onList = !!known && s.joined.includes(known.id);
-    const [tag, color] = status === 'looking' ? ['Looking', TILE]
+    const [tag, color] = status === 'looking' ? ['Looking', P.grey]
       : status === 'out' ? ['Out now', P.yellow]
       : late ? ['Found', P.lime]
       : v === 'secret' ? ['Secret', P.lilac]
       : ['Unreleased', P.coral];
-    const where = (h.event && s.evs[h.event]?.name) || h.city;
+    const a11y = `${name}, ${by}, ${n > 1 ? `scanned ${n} times, last at` : 'scanned at'} ${h.time}, ${tag}${onList ? ', on the release list' : ''}`;
+    return { known, v, name, by, onList, tag, color, a11y, where: (h.event && s.evs[h.event]?.name) || h.city };
+  };
+  const tile = (row: typeof rows[number]) => {
+    const { known, v, name, by, onList, tag, color, a11y } = infoOf(row);
+    if (!known) return null;
     return (
-      <Row
-        key={h.k}
-        title={name}
-        sub={`${!known ? h.time : by}${where ? `, ${where}` : ''}${n > 1 ? `, ${n} scans` : ''}`}
-        a11y={`${name}, ${by}, ${n > 1 ? `scanned ${n} times, last at` : 'scanned at'} ${h.time}, ${tag}${onList ? ', on the release list' : ''}`}
-        onPress={known ? () => push({ k: 'track', id: known.id }) : undefined}
-        art={<Art shape={!known ? 4 : v === 'secret' ? 2 : shapeOf(known.id)} bg={seenColor[v]} size={48} image={coverOf(known)} />}
-        right={<View style={st.tagCol}><Tag label={tag} color={color} />{onList ? <Text style={st.onList}>On the list</Text> : null}</View>}
-      />
+      <Press key={row.h.k} onPress={() => push({ k: 'track', id: known.id })} sink={0.97} accessibilityRole="button" accessibilityLabel={`${a11y}. Open`} style={{ width: side }}>
+        <Art shape={v === 'secret' ? SECRET : shapeOf(known.id)} bg={seenColor[v]} size={side} radius={24} image={coverOf(known, true)} />
+        <Text style={st.tileT} numberOfLines={1}>{name}</Text>
+        <Text style={T.small} numberOfLines={1}>{by}</Text>
+        <View style={st.tileS}>
+          <View style={[st.tileDot, { backgroundColor: color }]} />
+          <Text style={st.tileK} numberOfLines={1}>{onList ? `${tag}, on the list` : tag}</Text>
+        </View>
+      </Press>
     );
   };
+  // A scan with no match has no picture: a line with its time and place.
+  const line = (row: typeof rows[number]) => {
+    const { name, a11y, where } = infoOf(row);
+    return (
+      <View key={row.h.k} style={st.look} accessible accessibilityLabel={a11y}>
+        <Text style={st.lookAt}>{row.h.time}</Text>
+        <Text style={st.lookT} numberOfLines={1}>{where || name}</Text>
+      </View>
+    );
+  };
+  const tiles = shown.filter((r) => r.status !== 'looking');
 
   return (
     <View>
-            {rows.length > 0 && (
+      {rows.length > 0 && (
         <Chips
           items={[['all', 'All', rows.length], ['waiting', 'Waiting', count('waiting')], ['out', 'Out', count('out')], ['looking', 'Looking', count('looking')]]}
           value={filter}
@@ -426,45 +432,50 @@ export function FanIds() {
         />
       )}
 
-      {filter === 'all' && news.length > 0 && (
-        <View style={st.news}>
-          <Text style={st.newsK}>FROM WHO YOU FOLLOW</Text>
-          {news.map((f) => <NewsRow key={f.k} f={f} />)}
-        </View>
-      )}
-
       {rows.length === 0 ? (
         <Text style={T.empty}>Your IDs land here. Go to Scan and tap anywhere while a track plays.</Text>
       ) : (
-        <View style={{ marginTop: 6 }}>
-          {(group ? shown.filter((r) => r.status !== 'looking') : shown).map(rowOf2)}
+        <>
+          {tiles.length > 0 && <View style={st.grid}>{tiles.map(tile)}</View>}
           {group && looking.length > 0 && (
-            <>
-              <Row
-                title="Still looking"
-                sub="Checked again on every upload"
-                a11y={`Still looking: ${plural(looking.length, 'scan')} not matched yet. ${openLook ? 'Hide' : 'Show'} them`}
-                onPress={() => {
-                  Haptics.selectionAsync().catch(() => {});
-                  LayoutAnimation.configureNext(LayoutAnimation.create(220, 'easeInEaseOut', 'opacity'));
-                  setOpenLook(!openLook);
-                }}
-                art={<Art shape={4} bg={seenColor.none} size={48} />}
-                right={<View style={st.lookR}><Text style={st.lookN}>{looking.length}</Text><Chevron dir={openLook ? 's' : 'e'} size={16} /></View>}
-              />
-              {openLook && looking.map(rowOf2)}
-            </>
+            <Press
+              onPress={() => {
+                Haptics.selectionAsync().catch(() => {});
+                LayoutAnimation.configureNext(LayoutAnimation.create(220, 'easeInEaseOut', 'opacity'));
+                setOpenLook(!openLook);
+              }}
+              sink={0.985}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: openLook }}
+              accessibilityLabel={`Still looking: ${plural(looking.length, 'scan')} not matched yet. ${openLook ? 'Hide' : 'Show'} them`}
+              style={st.bigRow}
+            >
+              <View style={{ flex: 1 }}>
+                <Text style={st.bigRowT}>Still looking</Text>
+                <Text style={T.small}>Checked again on every upload</Text>
+              </View>
+              <Text style={st.bigRowN}>{looking.length}</Text>
+              <Chevron dir={openLook ? 's' : 'e'} size={16} />
+            </Press>
           )}
+          {(!group || openLook) && looking.map(line)}
           {shown.length === 0 && <Text style={T.empty}>Nothing here.</Text>}
-        </View>
+        </>
       )}
 
-      <Press onPress={() => push({ k: 'badges' })} sink={0.98} accessibilityRole="button" accessibilityLabel={`Badges, ${got} of ${bs.length}.${next ? ` Next: ${next.name}.` : ''} Open`} style={st.badgeBar}>
-        <Bullet label={`${got}/${bs.length}`} color={got ? P.lime : P.ink} size={40} />
+      {filter === 'all' && news.length > 0 && (
+        <>
+          <Text style={T.lbl} accessibilityRole="header">New from who you follow</Text>
+          {news.map((f) => <NewsRow key={f.k} f={f} />)}
+        </>
+      )}
+
+      <Press onPress={() => push({ k: 'badges' })} sink={0.98} accessibilityRole="button" accessibilityLabel={`Badges, ${got} of ${bs.length}.${next ? ` Next: ${next.name}.` : ''} Open`} style={[st.bigRow, group && looking.length > 0 ? st.bigRowNext : null]}>
         <View style={{ flex: 1 }}>
-          <Text style={st.badgeBarT}>Badges</Text>
+          <Text style={st.bigRowT}>Badges</Text>
           <Text style={T.small} numberOfLines={1}>{next ? `Next: ${next.name}, ${next.have} of ${next.need}` : 'You have them all'}</Text>
         </View>
+        <Text style={[st.bigRowN, got > 0 && { color: P.lime }]}>{`${got}/${bs.length}`}</Text>
         <Chevron dir="e" size={16} />
       </Press>
     </View>
@@ -482,7 +493,7 @@ function NewsRow({ f }: { f: FeedItem }) {
   const line = out ? `${t.title} is out` : v === 'secret' ? 'A new secret ID' : `New ID: ${t.title}`;
   return (
     <Press onPress={() => push({ k: 'track', id: t.id })} sink={0.98} accessibilityRole="button" accessibilityLabel={`${who}. ${line}. Open`} style={st.newsRow}>
-      <Art shape={v === 'secret' ? 2 : shapeOf(t.id)} bg={out ? P.yellow : seenColor[v]} size={36} radius={10} image={coverOf(t)} />
+      <Art shape={v === 'secret' ? SECRET : shapeOf(t.id)} bg={out ? P.yellow : seenColor[v]} size={56} image={coverOf(t)} />
       <View style={{ flex: 1 }}>
         <Text style={st.newsT} numberOfLines={1}>{who}</Text>
         <Text style={T.small} numberOfLines={1}>{`${line}${f.at ? `, ${sinceName(f.at)}` : ''}`}</Text>
@@ -509,14 +520,22 @@ export function BadgesPage() {
   return (
     <View>
       <ScreenTitle title="Badges" sub={`${got} of ${bs.length}. They come from scanning, going out and finding IDs early.`} />
-      <View style={st.badgeGrid}>
+      <View style={st.badgeList}>
         {bs.map((b) => {
           const done = b.have >= b.need;
           return (
-            <View key={b.key} style={[st.badge, done && cardTone(b.color)]} accessible accessibilityLabel={`${b.name}: ${b.how}. ${done ? 'Earned' : `${b.have} of ${b.need}`}`}>
-              <Bullet label={done ? undefined : `${b.have}/${b.need}`} icon={done ? <Check size={20} color={P.ink} /> : undefined} color={done ? b.color : P.ink} size={40} />
-              <Text style={st.badgeT} numberOfLines={1}>{b.name}</Text>
-              <Text style={T.small} numberOfLines={3}>{b.how}</Text>
+            <View key={b.key} style={st.badge} accessible accessibilityLabel={`${b.name}: ${b.how}. ${done ? 'Earned' : `${b.have} of ${b.need}`}`}>
+              <View style={{ flex: 1 }}>
+                <Text style={[st.bigRowT, done && { color: b.color }]} numberOfLines={1}>{b.name}</Text>
+                <Text style={T.small} numberOfLines={2}>{b.how}</Text>
+              </View>
+              {done ? <Check size={24} color={b.color} /> : (
+                <View style={st.badgeDots}>
+                  {Array.from({ length: b.need }, (_, i) => (
+                    <View key={i} style={[st.badgeDot, i < b.have && { backgroundColor: b.color }]} />
+                  ))}
+                </View>
+              )}
             </View>
           );
         })}
@@ -558,28 +577,30 @@ const st = StyleSheet.create({
   stopT: { fontFamily: F.b, fontSize: 14, color: C.text },
   lastT: { fontFamily: F.b, fontSize: 14, color: C.text, flexShrink: 1 },
   lastK: { fontFamily: F.sb, fontSize: 13, color: C.sub },
-  res: { alignItems: 'center', paddingTop: 8 },
-  resArt: { shadowOpacity: 0.55, shadowRadius: 44, shadowOffset: { width: 0, height: 10 } },
-  qArt: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#18181c', borderWidth: 1, borderColor: C.lineHi },
-  qMark: { fontFamily: F.xb, color: C.sub },
-  resK: { fontFamily: F.xb, fontSize: 12, letterSpacing: 1, marginTop: 26 },
-  resT: { fontFamily: F.xb, fontSize: 32, lineHeight: 36, letterSpacing: -1, color: C.text, textAlign: 'center', marginTop: 8 },
-  resS: { fontFamily: F.xb, fontSize: 20, letterSpacing: -0.4, marginTop: 4, textAlign: 'center' },
-  resTag: { marginTop: 14, flexDirection: 'row' },
-  resX: { fontFamily: F.r, fontSize: 15, lineHeight: 21, color: C.sub, textAlign: 'center', marginTop: 12, marginBottom: 6, paddingHorizontal: 6 },
-  again: { flexDirection: 'row', alignItems: 'center', gap: 10, height: 46, paddingLeft: 14, paddingRight: 20, borderRadius: 999, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line, marginTop: 22 },
-  againT: { fontFamily: F.b, fontSize: 15, color: C.text },
-  tagCol: { alignItems: 'flex-end', gap: 4 },
-  lookR: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  lookN: { fontFamily: F.xb, fontSize: 17, color: C.sub },
-  onList: { fontFamily: F.sb, fontSize: 11, color: C.sub },
-  news: { marginTop: 16, padding: 12, paddingBottom: 4, borderRadius: 22, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line },
-  newsK: { fontFamily: F.xb, fontSize: 11, letterSpacing: 0.8, color: C.sub, marginBottom: 4, marginLeft: 2 },
-  newsRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
-  newsT: { fontFamily: F.b, fontSize: 15, color: C.text },
-  badgeBar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 24, padding: 12, paddingRight: 16, borderRadius: 22, backgroundColor: C.glass, borderWidth: 1, borderColor: C.line },
-  badgeBarT: { fontFamily: F.b, fontSize: 16, color: C.text },
-  badgeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 18 },
-  badge: { width: '48%', flexGrow: 1, gap: 6, borderRadius: 22, padding: 14, backgroundColor: TILE, borderWidth: 1, borderColor: C.line },
-  badgeT: { fontFamily: F.b, fontSize: 15, color: C.text, marginTop: 4 },
+  field: { marginHorizontal: -20, alignItems: 'center', justifyContent: 'center' },
+  mark: { fontFamily: F.xb, fontSize: 84, letterSpacing: -3, color: C.text, paddingHorizontal: 24 },
+  resK: { fontFamily: F.b, fontSize: 15, color: C.sub, marginTop: 10 },
+  resT: { fontFamily: F.xb, fontSize: 44, lineHeight: 45, letterSpacing: -2, color: C.text, marginTop: 4 },
+  resX: { fontFamily: F.r, fontSize: 16, lineHeight: 22, color: C.sub, marginTop: 14 },
+  againRow: { flexDirection: 'row', gap: 8, marginTop: 24 },
+  again: { flex: 1, marginTop: 0 },
+  done: { marginTop: 0, paddingHorizontal: 26 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 24, marginTop: 8 },
+  tileT: { fontFamily: F.b, fontSize: 17, lineHeight: 21, letterSpacing: -0.2, color: C.text, marginTop: 10 },
+  tileS: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
+  tileDot: { width: 7, height: 7, borderRadius: 4 },
+  tileK: { fontFamily: F.sb, fontSize: 13, lineHeight: 18, color: C.sub, flexShrink: 1 },
+  look: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 48, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  lookAt: { width: 56, fontFamily: F.xb, fontSize: 17, letterSpacing: -0.4, color: C.text },
+  lookT: { flex: 1, fontFamily: F.sb, fontSize: 15, color: C.sub },
+  bigRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 72, marginTop: 20, borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: C.lineHi },
+  bigRowNext: { marginTop: 0, borderTopWidth: 0 },
+  bigRowT: { fontFamily: F.xb, fontSize: 24, lineHeight: 28, letterSpacing: -0.8, color: C.text },
+  bigRowN: { fontFamily: F.xb, fontSize: 24, letterSpacing: -0.8, color: C.sub },
+  newsRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 8 },
+  newsT: { fontFamily: F.b, fontSize: 17, letterSpacing: -0.2, color: C.text },
+  badgeList: { marginTop: 24, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.lineHi },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 78, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  badgeDots: { flexDirection: 'row', gap: 6 },
+  badgeDot: { width: 11, height: 11, borderRadius: 6, backgroundColor: C.glassHi },
 });

@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Image, Linking, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RouteMap } from '../components/RouteMap';
-import { Arrow, Art, Avatar, Btn, Bullet, Check, Chevron, IconBtn, Pill, Plus, Press, Row, ShareIcon, Stats, Tag, TextBtn } from '../components/ui';
+import { DotHero, Fade, PhotoDots, SECRET, seedOf } from '../components/Dots';
+import { Glass } from '../components/Glass';
+import { Logo } from '../components/Logo';
+import { useFrame } from '../frame';
+import { Art, Avatar, Btn, Check, Fact, IconBtn, Pill, Plus, Press, Row, ShareIcon, Stats, Tag, TextBtn } from '../components/ui';
 import { LABEL, Track, coverOf, dateName, plural, seen, seenColor, shapeOf, spotifyApp, spotifyWeb } from '../data';
 import { Ev, LABEL_ID, colorOf, eventsOf, faceOf, findArtist, labelByName, loadArtist, loadLabel, raUrl, useLive } from '../live';
 import { earlyRank } from '../rewards';
 import { useStore } from '../store';
 import { C, F, P, T, tone } from '../theme';
-import { EventRow, Flyer } from './Events';
-import { JoinBtn, ResultHero, ScanAgain, pitchLine } from './Fan';
+import { EventRow } from './Events';
+import { JoinBtn, pitchLine } from './Fan';
 import { CATALOG_LABEL, RELEASES, type Release, artistsOf, catalogByArtist, lengthOf, minutes, releaseByUrl, releaseCover, releaseDate, releaseOf, releaseTracks, releaseUrl, spotifyAlbumUrl, spotifyTrackUrl, yearOf } from '../catalog';
 
 // Routes to an artist or label we may know only by name. Their pages look the RA id up when it is missing.
@@ -44,8 +48,7 @@ function IdRows({ tracks, limit, artist }: { tracks: Track[]; limit?: number; ar
             sub={sub}
             a11y={`${title}, ${sub}`}
             onPress={() => push({ k: 'track', id: t.id })}
-            art={<Art shape={v === 'secret' ? 2 : shapeOf(t.id)} bg={seenColor[v]} size={48} image={coverOf(t)} />}
-            right={<Arrow dir="e" size={18} color={C.sub} />}
+            art={<Art shape={v === 'secret' ? SECRET : shapeOf(t.id)} bg={seenColor[v]} size={56} image={coverOf(t)} />}
           />
         );
       })}
@@ -61,7 +64,7 @@ function Covers({ list }: { list: Release[] }) {
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.faces} contentContainerStyle={st.facesIn}>
       {list.map((r) => (
         <Press key={r.u} onPress={() => push({ k: 'release', u: r.u })} sink={0.95} accessibilityRole="button" accessibilityLabel={`${r.t} by ${r.a}, ${yearOf(r.d)}. Open release`} style={st.cover}>
-          <Art shape={0} bg={P.yellow} size={128} radius={14} image={releaseCover(r)} />
+          <Art shape={0} bg={P.yellow} size={156} radius={22} image={releaseCover(r, true)} />
           <Text style={st.coverT} numberOfLines={1}>{r.t}</Text>
           <Text style={st.coverS} numberOfLines={1}>{`${r.a}, ${yearOf(r.d)}`}</Text>
         </Press>
@@ -72,7 +75,7 @@ function Covers({ list }: { list: Release[] }) {
 
 function Nights({ list, empty }: { list: Ev[]; empty: string }) {
   if (!list.length) return <Text style={T.sub}>{empty}</Text>;
-  return <View style={st.list}>{list.map((e) => <EventRow key={e.id} e={e} sub={`${e.venue}, ${e.city}`} />)}</View>;
+  return <View>{list.map((e) => <EventRow key={e.id} e={e} sub={`${e.venue}, ${e.city}`} />)}</View>;
 }
 
 // A small Follow pill for rows: it pops and turns into "Following".
@@ -104,15 +107,48 @@ function FollowBtn({ kind, name }: { kind: 'a' | 'l'; name: string }) {
   );
 }
 
-// The top of an artist or label page: a big avatar glowing in their color, the name, the city, the bio, follow.
-function ProfileHead({ kind, name, sub, color, bio, image }: { kind: 'a' | 'l'; name: string; sub: string; color: string; bio?: string; image?: string }) {
+// The top of a page: a picture from edge to edge that melts into the page, with a big title on it.
+export function Hero({ picture, height, kicker, color, title, lines }: { picture: React.ReactNode; height: number; kicker?: string; color: string; title: string; lines?: React.ReactNode }) {
   return (
-    <View style={st.prof}>
-      <View style={[st.profAv, { shadowColor: color }]}><Avatar name={name} color={color} size={104} image={image} /></View>
-      <Text style={st.profT} accessibilityRole="header">{name}</Text>
-      {!!sub && <Text style={[st.profS, { color: tone(color) }]}>{sub}</Text>}
-      {!!bio && <Text style={st.profBio} numberOfLines={6}>{bio}</Text>}
-      <View style={{ alignSelf: 'stretch', marginTop: bio ? 0 : 12 }}><FollowBtn kind={kind} name={name} /></View>
+    <View>
+      <View style={{ height, marginHorizontal: -20 }}>{picture}<Fade from={0.4} solid={0.88} /></View>
+      <View style={st.head}>
+        {kicker ? <Text style={[st.kick, { color }]}>{kicker}</Text> : null}
+        <Text style={[st.big, title.length > 16 && st.bigLong]} accessibilityRole="header" numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.6}>{title}</Text>
+        {lines}
+      </View>
+    </View>
+  );
+}
+
+// A cover from edge to edge, or the track's own shape in dots when there is none.
+function Cover({ image, seed, color, height }: { image?: string; seed: number; color: string; height: number }) {
+  const { width, headerH } = useFrame();
+  const [broken, setBroken] = useState(false);
+  if (image && !broken) {
+    return <Image source={{ uri: image }} onError={() => setBroken(true)} resizeMode="cover" style={{ width, height }} accessibilityIgnoresInvertColors accessibilityElementsHidden importantForAccessibility="no" />;
+  }
+  return <DotHero seed={seed} color={color} width={width} height={height} midY={headerH + width * 0.37} radius={width * 0.38} />;
+}
+
+// The top of an artist or label page: their photo printed in dots of their color, the name, the city, follow, the bio.
+function ProfileHead({ kind, name, sub, color, bio, image }: { kind: 'a' | 'l'; name: string; sub: string; color: string; bio?: string; image?: string }) {
+  const { width } = useFrame();
+  const [more, setMore] = useState(false);
+  const h = Math.round(width * 1.12);
+  const c = color.length === 7 && color !== C.bg ? color : P.white;
+  return (
+    <View>
+      <Hero
+        height={h}
+        picture={<PhotoDots uri={image} color={c} width={width} height={h} seed={seedOf(name)} />}
+        color={tone(c)}
+        title={name}
+        lines={sub ? <Text style={st.by}>{sub}</Text> : null}
+      />
+      <View style={{ marginTop: 10 }}><FollowBtn kind={kind} name={name} /></View>
+      {!!bio && <Text style={st.bio} numberOfLines={more ? undefined : 4}>{bio}</Text>}
+      {!!bio && bio.length > 190 && <TextBtn label={more ? 'Show less' : 'Read more'} onPress={() => setMore(!more)} />}
     </View>
   );
 }
@@ -160,6 +196,7 @@ export function ArtistPage({ id, name }: { id: string; name: string }) {
   const color = colorOf(rid, shown);
   // A protected ID never shows on its artist's page: that would give away who made it.
   const tracks = s.tracks.filter((t) => t.artist.toLowerCase() === shown.toLowerCase() && seen(t) !== 'secret' && !t.release);
+  const ids = tracks.filter((t) => seen(t) !== 'none').length;
   const released = catalogByArtist(shown);
   const next = eventsOf(L, a?.next ?? []);
   const past = eventsOf(L, a?.past ?? []);
@@ -171,10 +208,10 @@ export function ArtistPage({ id, name }: { id: string; name: string }) {
   return (
     <View>
       <ProfileHead kind="a" name={shown} sub={sub} color={color} bio={a?.bio} image={a?.image} />
-      <Stats items={[[a ? a.followers : '-', 'RA followers'], [tracks.filter((t) => seen(t) !== 'none').length, 'IDs'], [a ? next.length : '-', 'Coming up']]} />
-      <Text style={T.lbl} accessibilityRole="header">IDs</Text>
-      <IdRows tracks={tracks} />
-      {released.length > 0 && <Text style={T.lbl} accessibilityRole="header">{`Released on ${CATALOG_LABEL}, ${released.length}`}</Text>}
+      <Stats items={[[a ? a.followers : '-', 'RA followers'], [ids, 'IDs'], [a ? next.length : '-', 'Coming up']]} />
+      {(ids > 0 || !released.length) && <Text style={T.lbl} accessibilityRole="header">IDs</Text>}
+      {(ids > 0 || !released.length) && <IdRows tracks={tracks} />}
+      {released.length > 0 && <Text style={T.lbl} accessibilityRole="header">{`Released, ${released.length}`}</Text>}
       {released.length > 0 && <IdRows tracks={released} limit={6} artist={shown} />}
       {a && (
         <>
@@ -185,7 +222,7 @@ export function ArtistPage({ id, name }: { id: string; name: string }) {
           {labels.length > 0 && <Text style={T.lbl} accessibilityRole="header">Labels</Text>}
           {labels.map((l) => (
             <Row key={l.id} title={l.name} a11y={`${l.name}. Open label.`} onPress={() => push({ ...labelRoute(l.name), id: l.id })}
-              art={<Avatar name={l.name} color={colorOf(l.id, l.name)} image={L.labels[l.id]?.image} />} right={<Arrow dir="e" size={18} color={C.sub} />} />
+              art={<Avatar name={l.name} color={colorOf(l.id, l.name)} image={L.labels[l.id]?.image} />} />
           ))}
           {a.related.length > 0 && <Text style={T.lbl} accessibilityRole="header">Plays with</Text>}
           {a.related.length > 0 && <Faces list={a.related} onOpen={(x) => push({ k: 'artist', id: x.id, name: x.name })} />}
@@ -230,8 +267,7 @@ export function LabelPage({ id, name }: { id: string; name: string }) {
               a11y={`${a.name}. Open artist.`}
               onPress={() => push({ k: 'artist', id: a.id, name: a.name })}
               art={<Avatar name={a.name} color={colorOf(a.id, a.name)} image={a.image} />}
-              right={<Arrow dir="e" size={18} color={C.sub} />}
-            />
+              />
           ))}
           {roster.length > 12 && <Faces list={roster.slice(12)} onOpen={(x) => push({ k: 'artist', id: x.id, name: x.name })} />}
           {(next.length > 0 || past.length > 0) && <Text style={T.lbl} accessibilityRole="header">Their nights</Text>}
@@ -244,11 +280,59 @@ export function LabelPage({ id, name }: { id: string; name: string }) {
   );
 }
 
-// The one page for an ID. After a scan (fresh) it leads with the result and offers Scan again.
-// Back goes to wherever it was opened from: Tap to ID after a scan.
+// The picture and the words of a track on its page, its dock and its share button.
+function useShareText(t: Track) {
+  const v = seen(t);
+  const rel = t.release;
+  return rel
+    ? `"${t.title}" by ${t.artist} is out on ${t.label}. Found it with Dubplate. ${rel.url}`
+    : v === 'out'
+    ? `"${t.title}" by ${t.artist} is out now. Found it with Dubplate.`
+    : v === 'secret' ? `I caught a secret ID from ${t.label} with Dubplate.` : `I'm waiting for "${t.title}" by ${t.artist}, an unreleased ID I found with Dubplate.`;
+}
+
+// Share, top right on an ID's page.
+export function IdShare({ t }: { t: Track }) {
+  const { share } = useStore();
+  const text = useShareText(t);
+  return (
+    <Press glass haptic onPress={() => share(text)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Share" style={st.share}>
+      <Glass radius={21} />
+      <ShareIcon size={20} />
+    </Press>
+  );
+}
+
+// The dock at the bottom of an ID's page: its one main button, and Scan again when you come from a scan.
+export function IdDock({ t, fresh }: { t: Track; fresh?: number }) {
+  const { pop, scan } = useStore();
+  const out = seen(t) === 'out';
+  const rel = t.release;
+  const open = (url: string) => { Linking.openURL(url).catch(() => {}); };
+  return (
+    <>
+      {fresh !== undefined && (
+        <Press glass haptic sink={0.92} onPress={() => { pop(); scan(); }} accessibilityRole="button" accessibilityLabel="Scan again" style={st.dockScan}>
+          <Logo size={28} />
+        </Press>
+      )}
+      {rel
+        ? <Btn style={st.dockBtn} label="Listen on Bandcamp" hint="Opens the release on Bandcamp" onPress={() => open(rel.url)} />
+        : t.ext
+        ? <Btn style={st.dockBtn} label="Find it on Spotify" hint="Opens a Spotify search" onPress={() => findOnSpotify(`${t.artist} ${t.title}`)} />
+        : out
+        ? <Btn style={st.dockBtn} label="Find it on Bandcamp" hint="Opens a Bandcamp search" onPress={() => open(`https://bandcamp.com/search?q=${encodeURIComponent(`${t.artist} ${t.title}`)}`)} />
+        : <JoinBtn t={t} style={st.dockBtn} />}
+    </>
+  );
+}
+
+// The one page for an ID: its cover or its shape in dots, the title, then an index of what we know.
+// After a scan (fresh) the dock also has Scan again. Back goes to wherever it was opened from.
 export function IdPage({ t, fresh }: { t: Track; fresh?: number }) {
-  const { s, push, pop, scan, share } = useStore();
+  const { s, push } = useStore();
   const L = useLive();
+  const { width, headerH } = useFrame();
   const artistRoute = useArtistRoute();
   const labelRoute = useLabelRoute();
   const v = seen(t);
@@ -263,120 +347,55 @@ export function IdPage({ t, fresh }: { t: Track; fresh?: number }) {
   const ext = t.ext; // named by Shazam, not on a Dubplate label
   const spotifyUrl = rel ? spotifyTrackUrl(t.id) : undefined;
   const open = (url: string) => { Linking.openURL(url).catch(() => {}); };
-  const text = rel
-    ? `From ${rel.title}, out on ${t.label} in ${yearOf(rel.date)}.`
-    : ext
+  const text = ext
     ? 'Identified by Shazam.'
-    : out
-    ? `Out now on ${t.label}.`
     : secret
-      ? `The artist keeps this one secret. ${t.label} knows you heard it.`
-      : where ? `Logged at ${where}.` : undefined;
+    ? `The artist keeps this one secret. ${t.label} knows you heard it.`
+    : where && !out ? `Logged at ${where}.` : undefined;
   const pitch = pitchLine(h?.speed, h?.lock).trim();
+  const line = [text, pitch].filter(Boolean).join(' ');
   const cities = Object.keys(t.cities).length;
+  const release = rel ? releaseByUrl(rel.url) : undefined;
 
   // The nights you heard it at, newest first, with the DJ playing if you marked one.
   const heard = s.heard.filter((x) => x.id === t.id);
   const nights = [...new Set(heard.map((x) => x.event))].reverse().map((id) => ({ id, snap: s.evs[id], ev: L.events[id], dj: heard.find((x) => x.event === id && x.dj)?.dj }));
 
-  const shareText = rel
-    ? `"${t.title}" by ${t.artist} is out on ${t.label}. Found it with Dubplate. ${rel.url}`
-    : out
-    ? `"${t.title}" by ${t.artist} is out now. Found it with Dubplate.`
-    : secret ? `I caught a secret ID from ${t.label} with Dubplate.` : `I'm waiting for "${t.title}" by ${t.artist}, an unreleased ID I found with Dubplate.`;
-  const artistFace = faceOf(L, t.artist);
-  const labelFace = labelByName(L, t.label)?.image;
+  const image = coverOf(t, true);
+  const height = image ? Math.round(width * 1.1) : headerH + Math.round(width * 0.86);
 
   return (
     <View>
-      <ResultHero
-        small={fresh === undefined}
-        shape={secret ? 2 : shapeOf(t.id)}
-        image={coverOf(t, true)}
+      <Hero
+        height={height}
+        picture={<Cover image={image} seed={secret ? SECRET : shapeOf(t.id)} color={color} height={height} />}
+        kicker={out ? 'Out now' : secret ? 'Unreleased, protected' : rising ? 'Unreleased, rising' : 'Unreleased'}
         color={color}
-        kicker={out ? 'OUT NOW' : secret ? 'SECRET ID' : rising ? 'UNRELEASED ID - RISING' : 'UNRELEASED ID'}
         title={secret ? 'Secret ID' : t.title}
-        sub={secret ? t.label : t.artist}
-        tag={early && !out ? <Tag label={`You're #${early} to find it: early pre-order access`} color={P.lime} /> : undefined}
-        text={[text, pitch].filter(Boolean).join(' ') || undefined}
+        lines={<Text style={st.by}>{secret ? t.label : t.artist}</Text>}
       />
-      <Text style={st.nums}>{rel || ext
-        ? `${plural(t.scans, 'scan')} on Dubplate${cities ? `, ${plural(cities, 'city', 'cities')}` : ''}`
-        : `${plural(t.scans, 'scan')}, ${t.wait} waiting, ${plural(cities, 'city', 'cities')}`}</Text>
+      {early && !out ? <View style={{ marginTop: 14 }}><Tag label={`You're #${early} to find it: early pre-order access`} color={P.lime} /></View> : null}
+      {line ? <Text style={st.lineT}>{line}</Text> : null}
+      <Stats items={[[t.scans, t.scans === 1 ? 'scan' : 'scans'], ...(rel || ext ? [] : [[t.wait, 'waiting'] as [number, string]]), ...(cities || !(rel || ext) ? [[cities, cities === 1 ? 'city' : 'cities'] as [number, string]] : [])]} />
 
-      <View style={st.acts}>
-        {rel
-          ? <Btn style={st.main} label="Listen on Bandcamp" hint="Opens the release on Bandcamp" onPress={() => { Linking.openURL(rel.url).catch(() => {}); }} />
-          : ext
-          ? <Btn style={st.main} label="Find it on Spotify" hint="Opens a Spotify search" onPress={() => findOnSpotify(`${t.artist} ${t.title}`)} />
-          : out
-          ? <Btn style={st.main} label="Find it on Bandcamp" hint="Opens a Bandcamp search" onPress={() => { Linking.openURL(`https://bandcamp.com/search?q=${encodeURIComponent(`${t.artist} ${t.title}`)}`).catch(() => {}); }} />
-          : <JoinBtn t={t} style={st.main} />}
-        <IconBtn icon={<ShareIcon />} a11y="Share" onPress={() => share(shareText)} />
+      <View style={st.facts}>
+        {!secret && (rel ? artistsOf(t.artist) : [t.artist]).filter(Boolean).map((a) => (
+          <Fact key={a} k="Artist" v={a} a11y={`${a}, artist. Open.`} onPress={() => push(artistRoute(a))} right={<FollowPill kind="a" name={a} />} />
+        ))}
+        {!!t.label && <Fact k="Label" v={t.label} a11y={`${t.label}, label. Open.`} onPress={() => push(labelRoute(t.label))} right={<FollowPill kind="l" name={t.label} />} />}
+        {release && <Fact k="Release" v={release.t} a11y={`${release.t}, release. Open.`} onPress={() => push({ k: 'release', u: release.u })} />}
+        {release && <Fact k="Date" v={releaseDate(release.d)} />}
+        {nights.map(({ id, snap, ev, dj }) => {
+          const name = ev?.title ?? snap?.name ?? 'A night';
+          const date = ev?.date ?? snap?.date;
+          return <Fact key={id} k="Heard at" v={[name, dj ? `in ${dj}'s set` : date ? dateName(date) : ''].filter(Boolean).join(', ')} onPress={() => push({ k: 'event', id })} />;
+        })}
+        {out && !ext && (spotifyUrl
+          ? <Fact k="Spotify" v="Listen on Spotify" a11y="Listen on Spotify" onPress={() => open(spotifyUrl)} />
+          : <Fact k="Spotify" v="Find it on Spotify" a11y="Find it on Spotify" onPress={() => findOnSpotify(`${t.artist} ${t.title}`)} />)}
+        {ext?.apple && <Fact k="Apple" v="Open in Apple Music" a11y="Open in Apple Music" onPress={() => open(ext.apple!)} />}
+        {ext?.web && <Fact k="Shazam" v="Open in Shazam" a11y="Open in Shazam" onPress={() => open(ext.web!)} />}
       </View>
-      {((out && !ext) || ext?.apple || ext?.web) && (
-        <View style={st.links}>
-          {spotifyUrl
-            ? <TextBtn label="Listen on Spotify" hint="Opens the track on Spotify" onPress={() => open(spotifyUrl)} />
-            : !ext && <TextBtn label="Find it on Spotify" hint="Opens a Spotify search for this track" onPress={() => findOnSpotify(`${t.artist} ${t.title}`)} />}
-          {ext?.apple && <TextBtn label="Open in Apple Music" hint="Opens the track in Apple Music" onPress={() => open(ext.apple!)} />}
-          {ext?.web && <TextBtn label="Open in Shazam" hint="Opens the track's Shazam page" onPress={() => open(ext.web!)} />}
-        </View>
-      )}
-      {fresh !== undefined && <View style={{ alignItems: 'center' }}><ScanAgain onPress={() => { pop(); scan(); }} /></View>}
-
-      {nights.length > 0 && <Text style={T.lbl} accessibilityRole="header">You heard it at</Text>}
-      {nights.map(({ id, snap, ev, dj }) => {
-        const name = ev?.title ?? snap?.name ?? 'A night';
-        const sub = [ev ? dateName(ev.date) : snap ? dateName(snap.date) : '', dj ? `in ${dj}'s set` : ev?.venue ?? snap?.venue].filter(Boolean).join(', ');
-        return (
-          <Row
-            key={id}
-            title={name}
-            sub={sub}
-            a11y={`${name}, ${sub}. Open the night.`}
-            onPress={() => push({ k: 'event', id })}
-            art={ev ? <Flyer e={ev} w={44} h={54} /> : <Art shape={4} bg={color} size={44} />}
-            right={<Chevron dir="e" size={16} />}
-          />
-        );
-      })}
-
-      <Text style={T.lbl} accessibilityRole="header">Who's behind it</Text>
-      {!secret && (rel ? artistsOf(t.artist) : [t.artist]).filter(Boolean).map((a) => (
-        <Row
-          key={a}
-          title={a}
-          sub="Artist"
-          a11y={`${a}, artist. Open.`}
-          onPress={() => push(artistRoute(a))}
-          art={<Avatar name={a} color={colorOf(artistRoute(a).id, a)} image={a === t.artist ? artistFace : faceOf(L, a)} />}
-          right={<FollowPill kind="a" name={a} />}
-        />
-      ))}
-      {rel && (() => {
-        const r = releaseByUrl(rel.url);
-        return r ? (
-          <Row
-            title={r.t}
-            sub={`Release, ${releaseDate(r.d)}`}
-            a11y={`${r.t}, release. Open.`}
-            onPress={() => push({ k: 'release', u: r.u })}
-            art={<Art shape={0} bg={P.yellow} size={48} radius={12} image={releaseCover(r)} />}
-            right={<Arrow dir="e" size={18} color={C.sub} />}
-          />
-        ) : null;
-      })()}
-      {!!t.label && (
-        <Row
-          title={t.label}
-          sub="Label"
-          a11y={`${t.label}, label. Open.`}
-          onPress={() => push(labelRoute(t.label))}
-          art={<Avatar name={t.label} color={colorOf(labelRoute(t.label).id, t.label)} image={labelFace} />}
-          right={<FollowPill kind="l" name={t.label} />}
-        />
-      )}
 
       {(!(rel || ext) || cities > 0) && <Text style={T.lbl} accessibilityRole="header">Where it gets scanned</Text>}
       {(!(rel || ext) || cities > 0) && <RouteMap data={t.cities} />}
@@ -392,6 +411,8 @@ function findOnSpotify(q: string) {
 // A release from the label's catalog: its cover, the tracks (each opens its ID page) and a link to Bandcamp.
 export function ReleasePage({ u }: { u: string }) {
   const { s, push, share } = useStore();
+  const { width } = useFrame();
+  const labelRoute = useLabelRoute();
   const artistRoute = useArtistRoute();
   const L = useLive();
   const r = releaseOf(u);
@@ -403,40 +424,38 @@ export function ReleasePage({ u }: { u: string }) {
   const mine = new Map(s.tracks.filter((t) => t.release).map((t) => [t.id, t.scans]));
   return (
     <View>
-      <ResultHero
-        small
-        shape={0}
-        image={releaseCover(r, true)}
+      <Hero
+        height={Math.round(width * 1.1)}
+        picture={<Cover image={releaseCover(r, true)} seed={seedOf(r.u)} color={P.yellow} height={Math.round(width * 1.1)} />}
+        kicker={`Out now, ${releaseDate(r.d)}`}
         color={P.yellow}
-        kicker="OUT NOW"
         title={r.t}
-        sub={r.a}
-        text={`${releaseDate(r.d)} on ${CATALOG_LABEL}${r.c && r.c !== r.t ? `, ${r.c}` : ''}. ${plural(tracks.length, 'track')}.`}
+        lines={<Text style={st.by}>{r.a}</Text>}
       />
       <View style={st.acts}>
         <Btn style={st.main} label="Listen on Bandcamp" hint="Opens the release on Bandcamp" onPress={() => { Linking.openURL(releaseUrl(r)).catch(() => {}); }} />
         <IconBtn icon={<ShareIcon />} a11y="Share" onPress={() => share(`${r.t} by ${r.a}, out on ${CATALOG_LABEL}. ${releaseUrl(r)}`)} />
       </View>
-      <View style={st.links}>
+      <View style={st.facts}>
+        <Fact k="Label" v={CATALOG_LABEL} onPress={() => push(labelRoute(CATALOG_LABEL))} />
+        {r.c && r.c !== r.t ? <Fact k="Number" v={r.c} /> : null}
         {spotifyAlbumUrl(r.u)
-          ? <TextBtn label="Listen on Spotify" hint="Opens the release on Spotify" onPress={() => { Linking.openURL(spotifyAlbumUrl(r.u)!).catch(() => {}); }} />
-          : <TextBtn label="Find it on Spotify" hint="Opens a Spotify search for this release" onPress={() => findOnSpotify(various ? r.t : `${r.a} ${r.t}`)} />}
+          ? <Fact k="Spotify" v="Listen on Spotify" a11y="Listen on Spotify" onPress={() => { Linking.openURL(spotifyAlbumUrl(r.u)!).catch(() => {}); }} />
+          : <Fact k="Spotify" v="Find it on Spotify" a11y="Find it on Spotify" onPress={() => findOnSpotify(various ? r.t : `${r.a} ${r.t}`)} />}
       </View>
 
-      <Text style={T.lbl} accessibilityRole="header">Tracks</Text>
+      <Text style={T.lbl} accessibilityRole="header">{plural(tracks.length, 'track')}</Text>
       {tracks.map((t, i) => {
         const n = mine.get(t.id);
         const sub = [t.artist !== r.a ? t.artist : '', minutes(lengthOf(t.id)), n ? `you scanned it ${n === 1 ? 'once' : `${n} times`}` : ''].filter(Boolean).join(', ');
         return (
-          <Row
-            key={t.id}
-            title={t.title}
-            sub={sub}
-            a11y={`Track ${i + 1}, ${t.title}, ${sub}. Open.`}
-            onPress={() => push({ k: 'track', id: t.id })}
-            art={<Bullet label={String(i + 1)} color={n ? P.yellow : C.bg} size={40} />}
-            right={<Arrow dir="e" size={18} color={C.sub} />}
-          />
+          <Press key={t.id} onPress={() => push({ k: 'track', id: t.id })} sink={0.985} accessibilityRole="button" accessibilityLabel={`Track ${i + 1}, ${t.title}, ${sub}. Open.`} style={st.track}>
+            <Text style={[st.trackN, n ? { color: P.yellow } : null]}>{i + 1}</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={st.trackT} numberOfLines={1}>{t.title}</Text>
+              <Text style={T.small} numberOfLines={1}>{sub}</Text>
+            </View>
+          </Press>
         );
       })}
 
@@ -458,22 +477,27 @@ export function ReleasePage({ u }: { u: string }) {
 }
 
 const st = StyleSheet.create({
-  prof: { alignItems: 'center', paddingTop: 8 },
-  profAv: { width: 104, height: 104, borderRadius: 52, backgroundColor: C.bg, shadowOpacity: 0.6, shadowRadius: 36, shadowOffset: { width: 0, height: 8 } },
-  profT: { fontFamily: F.xb, fontSize: 32, lineHeight: 36, letterSpacing: -1, color: C.text, textAlign: 'center', marginTop: 20 },
-  profS: { fontFamily: F.b, fontSize: 16, marginTop: 4, textAlign: 'center' },
-  profBio: { fontFamily: F.r, fontSize: 15, lineHeight: 21, color: C.sub, textAlign: 'center', marginTop: 12, marginBottom: 6, paddingHorizontal: 8 },
-  list: { gap: 10 },
-  btns: { marginTop: 10 },
-  nums: { fontFamily: F.sb, fontSize: 14, color: C.sub, textAlign: 'center', marginTop: 14 },
+  head: { marginTop: -76 },
+  kick: { fontFamily: F.b, fontSize: 15 },
+  big: { fontFamily: F.xb, fontSize: 60, lineHeight: 61, letterSpacing: -2.9, color: C.text, marginTop: 2 },
+  bigLong: { fontSize: 44, lineHeight: 46, letterSpacing: -1.9 },
+  by: { fontFamily: F.b, fontSize: 20, lineHeight: 26, letterSpacing: -0.4, color: C.text, marginTop: 8 },
+  bio: { fontFamily: F.r, fontSize: 16, lineHeight: 23, color: C.sub, marginTop: 18 },
+  lineT: { fontFamily: F.r, fontSize: 15, lineHeight: 21, color: C.sub, marginTop: 12 },
+  facts: { marginTop: 26, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.lineHi },
+  share: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  dockBtn: { flex: 1, marginTop: 0, minHeight: 52 },
+  dockScan: { width: 56, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  track: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.lineHi },
+  trackN: { width: 34, fontFamily: F.xb, fontSize: 24, letterSpacing: -1, color: C.sub },
+  trackT: { fontFamily: F.b, fontSize: 17, lineHeight: 22, letterSpacing: -0.2, color: C.text },
   acts: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 18 },
   main: { flex: 1, marginTop: 0 },
-  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 18, marginTop: 6 },
   source: { alignItems: 'center', gap: 4, marginTop: 26 },
   faces: { marginHorizontal: -20, marginTop: 4 },
-  facesIn: { paddingHorizontal: 20, gap: 14 },
+  facesIn: { paddingHorizontal: 20, gap: 12 },
   face: { width: 64, alignItems: 'center', gap: 6 },
-  cover: { width: 128, gap: 2 },
+  cover: { width: 156, gap: 2 },
   credit: { textAlign: 'center', marginTop: 26, paddingHorizontal: 12 },
   coverT: { fontFamily: F.b, fontSize: 14, color: C.text, marginTop: 8 },
   coverS: { fontFamily: F.sb, fontSize: 12, color: C.sub },

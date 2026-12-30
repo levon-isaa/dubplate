@@ -76,6 +76,7 @@ export const dayOffset = (date: string) => Math.round((utc(date) - utc(tonightKe
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const weekday = (date: string) => DAYS[new Date(utc(date)).getUTCDay()];
+export const monthOf = (date: string) => MONTHS[Number(date.slice(5, 7)) - 1];
 export const dayOfMonth = (date: string) => Number(date.slice(8, 10));
 export function dateName(date: string) {
   const off = dayOffset(date);
@@ -114,8 +115,8 @@ export const statusName = (t: Track) => (t.out ? 'Out now' : visName[t.vis]);
 export const statusColor = (t: Track) => (t.out ? P.yellow : t.vis === 'hidden' ? P.grey : t.vis === 'protected' ? P.lilac : P.coral);
 export const seenColor: Record<Seen, string> = { none: P.grey, secret: P.lilac, out: P.yellow, show: P.coral };
 
-// Each track gets one of the five flat artwork shapes.
-export const shapeOf = (id: number) => id % 5;
+// Each track gets its own shape in dots, from its number (components/Dots.tsx).
+export const shapeOf = (id: number) => id;
 
 export const fans = (n: number) => (n === 1 ? '1 fan' : `${n} fans`);
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
