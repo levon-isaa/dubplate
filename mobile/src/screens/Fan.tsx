@@ -116,14 +116,14 @@ export function FanScan() {
   const hitColor = seenColor[v];
   const status = mode === 'hit'
     ? (s.scan.vibe ? 'Not techno' : v === 'none' ? 'No match yet' : v === 'out' ? 'Out now' : v === 'secret' ? 'Secret ID' : 'Got it')
-    : listening ? (secs < 4 ? 'Listening' : 'Matching') : 'Tap to ID';
+    : listening ? (secs < 4 ? 'Listening' : secs < 13 ? 'Matching' : 'Still listening') : 'Tap to ID';
 
   // The halftone fills the whole screen, unbroken, and the middle of it is the button.
   // Text sits on Liquid Glass, so the dots bend and blur underneath and the words stay readable.
   // Not techno: the dots spell it, so the caption does not say it twice.
   const caption = mode === 'hit'
     ? (s.scan.vibe ? 'WRONG DOOR' : v === 'none' ? 'NO MATCH YET' : v === 'out' ? 'OUT NOW' : v === 'secret' ? 'SECRET ID' : 'UNRELEASED ID')
-    : listening ? (secs < 4 ? 'LISTENING' : 'MATCHING') : 'TAP TO ID';
+    : listening ? (secs < 4 ? 'LISTENING' : secs < 13 ? 'MATCHING' : 'STILL LISTENING') : 'TAP TO ID';
   return (
     <View style={[st.scan, { minHeight: body }]}>
       <View style={[st.fill, { left: -PAGE_X, top: -top, width, height }]} pointerEvents="none">
@@ -147,7 +147,7 @@ export function FanScan() {
         onPressIn={() => { if (mode !== 'rest') return; Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); sink(0.96); setPressed(true); }}
         onPressOut={() => { sink(1); setPressed(false); }}
         accessibilityRole="button"
-        accessibilityLabel={mode === 'rest' ? 'Tap to ID. Listens for up to 12 seconds' : status}
+        accessibilityLabel={mode === 'rest' ? 'Tap to ID. Listens for up to 24 seconds' : status}
         accessibilityState={{ busy: listening, disabled: mode !== 'rest' }}
       >
         <Animated.View style={[st.capBox, { transform: [{ scale: press }] }]} pointerEvents="none">
@@ -170,7 +170,7 @@ export function FanScan() {
   );
 }
 
-// A thin lime line along the bottom of the caption's glass box that fills over the 12 seconds of listening.
+// A thin lime line along the bottom of the caption's glass box that fills over the first 12 seconds of listening.
 function Progress({ on, started }: { on: boolean; started: number }) {
   const [w, setW] = useState(0);
   const x = useRef(new Animated.Value(0)).current;

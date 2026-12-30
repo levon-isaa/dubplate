@@ -29,9 +29,10 @@ const AUDIO = join('..', 'catalog-audio');
 const nOut = Number(process.argv[2] ?? 49);
 const nTest = Number(process.argv[3] ?? 100);
 const SCAN = 12;
-const TRIES = [4, 6, 8, 10, 12];
-const EXTRA = [14, 16]; // "judge+": the app keeps listening while the 12 s try has a candidate waiting (store.tsx)
-const EXTRA_WIN = Number(process.env.EXTRA_WIN ?? 16); // seconds of audio the 14 and 16 s tries use at most (the app: all so far)
+const TRIES = process.env.TRIES ? process.env.TRIES.split(',').map(Number) : [4, 6, 8, 10, 12];
+const EXTRA = process.env.EXTRA ? process.env.EXTRA.split(',').map(Number) : [14, 16, 18, 20, 22, 24]; // "judge+": the app keeps listening while Judge.promising (store.tsx)
+const LONG = !!process.env.LONG; // LONG=1: judge+ keeps listening through EXTRA even with nothing pending
+const EXTRA_WIN = Number(process.env.EXTRA_WIN ?? 99); // seconds of audio a try past 12 s uses at most (the app: all so far)
 const rnd = rng(7);
 
 type Cond = { name: string; fx: (x: Float32Array, s: number) => Float32Array };
@@ -115,9 +116,9 @@ for (const [ci, c] of CONDS.entries()) {
       if (got.plain && got.strict && got.judge) break;
     }
     got['judge+'] = got.judge;
-    if (!got['judge+'] && judge.pending) { if (clip.inside) longIn++; else longOut++; }
+    if (!got['judge+'] && judge.promising) { if (clip.inside) longIn++; else longOut++; }
     for (const t of EXTRA) {
-      if (got['judge+'] || !judge.pending) break;
+      if (got['judge+'] || (!judge.promising && !LONG)) break;
       judge.extend();
       const start = Math.max(0, t - EXTRA_WIN);
       const pk = await analyze(x.subarray(start * 8000, t * 8000), undefined, FP.queryPerSecond);

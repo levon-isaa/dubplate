@@ -25,6 +25,11 @@ export const MATCH = {
   // A scan keeps listening past 12 s while one track leads the rest by this much (Judge.pending), even below
   // MATCH.margin: a faint scan or a sparse intro may make it a candidate with more audio.
   leadMargin: 2,
+  // Past 12 s the app keeps listening, up to 24 s, while a candidate waits for a second try or one track is still a
+  // likely lead: this score and this far ahead of the next (Dec 30 2026). The second rule stops most scans that
+  // would end as no match anyway, so they do not listen all 24 s.
+  longMin: 11,
+  longLead: 1.5,
   // Past 12 s with no candidate waiting (only a lead), be stricter: more tries are more chances for a track of the
   // same label to agree twice by chance. Candidates then need lateRival instead of rivalMargin (below); 0 takes
   // only a sure match, as before Dec 22 2026, which lost intros that two late tries had found at the right place.
@@ -406,11 +411,16 @@ export class Judge {
   private prev: { m: Match; start: number } | null = null;
   private earlier: { m: Match; start: number }[] = []; // MATCH.anyEarlier
   private leads = false;
+  private likely = false;
   private strict = false; // only a sure match counts from now on (MATCH.lateStrict)
 
   // True when the last try had a candidate that a next try could confirm, or a track clearly ahead of the rest
   // (MATCH.leadMargin): more audio may make it a candidate. The app keeps listening while this is true.
   get pending() { return this.prev !== null || this.leads; }
+
+  // True when listening longer may still find the track (MATCH.longMin, longLead). A track heard faintly, in a room
+  // or a club, often gets there only after 16 to 24 s.
+  get promising() { return this.pending || this.likely; }
 
   // Call before each try past the usual length (12 s). Listening on for a lead alone, with no candidate waiting,
   // makes the rest of the scan strict.
@@ -422,6 +432,7 @@ export class Judge {
   next(m: Match, start: number): number | null {
     if (m.id !== null) return m.id;
     this.leads = m.lead !== null && m.score >= MATCH.minScore && m.score >= MATCH.leadMargin * Math.max(m.next, 2);
+    this.likely = m.lead !== null && m.score >= MATCH.longMin && m.score >= MATCH.longLead * Math.max(m.next, 2);
     const p = this.prev;
     const late = this.strict && MATCH.lateRival > 0;
     const margin = late ? MATCH.lateRival : MATCH.rivalMargin;

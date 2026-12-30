@@ -1,6 +1,6 @@
 // A harder club test than catalog-test.ts, with a diagnosis of every scan that fails. Same clips (same seed), on the
 // real released catalog with the shipped fingerprints, scanned like the app does (tries at 4-12 s on all the audio
-// so far, then 14 and 16 s while Judge.pending).
+// so far, then every 2 s up to 24 s while Judge.promising).
 // Conditions:
 //   - "club": catalog-test's club (a room, crowd noise at 5 dB, a phone mic, CDJ pitch within +/-6%);
 //   - "hard club": a big hall (1.2 s reverb, more reverb than direct sound), crowd noise at 0 dB, a phone mic that
@@ -34,9 +34,10 @@ import { SR, addNoise, decodeBytes, hall, phone, rms, room, speed, tempo, to8k }
 const AUDIO = join('..', 'catalog-audio');
 const nOut = Number(process.argv[2] ?? 49);
 const nTest = Number(process.argv[3] ?? 100);
-const TRIES = [4, 6, 8, 10, 12];
-const EXTRA = [14, 16];
-const LEN = 17; // seconds of audio per clip
+const TRIES = process.env.TRIES ? process.env.TRIES.split(',').map(Number) : [4, 6, 8, 10, 12];
+const EXTRA = process.env.EXTRA ? process.env.EXTRA.split(',').map(Number) : [14, 16, 18, 20, 22, 24];
+const LONG = !!process.env.LONG; // LONG=1: keep listening through EXTRA even with nothing pending
+const LEN = Number(process.env.LEN ?? 25); // seconds of audio per clip
 const rnd = rng(7);
 
 // A phone mic in a loud club: no lows, rolled-off highs, and its input stage clips on the peaks.
@@ -201,7 +202,7 @@ for (const [ci, c] of CONDS.entries()) {
     let prevM: { cand: number | null; score: number; t: number } | null = null; // the try before, for JUDGELOG
     const trail: { lead: boolean; cand: boolean; ok: boolean; err: number; s: string }[] = []; // PLACE
     for (const t of [...TRIES, ...EXTRA]) {
-      if (t > 12 && !judge.pending) break;
+      if (t > 12 && !judge.promising && !LONG) break;
       if (t > 12) judge.extend();
       const pk = await analyze(x.subarray(0, t * 8000), undefined, FP.queryPerSecond);
       if (t === 12) last = pk;

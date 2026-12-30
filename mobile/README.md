@@ -2,7 +2,7 @@
 
 The Dubplate app for iPhone, built with Expo (React Native, TypeScript). It works on one phone with no accounts or servers:
 
-- The microphone is real. A scan listens for 12 seconds (up to 16 when a track is close to matching) and is matched on the phone. Music playing on the same iPhone (Spotify, Bandcamp, Safari) keeps playing on the speaker during a scan, so the phone can hear it.
+- The microphone is real. A scan listens for 12 seconds (up to 24 when a track is close to matching) and is matched on the phone. Music playing on the same iPhone (Spotify, Bandcamp, Safari) keeps playing on the speaker during a scan, so the phone can hear it.
 - Uploads are real. A WAV or AIFF file is fingerprinted on the phone, and a scan of that track played on speakers matches it.
 - Everything is saved between launches, and release alerts and late matches are real notifications.
 - Events, artists and labels are real, live from Resident Advisor (see "Live data" below).
@@ -269,13 +269,13 @@ After a change to the demo recipes or the fingerprint settings, make the demo fi
 node --import ./scripts/ts-hook.mjs scripts/make-demo-audio.ts
 ```
 
-The catalog test checks matching on the real released catalog, with the shipped index and the downloaded audio. It leaves 49 tracks out of the index and runs scans the way the app does (a try every 2 s on all the audio so far up to 12 s, then at 14 and 16 s, still on all the audio so far, while a likely track waits for a second try or leads: the "judge+" line) in eight conditions: clean, crowd noise, a room and a phone mic, CDJ pitch at +4% and anywhere within +/-6%, all of them together ("club"), and the last two again with key lock on (the tempo changes, the pitch stays). Tracks left out must not match anything. It takes about 12 minutes:
+The catalog test checks matching on the real released catalog, with the shipped index and the downloaded audio. It leaves 49 tracks out of the index and runs scans the way the app does (a try every 2 s on all the audio so far up to 12 s, then every 2 s up to 24 s, still on all the audio so far, while `Judge.promising`: the "judge+" line) in eight conditions: clean, crowd noise, a room and a phone mic, CDJ pitch at +4% and anywhere within +/-6%, all of them together ("club"), and the last two again with key lock on (the tempo changes, the pitch stays). Tracks left out must not match anything. It takes about 12 minutes:
 
 ```bash
 node --import ./scripts/ts-hook.mjs scripts/catalog-test.ts
 ```
 
-`ONLY=clean` runs one condition (about 2 minutes), `DEBUG_LATE=1` prints every try at 14 and 16 s, and `EXTRA_WIN=12` makes those tries use only the last 12 s, as before Dec 14.
+`ONLY=clean` runs one condition (about 2 minutes), `DEBUG_LATE=1` prints every try past 12 s, `EXTRA_WIN=12` makes those tries use only the last 12 s, as before Dec 14, `LONG=1` listens to the end even with no likely track, and `TRIES` / `EXTRA` set other try times.
 
 The club test is harder (Dec 2026): the catalog test's club, a hall with more reverb than music and a crowd as loud as the music on a clipping phone mic (pitch, then key lock, anywhere within +/-8%), and a club with a second track blended in. For each track it misses it says why: the pitch search missed it, the track led but too weakly, or the sound lost it (even at the exact pitch it does not lead). About 35 minutes; `ONLY=club` or `ONLY=blend` about 4 minutes. `DEBUG=1` prints each miss, `JUDGELOG=1` each match with how many of its hashes repeat in the clip, `CLIP=<title>` traces one track. `AT=intro` takes the clips from the start of each track (0 and 15 s) instead, and `PLACE=1` says what stopped the two-try check on each miss:
 
@@ -307,7 +307,7 @@ How the catalog is built and matched:
 How a scan is matched (tuned for loud rooms, Dec 2026):
 
 - Each try uses all the audio so far (up to 12 s), not only the last 8 s.
-- The scan keeps listening and tries again at 14 and 16 s, on all the audio so far, while a track is close (`Judge.pending`, Dec 2026): the last try has a likely track that needs a second try to agree, or one track leads the next by 2 times with a score of 12 or more (`MATCH.leadMargin`). When it listens on for a lead alone, it gets stricter after 12 s (`MATCH.lateStrict`): more tries are more chances for two weak ones to agree on a track of the same label by chance. Until Dec 22 only a sure match counted there; now a candidate must beat every other track by 2 times (`MATCH.lateRival`, below).
+- The scan keeps listening past 12 s, a try every 2 s up to 24 s on all the audio so far, while a track is close (`Judge.promising`, Dec 30 2026): the last try has a likely track that needs a second try to agree, or one track still leads the next by 1.5 times with a score of 11 or more (`MATCH.longLead`, `longMin`). Before Dec 30 it stopped at 16 s. When it listens on for a lead alone, it gets stricter after 12 s (`MATCH.lateStrict`): more tries are more chances for two weak ones to agree on a track of the same label by chance. Until Dec 22 only a sure match counted there; now a candidate must beat every other track by 2 times (`MATCH.lateRival`, below).
   - A track playing on the phone's own speaker scored 25 at 12 s, just short, and 38 at 14 s, a sure match.
   - The owner's scan of SIAN - AWAKE from its start led 28 to 9 at 12 s but was not a candidate, so the scan stopped. With the lead rule the same intro on the same phone matched at 14 s.
   - Catalog test (found of 200, and tracks left out that matched, of 147). First, candidates only on the last 12 s; then (Dec 14) leads too, on all the audio so far: clean 197 (2) -> 198 (3) -> 198 (3), crowd noise 169 (1) -> 178 (1) -> 181 (1), room and phone 77 (0) -> 89 (0) -> 103 (0), pitch +4% 137 (0) -> 149 (1) -> 156 (1), pitch +/-6% 142 (1) -> 154 (1) -> 160 (1), club 57 (0) -> 66 (0) -> 76 (0), key lock 147 (0) -> 155 (1) -> 160 (1), club with key lock 60 (0) -> 69 (0) -> 75 (0). In all, 986 -> 1058 -> 1109 of 1600. Never the wrong track. The left-out matches are one remix (KamavoSian - I was cold beside you, Tøtal remix) matched to its original, and one track that shares material with another. Without the strict rule after 12 s, clean had 2 more (Arte Muradyan - Breath -> Ripple, Tøtal - Haha -> ninezerø - One).
